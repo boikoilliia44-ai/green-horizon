@@ -23,7 +23,7 @@ h1,h2,p{margin:0}h1{font-size:clamp(48px,min(10vw,11vh),112px);line-height:.97;f
 #run{left:calc(var(--l) + 18px);bottom:calc(var(--b) + 122px);width:76px}#run[aria-pressed=true]{background:#d2f1aa;color:#203831}
 @media(max-height:540px){#run{bottom:134px}#menu .options{gap:5px}#menu .options button{min-height:39px}}
 @media(max-height:740px) and (orientation:portrait){#menu .panel{padding:15px}#menu .options{gap:5px}#menu .options button{min-height:40px}#map{width:22vh}}
-.full{display:none!important}body{overscroll-behavior:none}
+body:not(.full91) .full{display:none!important}body{overscroll-behavior:none}
 #quality{background:#141322dd;z-index:12}
 #quality small,#quality label{color:#c5e8b0;font-size:12px;letter-spacing:1px}
 #quality h2{margin:4px 0 12px}
@@ -258,7 +258,8 @@ body:not(.keys60) .key60,body.keys60 .touch60{display:none!important}
 body.lock91{cursor:none}
 body.keys60 .controls button::after{position:absolute;top:-9px;right:-3px;padding:1px 6px;border-radius:7px;border:1px solid #ffffff3d;background:#211d31e6;color:#fff9e8;font:600 11px/15px system-ui;white-space:nowrap;pointer-events:none}
 body.keys60 #sow::after{content:'E'}body.keys60 #auto::after{content:'Q'}body.keys60 #run::after{content:'Shift'}body.keys60 #jump::after{content:'Пробіл'}
-body.keys60 #plans20::after{content:'B'}body.keys60 #look55::after{content:'V'}body.keys60 #up292::after{content:'Пробіл'}body.keys60 #down292::after{content:'C'}body.keys60 #back292::after{content:'Escape'}
+body.keys60 #plans20::after{content:'B'}body.keys60 #look55::after{content:'V'}body.keys60 #expand::after{content:'F';position:absolute;top:32px;right:-3px;padding:1px 6px;border-radius:7px;border:1px solid #ffffff3d;background:#211d31e6;color:#fff9e8;font:600 11px/15px system-ui}body.keys60 #up292::after{content:'Пробіл'}body.keys60 #down292::after{content:'C'}body.keys60 #back292::after{content:'Escape'}
+#expand{position:relative}body:not(.full91) .pair91{grid-template-columns:1fr}@media(orientation:portrait){.landing .full{order:3}body.full91 .landing #guide{flex:1 1 0}}
 #keep91{position:absolute;top:var(--t);left:50%;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100% - var(--l) - var(--r)));padding:10px 18px;border-radius:18px;background:#211b2ad9;font-size:14px;line-height:1.45;text-align:center;text-wrap:balance}
 /* Telescope (74) */
 body.own79 :is(#hud,.controls) :is(button,#stats){-webkit-backdrop-filter:none;backdrop-filter:none}body.own79 #shade{display:none}
@@ -307,7 +308,7 @@ body.scope74 #hud,body.scope74 .controls,body.scope74 #fx,body.scope74 #shade{vi
 <div id="dots74" aria-hidden="true"></div><small id="count74"></small>
 <div id="card74"><h2 id="name74"></h2><p id="text74"></p></div>
 <div id="keys74"><button id="prev74" aria-label="Попереднє">‹</button><button id="next74" aria-label="Наступне">›</button><button id="far74" aria-label="Далі від мене">−</button><button id="near74" aria-label="Ближче">+</button><button id="tour74" aria-pressed="false">Спокійна мандрівка</button><button id="exit74">Відійти</button></div></section>
-<section id="menu" class="hidden"><div class="panel"><div class="info"><div class="pair"><h2>Карта саду</h2><div id="bioOpen"></div></div><p id="summary"></p><canvas id="map" role="button" tabindex="0" width="450" height="450"></canvas><div class="mapTools"><small id="mapLabel"></small><button id="enlarge">Розгорнути</button></div></div><div class="options"><button id="planet15">Еволюція планети</button><button id="grid">Межі ділянок</button><button id="night">Приглушене світло</button><button id="home">На платформу</button><div class="soundButtons"><button id="graphics">Графіка</button><button id="mixerOpen">Звук</button></div><div class="soundButtons"><button id="input15">Керування</button><button id="help">Як грати</button></div><button class="primary" id="resume">Продовжити</button><div class="soundButtons"><button id="backups151">Копії саду</button><button id="reset">Новий сад</button></div></div></div></section>
+<section id="menu" class="hidden"><div class="panel"><div class="info"><div class="pair"><h2>Карта саду</h2><div id="bioOpen"></div></div><p id="summary"></p><canvas id="map" role="button" tabindex="0" width="450" height="450"></canvas><div class="mapTools"><small id="mapLabel"></small><button id="enlarge">Розгорнути</button></div></div><div class="options"><button id="planet15">Еволюція планети</button><button id="grid">Межі ділянок</button><button id="night">Приглушене світло</button><div class="soundButtons pair91"><button id="home">На платформу</button><button class="full"><span id="fullText91">На весь екран</span></button></div><div class="soundButtons"><button id="graphics">Графіка</button><button id="mixerOpen">Звук</button></div><div class="soundButtons"><button id="input15">Керування</button><button id="help">Як грати</button></div><button class="primary" id="resume">Продовжити</button><div class="soundButtons"><button id="backups151">Копії саду</button><button id="reset">Новий сад</button></div></div></div></section>
 <section class="hidden" id="storage151"><div class="panel"><h2>Копії саду</h2><p id="notice151"></p>
 <div class="soundButtons hidden" id="review151"><button id="cancel151">Скасувати</button><button id="apply151" class="primary">Відновити</button></div>
 <button id="make151">Зберегти власну копію</button>
@@ -352,7 +353,7 @@ body.scope74 #hud,body.scope74 .controls,body.scope74 #fx,body.scope74 #shade{vi
 <div class="key60"><dt>Сіяти</dt><dd>тримай ліву кнопку миші або <kbd>E</kbd>, автопосів <kbd>Q</kbd></dd></div>
 <div class="key60"><dt>Стрибати</dt><dd><kbd>Пробіл</kbd></dd></div>
 <div class="key60"><dt>Дія поруч</dt><dd>права кнопка миші або <kbd>B</kbd></dd></div>
-<div class="key60"><dt>Меню</dt><dd><kbd>Escape</kbd> відкриває й закриває, звук <kbd>M</kbd></dd></div>
+<div class="key60"><dt>Меню</dt><dd><kbd>Escape</kbd> відкриває й закриває, звук <kbd>M</kbd><span class="full">, весь екран <kbd>F</kbd></span></dd></div>
 <div id="ride60"><dt>Транспорт</dt><dd><span class="touch60">веди лівим пальцем, униз це гальмо</span><span class="key60">сісти або вийти <kbd>B</kbd>, гальмо <kbd>S</kbd>, вигляд <kbd>V</kbd></span></dd></div>
 </dl><div id="goal60">
 <p>Засіяна ділянка 10 × 10 м дає 10 Біо. Вистачить 95 %, решта заросте сама.</p>
@@ -4314,12 +4315,29 @@ $('reset').onclick=()=>{if(confirm('Видалити поточний сад і 
  for(let item of baseChunks.values())release(item.m);baseChunks.clear();firstUpload=true;field.clear();farView232=null;greenBase23(field);mask.set(seed);built20=panels21=antenna22=loft25=dome24=choice24=links291=garage30=gate30=door24=lantern35=rides38=ride38=shown38=0;car55.out=false;clear74();green73=0;refresh73();refresh31();ready24=false;lastPlan20="";waves19=[];lastBio19=-10;$('award19').innerHTML='';sync19();started8=[];syncLakes();reset8();gridKey="";grassView=null;growth.clear();home();save();start60();resume()
 }}
 const isFull=()=>document.fullscreenElement||document.webkitFullscreenElement
+// Full screen of the web version. iPhones have none for pages, there the buttons stay hidden: the Home Screen icon does the same.
+// The browser is asked to leave Escape to the game (Safari 26.4, Firefox 151, Chrome), then Escape closes menus and holding it leaves the full screen.
+// Elsewhere the first Escape leaves the full screen and the next one goes to the game.
+if((document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches)document.body.classList.add('full91')
 async function fullscreen(){
+ if(!document.body.classList.contains('full91'))return
+ pc91.turn=performance.now()
  try{
- if(isFull())await (document.exitFullscreen||document.webkitExitFullscreen).call(document)
- else{let el=document.documentElement;await (el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'})}
- }catch{alert('Браузер не дозволив повноекранний режим. ')}
+  if(isFull()){await (document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  const el=document.documentElement
+  if(!el.requestFullscreen)await el.webkitRequestFullscreen()
+  // An unknown option is skipped by some browsers and refused by others
+  else await el.requestFullscreen({navigationUI:'hide',keyboardLock:'browser'}).catch(e=>{if(e?.name!=='NotSupportedError')throw e;return el.requestFullscreen({navigationUI:'hide'})})
+  navigator.keyboard?.lock?.(['Escape']).catch(()=>{})
+  grab91()
+ }catch{message('Браузер не дозволив повний екран')}
 }
+for(const t of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(t,()=>{
+ $('fullText91').textContent=isFull()?'Звичайний екран':'На весь екран'
+ if(!isFull()){navigator.keyboard?.unlock?.();pc91.at=performance.now()}
+})
+// F works in the menu too
+addEventListener('keydown',e=>{if(e.code==='KeyF'&&paused&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey)fullscreen()})
 for(const el of document.querySelectorAll('.full'))el.onclick=fullscreen
 for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{
  for(const el of document.querySelectorAll('.full')){let label=isFull()?'Вийти з повного екрана':'На весь екран';el.setAttribute('aria-label',label);el.classList.toggle('exit',!!isFull())}
@@ -4403,6 +4421,7 @@ document.addEventListener('pointerlockchange',()=>{
  if(on){hideStick();drag=null;if(paused)drop91();return}
  sow91(false)
  if(mine||paused)return
+ if(performance.now()-(pc91.turn||-1e9)<900){hint91();return}
  pc91.at=performance.now()
  flight292?end292():pause()
 })
