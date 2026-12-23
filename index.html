@@ -447,12 +447,31 @@ body.keys60 #five100::after{content:'G'}body.keys60 #wave100::after{content:'H'}
 @media(max-height:540px) and (orientation:landscape){.controls #fun100{bottom:120px}.controls #throw100{bottom:116px}#row100{bottom:180px}}
 #visor100{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 34% 38%,#a5603c 0 5%,#a5603c99 8%,transparent 15%),radial-gradient(circle at 44% 50%,#9a5736 0 3%,#9a573680 6%,transparent 11%),radial-gradient(circle at 27% 56%,#b06a45 0 2%,transparent 7%),radial-gradient(circle at 53% 32%,#b06a45 0 1.6%,transparent 5%),radial-gradient(circle at 38% 24%,#9a5736 0 1.4%,transparent 4%)}
 #visor100.on{animation:visor100 5.5s ease-in}@keyframes visor100{0%{opacity:0}3%{opacity:.82}45%{opacity:.6}100%{opacity:0}}
+/* Driving with arrows and pedals (103) */
+.pads103{display:none;position:absolute;bottom:calc(var(--b) - 4px);gap:10px;align-items:flex-end;pointer-events:auto;touch-action:none;-webkit-touch-callout:none}
+.pads103::before{content:'';position:absolute;inset:-14px -16px -30px}
+#turn103{left:var(--l)}#feet103{right:var(--r)}
+body.ride55:not(.fly292):not(.keys60) .pads103{display:flex}
+.pads103>div{position:relative;display:grid;place-items:center;align-content:center;gap:5px;border:1px solid #fff4da4d;background:#211d31b8;color:#fff9e8;pointer-events:none;font:600 12px/14px system-ui;transition:background .12s,transform .12s}
+#turn103>div{width:76px;height:80px;border-radius:24px}#turn103 svg{width:38px;height:38px;stroke-width:2.2}
+#feet103>div{border-radius:18px}#feet103 svg{width:34px;height:auto;stroke-width:2.4}
+#stop103{width:82px;height:80px}#gas103{width:70px;height:108px}
+#stop103 svg{height:22px}#gas103 svg{height:52px}
+.pads103>div.on{background:#d2f1aa;color:#203831;transform:scale(.95)}#feet103>#stop103.on{background:#ffd3a3;color:#3a2417}
+body.ride55:not(.fly292):not(.keys60) .controls :is(#look55,#horn101){bottom:calc(var(--b) + 122px)}
+body.ride55:not(.fly292):not(.keys60) .controls #look55{right:calc(var(--r) + 6px)}body.ride55:not(.fly292):not(.keys60) .controls #horn101{right:calc(var(--r) + 92px)}
+body.ride55:not(.fly292):not(.keys60) .controls #run{left:var(--l);bottom:calc(var(--b) + 98px)}
+@media(max-width:350px){.pads103{gap:7px}#turn103>div{width:66px}#stop103{width:70px}#gas103{width:62px}}
+body.ride55 #hint{width:max-content;max-width:calc(100vw - 24px);white-space:normal;text-align:center}
+@media(max-width:720px) and (orientation:landscape){body.ride55:not(.fly292):not(.keys60) .controls:has(#plans20:not(.hidden)) #hint{bottom:calc(var(--b) + 116px);max-width:calc(100vw - 340px)}}
 </style></head>
 <body class="cover">
 <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="fx"></canvas><div id="shade"></div><div id="visor100" aria-hidden="true"></div><div id="veil55"></div>
 <div id="hud"><div id="fps"></div><div id="stats"><div class="pair"><span id="plot">Поточна ділянка</span><strong id="count"></strong></div><div id="track"><div id="bar"></div></div><div class="pair" id="sum60"><span>Усього засіяно</span><strong id="status"></strong></div><small id="lake"></small><div class="pair" id="foot60"><div id="bioHud"></div><small id="world60"></small></div></div>
 <div class="pair tools"><button id="expand" class="full" aria-label="На весь екран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button><button id="sound" aria-pressed="false" aria-label="Вимкнути звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button><button id="pause" aria-label="Пауза і карта"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button></div></div>
 <div class="controls"><button class="hidden" id="plans20">Креслення</button><button id="run" aria-pressed="false">Біг</button><div id="joy"><div id="knob"></div></div>
+<div class="pads103" id="turn103"><div id="left103" role="button" aria-label="Ліворуч"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.500 4.500 12l6.500 6.500"/></svg></div><div id="right103" role="button" aria-label="Праворуч"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.500 19.500 12 13 18.500"/></svg></div></div>
+<div class="pads103" id="feet103"><div id="stop103" role="button"><svg viewBox="0 0 34 22" aria-hidden="true"><rect x="2" y="2" width="30" height="18" rx="5"/><path d="M10 7v8M17 7v8M24 7v8"/></svg><span>Гальмо</span></div><div id="gas103" role="button"><svg viewBox="0 0 34 52" aria-hidden="true"><rect x="6" y="2" width="22" height="48" rx="7"/><path d="M12 12h10M12 20h10M12 28h10M12 36h10"/></svg><span>Газ</span></div></div>
 <button class="cam292" id="up292" aria-label="Підняти камеру">↑</button><button class="cam292" id="down292" aria-label="Опустити камеру">↓</button><button class="cam292" id="back292">До героя</button><button id="look55" aria-label="Змінити вигляд"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.500 12 18.500 2.5 12 2.500 12Z"/><circle cx="12" cy="12" r="3.200"/></svg></button><button id="horn101" aria-label="Посигналити"><svg viewBox="0 0 24 24"><path d="M3 10.200v3.600h3.200L16 18.500v-13L6.200 10.200zM7 14l1.200 5h2.600l-1-3.800M18.700 9.300a4 4 0 0 1 0 5.400M20.900 7a7.200 7.200 0 0 1 0 10"/></svg></button><button id="jump" aria-label="Стрибок"><svg viewBox="0 0 24 24"><path d="m5 11 7-7 7 7m-7-6v11M6 20h12"/></svg></button>
 <button id="auto" aria-pressed="false">Авто</button>
 <button id="throw100" aria-label="Зліпити сніжку"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M9 11h.01M13 9.500h.01M14.500 14h.01M10.500 15.500h.01"/></svg></button><button id="fun100" aria-label="Жести" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M7 12.500V6.300a1.400 1.400 0 0 1 2.800 0V11m0-1V4.400a1.400 1.400 0 0 1 2.800 0V11m0-1V5.600a1.400 1.400 0 0 1 2.800 0V12m0-2V8.100a1.400 1.400 0 0 1 2.800 0V14c0 4.200-2.400 7-6 7-3 0-4.600-1.300-6-3.800L4 13.400c-.8-1.500 1-2.700 2.100-1.500L7 13"/></svg></button>
@@ -502,7 +521,7 @@ body.keys60 #five100::after{content:'G'}body.keys60 #wave100::after{content:'H'}
 <label>Інерція руху <b id="moveVal"></b><input type="range" id="move15" min="0" max="100"></label>
 <div class="soundButtons"><button id="reset15">Стандартні</button><button class="primary" id="return15">Готово</button></div></div></section>
 <section id="mixer123" class="hidden"><div class="panel"><h2>Звук</h2><div class="volumes"><label>Загальна<span id="nummaster"></span><input type="range" id="volmaster" min="0" max="100" step="1"></label><label>Ембієнт<span id="numambient"></span><input type="range" id="volambient" min="0" max="100" step="1"></label><label>Вітер і листя<span id="numnature"></span><input type="range" id="volnature" min="0" max="100" step="1"></label><label>Дощ<span id="numrain"></span><input type="range" id="volrain" min="0" max="100" step="1"></label><label>Озера та бризки<span id="numwater"></span><input type="range" id="volwater" min="0" max="100" step="1"></label><label>Кроки й стрибки<span id="numfeet"></span><input type="range" id="volfeet" min="0" max="100" step="1"></label><label>Посів<span id="numgrow"></span><input type="range" id="volgrow" min="0" max="100" step="1"></label><label>Птахи й нічні звуки<span id="numlife"></span><input type="range" id="vollife" min="0" max="100" step="1"></label><label>Сигнали подій<span id="numtones"></span><input type="range" id="voltones" min="0" max="100" step="1"></label><label>Клаксони<span id="numhorn"></span><input type="range" id="volhorn" min="0" max="100" step="1"></label></div><div class="soundButtons"><button id="mute123">Вимкнути звук</button><button id="mixDone" class="primary">Готово</button></div><p class="thanks101">Рояль: Salamander Grand Piano, Alexander Holm, CC BY 3.0. Інші записи у вільному доступі (CC0).</p></div></section><section id="quality" class="hidden"><div class="panel">
-<small>ВЕБВЕРСІЯ　 /　 0.48.0</small><h2>Графіка</h2>
+<small>ВЕБВЕРСІЯ　 /　 0.49.0</small><h2>Графіка</h2>
 <div class="tune"><div><label>Деталізація</label>
 <div id="modes"><button>Еко</button><button>Висока</button><button>Ультра</button></div>
 <button id="cycle">Доба</button><button id="weather12">Погода</button><button id="distance151"></button><button id="mist">Серпанок</button><p id="about"></p></div>
@@ -525,9 +544,9 @@ body.keys60 #five100::after{content:'G'}body.keys60 #wave100::after{content:'H'}
 <section class="hidden" id="enter92"><div class="panel"><h2>Піти в гості</h2><p>Встав посилання або код, який надіслав друг. Твій власний сад при цьому не зміниться.</p><input id="typed92" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="k7m2p-x4d9q" aria-label="Код запрошення"><small id="bad92" role="status"></small><div class="soundButtons"><button id="back92">Назад</button><button id="go92" class="primary">Увійти</button></div></div></section>
 <section class="hidden" id="closet97" role="dialog" aria-label="Спорядження"><div class="panel"><div id="stage97"><canvas id="figure97" role="img" aria-label="Твій скафандр та інструмент, фігуру можна крутити"></canvas></div><div class="side97"><div class="tabs99" role="tablist"><button id="tabSuit99" role="tab" aria-selected="true">Скафандр</button><button id="tabTool99" role="tab" aria-selected="false">Інструмент</button></div><div id="list97"></div><div id="list99" class="hidden"></div><p><strong id="name97"></strong><span id="text97"></span></p><button id="done97" class="primary">Готово</button></div></div></section>
 <section id="tips" class="hidden" role="dialog" aria-label="Як грати"><div class="panel"><h2>Як грати</h2><div class="text60"><dl id="moves60">
-<div class="touch60"><dt>Іти</dt><dd>веди пальцем по лівій половині екрана</dd></div>
+<div class="touch60"><dt>Іти</dt><dd>веди пальцем по лівій половині</dd></div>
 <div class="touch60"><dt>Озиратися</dt><dd>веди пальцем по правій половині</dd></div>
-<div class="touch60"><dt>Сіяти</dt><dd>тримай «Засівати» або ввімкни «Авто»</dd></div>
+<div class="touch60"><dt>Сіяти</dt><dd>тримай «Засівати» або «Авто»</dd></div>
 <div class="touch60"><dt>Стрибати</dt><dd>кнопка зі стрілкою вгору</dd></div>
 <div class="touch60"><dt>Бігти</dt><dd>кнопка «Біг»</dd></div>
 <div class="touch60"><dt>Жести</dt><dd>кнопка з долонею</dd></div>
@@ -538,7 +557,7 @@ body.keys60 #five100::after{content:'G'}body.keys60 #wave100::after{content:'H'}
 <div class="key60"><dt>Жести</dt><dd>помахати <kbd>H</kbd>, дай п’ять <kbd>G</kbd>, танець <kbd>T</kbd>, сніжка з піску <kbd>R</kbd></dd></div>
 <div class="key60"><dt>Дія поруч</dt><dd>права кнопка миші або <kbd>B</kbd></dd></div>
 <div class="key60"><dt>Меню</dt><dd><kbd>Escape</kbd> відкриває й закриває, звук <kbd>M</kbd><span class="full">, весь екран <kbd>F</kbd></span></dd></div>
-<div id="ride60"><dt>Транспорт</dt><dd><span class="touch60">веди лівим пальцем, униз це гальмо, кнопка з дудкою сигналить</span><span class="key60">сісти або вийти <kbd>B</kbd>, гальмо <kbd>S</kbd>, вигляд <kbd>V</kbd>, сигнал <kbd>H</kbd></span></dd></div>
+<div id="ride60"><dt>Транспорт</dt><dd><span class="touch60">ліворуч стрілки, праворуч газ і гальмо, воно ж задній хід</span><span class="key60">сісти або вийти <kbd>B</kbd>, гальмо <kbd>S</kbd>, вигляд <kbd>V</kbd>, сигнал <kbd>H</kbd></span></dd></div>
 </dl><div id="goal60">
 <p>Засіяна ділянка 10 × 10 м дає 10 Біо. Вистачить 95 %, решта заросте сама.</p>
 <p>За Біо росте база. Спершу аванпост, 100 Біо: креслення чекає на платформі.</p>
@@ -2501,7 +2520,7 @@ Object.assign(rigs55,{
  seat:{hip:[-.0,.80,0],eye:[.06,1.36,0],bar:[.335,1.04,.20],floor:.60,foot:[.46,.215],knee:[.4,1,.45],lean:.08},
  chase:{far:5.6,up:1.35,lift:.6},
  hum:{base:40,rise:5.2,motor:.75,sand:380},
- tip:'Із пагорба равлик котиться сам, просто відпусти палець'}
+ tip:'Із пагорба равлик котиться сам, просто відпусти газ'}
 })
 const slot55={x:8.75,y:-1.528,z:-10,yaw:-Math.PI/2}
 let car55={out:false,fresh:false,...slot55,pitch:0,roll:0,vx:0,vy:0,vz:0,wy:0,wp:0,wr:0,steer:0,u:0,g:[0,0,0,0],lift:[0,0,0,0],spin:[0,0,0,0],on:[true,true,true,true],air:0,wet:0,slip:0}
@@ -2605,6 +2624,26 @@ function air75(rig,dt){
  }
  if(rig.hover&&Math.abs(c.u)>1.2&&!c.air)puff55(2+(Math.random()<.5?0:1),1,clamp(.45+Math.abs(c.u)/14+c.slip*.05,.3,1.5))
 }
+// What the arrows and pedals ask for (103). turn grows and fades softly, because a key knows only yes and no.
+const pad103={held:new Map(),side:0,foot:'',turn:0,go:0,halt:false,rest:0,word:''}
+function ask103(dt){
+ const p=pad103,u=car55.u,to=p.side*.9
+ p.turn+=clamp(to-p.turn,-dt*(p.side?2.6:4.2),dt*(p.side?2.6:4.2))
+ p.go=p.foot==='gas103'?1:0;p.halt=false
+ if(p.foot==='stop103'){
+ // First the brake. The vehicle rests for a moment, and only then the same pedal rolls it back.
+ if(u>.3){p.rest=.4;p.go=-1}
+ else if(p.rest>0){p.rest-=dt;p.halt=true}
+ else p.go=-1
+ }else p.rest=0
+ return p
+}
+// The words under the pedals: the board has a sail instead of a motor, and a standing vehicle has reverse instead of a brake.
+function words103(){
+ const gas=rig55()?.sail?'Вітрило':'Газ',stop=car55.u>.3||pad103.rest>0||drive55.stop?'Гальмо':'Назад',w=gas+stop
+ if(w===pad103.word)return
+ pad103.word=w;$('gas103').lastChild.textContent=gas;$('stop103').lastChild.textContent=stop
+}
 const drive55={on:false,view:1,stop:false,idle:9,tilt:0,roll:0,far:5.7,px:0,py:0,pz:0,ring:0,eye:null,hinted:false}
 try{if(localStorage.view55==='0')drive55.view=0}catch{}
 let veil55=null
@@ -2698,16 +2737,17 @@ function meet55(c,rig){
  return hit
 }
 // One small time step. sx, sy: the stick; hold: stand still and only settle on the springs.
-function roll55(sx,sy,dt,hold=false){
+function roll55(sx,sy,dt,hold=false,pad=null){
  const c=car55,rig=rig55(),F=[Math.sin(c.yaw),-Math.cos(c.yaw)],R=[Math.cos(c.yaw),Math.sin(c.yaw)]
  let u=c.vx*F[0]+c.vz*F[1],w=c.vx*R[0]+c.vz*R[1]
  const len=Math.min(1,Math.hypot(sx,sy)),q=len>.03?sy/len:0
  // Point the stick where to go: up and sideways is forward, down is the brake and then reverse.
  let gas=len<=.03?0:q<-.5?-len:len*lerp(.45,1,clamp((q+.15)/.6,0,1))
+ if(pad)gas=pad.go
  if(drive55.stop)gas=0
  const wet=c.wet>.2&&!rig.dry,top=(running||(keys.ShiftLeft||keys.ShiftRight)?rig.fast:rig.cruise)*(wet?.6:1)*(rig.sail?gust75(c):1),T75=2*rig.wheels[0][1],[I75,J75]=rig.inert||[.62,.62]
  const most=Math.min(rig.turn,Math.atan(rig.base*rig.side/(u*u+.01)))
- c.steer+=((drive55.stop?0:Math.sign(sx)*Math.abs(sx)**1.35)*most-c.steer)*(1-Math.exp(-dt*5.5))
+ c.steer+=((pad?Math.sign(pad.turn)*Math.abs(pad.turn)**1.35:drive55.stop?0:Math.sign(sx)*Math.abs(sx)**1.35)*most-c.steer)*(1-Math.exp(-dt*5.5))
  // Springs
  let n=0,sum=0,tp=0,tr=0;const G=rig.weight,sag=G/rig.soft,K=rig.soft/4,D=rig.damp/4,rest=[]
  c.wetNow=0;const gem85=c.gem;c.gem=0
@@ -2733,7 +2773,7 @@ function roll55(sx,sy,dt,hold=false){
  push=u*gas<0?clamp(d*3,-rig.brake,rig.brake):Math.abs(want)>Math.abs(u)?clamp(d*1.5,-rig.push,rig.push):clamp(d*.9,-1.7,1.7)
  u+=(push+pull)*k*dt
  }else{
- const stop=drive55.stop?rig.brake:rig.free?.12:.45
+ const stop=drive55.stop||pad?.halt?rig.brake:rig.free?.12:.45
  push=-u*rig.coast-Math.sign(u)*Math.min(stop,Math.abs(u)/dt)
  if(Math.abs(u)<.4&&Math.abs(slope)<(rig.free?.06:.45)){u*=Math.exp(-dt*9)}
  else u+=(push+pull)*k*dt
@@ -2818,8 +2858,8 @@ function board55(){
  park55();setRun(false);pose55in()
  yaw=c.yaw;pitch=d.view?-.17:-.09;prevAim=null
  document.body.classList.add('ride55');lastPlan20=''
- if(!d.hinted){d.hinted=true;message(keyboard91()?'W їде, A і D повертають, S гальмує · V змінює вигляд':'Лівий палець веде, куди їхати · правий озирається')}
- else if(rig55().tip&&!told75.has(ride38)){told75.add(ride38);message(keyboard91()?rig55().tip.replace('відпусти палець','відпусти W'):rig55().tip)}
+ if(!d.hinted){d.hinted=true;message(keyboard91()?'W їде, A і D повертають, S гальмує · V змінює вигляд':'Стрілки повертають · праворуч гальмо і газ')}
+ else if(rig55().tip&&!told75.has(ride38)){told75.add(ride38);message(keyboard91()?rig55().tip.replace('відпусти газ','відпусти W'):rig55().tip)}
  })
 }
 // The place where the driver steps out: beside the vehicle, else behind or in front of it.
@@ -2845,7 +2885,7 @@ function leave55(now=false){
  if(!d.on)return
  if(!now){
  if(veil55||hop83)return
- if(Math.abs(c.u)>.7||c.air>0){d.stop=true;lastPlan20='';return}
+ if(Math.abs(c.u)>.7||c.air>0){lift103();d.stop=true;lastPlan20='';return}
  d.stop=false;lastPlan20=''
  if(!spot55()){message('Тут тісно, щоб вийти · проїдь трохи далі');return}
  return docked55()?fade55(()=>leave55(true)):dismount83(()=>leave55(true))
@@ -2902,7 +2942,8 @@ function ride55(x,z,dt){
  if(veil55?.act||hop83)x=z=0
  if(d.stop&&Math.hypot(x,z)>.25)d.stop=false,lastPlan20=''
  feet=floor55(c.x,c.z)
- roll55(x,z,dt)
+ const still=veil55?.act||hop83||flight292
+ roll55(x,z,dt,false,x||z||still?null:ask103(dt));words103()
  position=[c.x,c.z];feet=floor55(c.x,c.z);alt=feet-groundAt(c.x,c.z)+(c.on.some(v=>v)?0:1);grounded=true;cameraY=feet;vx=c.vx;vz=c.vz;vy=0
  if(Math.abs(c.u)>.02)dirty=true
  if(d.stop&&Math.abs(c.u)<.5&&!c.air){d.stop=false;leave55()}
@@ -5205,7 +5246,7 @@ function flyStep292(x,z,dt){
 function clearInput(){
  if(flight292){flight292.up=flight292.down=null;flight292.v.fill(0)}
  queued222=0
- turn15=tilt15=0;hideStick();drag=press=null;sowing=pulse=false;vx=vz=0
+ turn15=tilt15=0;hideStick();lift103();pad103.turn=pad103.rest=0;drag=press=null;sowing=pulse=false;vx=vz=0
  for(let k in keys)keys[k]=false
  $('knob').style.transform='';sow.classList.toggle('active',auto)
 }
@@ -5259,6 +5300,32 @@ const sow=$('sow'),joyEl=$('joy')
 toggle233($('auto'),()=>{setAuto(!auto);play123(auto?'auto':'manual','tones',.18,0,1,0);message(auto?'Автопосів увімкнено':'Ручний посів')})
 sow.onpointerdown=e=>{if(paused)return;press=e.pointerId;sow.setPointerCapture(press);sowing=pulse=true;sow.classList.add('active')}
 sow.onlostpointercapture=sow.onpointercancel=sow.onpointerup=e=>{if(e.pointerId===press){press=null;sowing=false;sow.classList.toggle('active',auto)}}
+// ---- Arrows and pedals (103). The left thumb steers, the right one drives. A thumb may slide from one key to the other without being lifted.
+// The stick stays for walking and for the free camera; the keys of a computer work as before.
+function press103(id,key){
+ pad103.held.delete(id);if(key)pad103.held.set(id,key)
+ const on=[...pad103.held.values()],last=(a,b)=>on.findLast(k=>k===a||k===b)
+ pad103.side=({left103:-1,right103:1})[last('left103','right103')]||0
+ const foot=last('gas103','stop103')||''
+ // Gas after "Вийти" means: drive on after all.
+ if(foot==='gas103'&&pad103.foot!==foot&&drive55.stop){drive55.stop=false;lastPlan20=''}
+ pad103.foot=foot
+ for(const k of ['left103','right103','stop103','gas103'])$(k).classList.toggle('on',k===last('left103','right103')||k===foot)
+}
+function lift103(){if(pad103.held.size){pad103.held.clear();press103(null)}}
+for(const [box,a,b] of [['turn103','left103','right103'],['feet103','stop103','gas103']]){
+ const el=$(box),key=e=>{const p=$(a).getBoundingClientRect(),q=$(b).getBoundingClientRect();return e.clientX<(p.right+q.left)/2?a:b}
+ el.onpointerdown=e=>{if(paused||e.button!==0)return;e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch{}press103(e.pointerId,key(e))}
+ el.onpointermove=e=>{const was=pad103.held.get(e.pointerId);if(was&&was!==key(e))press103(e.pointerId,key(e))}
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{if(pad103.held.has(e.pointerId))press103(e.pointerId)}
+ el.oncontextmenu=e=>e.preventDefault()
+}
+// A browser gives no click to a second finger while the first one holds a pedal, so on the road these two act at the touch itself.
+for(const [id,act] of [['plans20',()=>use28()],['look55',()=>look55()]]){
+ const b=$(id),click=b.onclick;let done=false
+ b.onpointerdown=e=>{done=false;if(drive55.on&&!paused&&!flight292&&e.pointerType!=='mouse'&&e.button===0){done=true;act()}}
+ b.onclick=e=>{if(done&&e.detail){done=false;return}click.call(b,e)}
+}
 let anchorX=0,anchorY=0,travel=36
 function hideStick(){
  stick=null;joy=[0,0];joyEl.classList.remove('held')
@@ -5281,7 +5348,7 @@ function moveJoy(e){
 canvas.onpointerdown=e=>{
  if(paused)return
  if(e.pointerType==='mouse')return press91(e)
- if(e.clientX<innerWidth*.5){
+ if(e.clientX<innerWidth*.5&&(!drive55.on||flight292)){
  if(stick!==null)return
  stick=e.pointerId;anchorX=e.clientX;anchorY=e.clientY
  joyEl.classList.add('held');travel=(joyEl.offsetWidth||110)*.34;showStick();moveJoy(e)
@@ -16208,7 +16275,13 @@ function own100step(dt){
  else if(S.n===6){if(!S.done&&S.q>THROW100*.46){S.done=true;release100()}if(S.q>THROW100)set100(0)}
  else if(S.n===2){
   const P=pal100,d=pair100()?near100(here100(),friend92.at):99
-  if((P.n===2||P.n===7)&&d<5.5&&Math.abs(friend92.at[1]-feet)<.7&&!friend92.seat){S.meet=true;if(d<1.0||P.n===7&&d<1.5)set100(7)}else S.meet=null
+  const high=Math.abs(friend92.at[1]-feet)
+  if((P.n===2||P.n===7)&&d<5.5&&!friend92.seat){
+   if(!S.meet)S.walk=0
+   S.meet=true;S.walk+=d<1.2?dt*4:dt // six seconds for the way, a second and a half once side by side
+   if((d<1.0||P.n===7&&d<1.5)&&high<.8)set100(7)
+   else if(S.walk>6){stop100();message('Станьте поруч на рівному місці')}
+  }else S.meet=null
  }
  if(S.n===7&&!S.done&&S.q>.40){
   S.done=true;clapped100=clock;const p=meetPoint100();hear100('five',p[0],p[2])
@@ -16926,7 +16999,7 @@ if(guest92){
  ride38=0;recall55();car55.fresh=false;$('exit38').textContent='До саду'
 }
 // ---- Title page (93)
-const VERSION93='0.48.0'
+const VERSION93='0.49.0'
 function page93(id){for(const p of ['main93','pair93','tools93'])$(p).classList.toggle('hidden',p!==id)}
 function title93(){
  const m2=Math.round(field.total/4),part=100*field.total/SIZE,b=t=>{const e=document.createElement('b');e.textContent=t;return e},line=$('garden93')
