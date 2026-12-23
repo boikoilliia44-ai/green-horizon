@@ -1,0 +1,8 @@
+Sounds of GreenHorizon since sound-101.
+Piano: Salamander Grand Piano V3, Alexander Holm, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), from github.com/sfzinstruments/SalamanderGrandPiano; softened, shortened, hall added. The credit is shown in the window "Звук"; keep it there.
+Harp, glockenspiel, marimba, trombone: VSCO 2 Community Edition 1.1.0, Versilian Studios, CC0.
+Nature, steps, toys: freesound.org, all CC0 (found with the licence filter "Creative Commons 0"). Used recordings (sound number):
+wind 697217 dhallcomposer, trees 656999 felix.blume, shore 614299 TheFlyFishingFilmmaker, stream 690075 nickjb, rain 615747 nyoz, crickets 637083 Nox_Sound, blackbird 346853 Kinoton, nightingale 515220 JappeHallunken, frog 866772 TheKingOfGeeks360,
+steps 543714 200221-WeanBekker, 539175 bruno.auzet, 343696 dominictreis, 578706 Aerny, 834029 IENBA, 861369 ChristopherJngs, splash 845132 AardsReal, clap 616211 nuelo_emmpm, sand 787857 Zeinel-2-and-Hope-sounds-3,
+horns 564696 Matislav, 608085 FunWithSound, 468443 Breviceps, whale 171945 RebekahDay.
+Pads, owl, voices of rover and buggy, bubbles: computed (make/*.py). The hum of the base (bed "base") is the old one of 0.47.0.

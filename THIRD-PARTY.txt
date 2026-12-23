@@ -1,3 +1,4 @@
 Star data: d3-celestial, see LICENSE-d3-celestial.txt
 ogg-vorbis-decoder.min.js: @wasm-audio-decoders/ogg-vorbis 0.1.20, MIT, https://github.com/eshaz/wasm-audio-decoders
 It bundles codec-parser 2.5.0, LGPL-3.0-or-later, https://github.com/eshaz/codec-parser
+Sounds and music: see LICENSE-sounds.txt (piano: Salamander Grand Piano V3, Alexander Holm, CC BY 3.0)
