@@ -379,6 +379,25 @@ body:not(.pair92) #near92{display:none}#menu .pair91{grid-template-columns:1fr 1
  #menu.big #legend95{flex:1;justify-content:flex-start;margin:0}
  #menu.big .mapTools{width:350px;flex:none}
 }
+/* Wardrobe (97) */
+#closet97{z-index:24;background:#10142bb8}
+#closet97 .panel{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;max-width:460px;height:100%;max-height:760px;padding:16px;background:linear-gradient(140deg,#193639,#222236)}
+#stage97{position:relative;min-height:0;border-radius:18px;overflow:hidden;background:radial-gradient(58% 9% at 50% 91%,#0b0e1a8c,transparent),radial-gradient(85% 60% at 50% 40%,#f0b48c52,transparent),linear-gradient(#2b3150,#6a4a58 72%,#82584f)}
+#figure97{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#figure97:active{cursor:grabbing}
+.side97{display:grid;gap:10px;align-content:center}.side97 h2{font-size:23px}
+#list97{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#closet97 #list97 button{display:flex;align-items:center;gap:9px;width:auto;min-height:44px;margin:0;padding:0 12px;border:1px solid #fff4da2e;border-radius:15px;background:#ffffff0f;color:#fff9e8;font-size:14.5px;font-weight:500;text-align:left}
+#closet97 #list97 button[aria-pressed=true]{border-color:#cfeeab;background:#cfeeab26}
+#list97 i{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1.5px #ffffff38}
+#closet97 p{min-height:4.2em;margin:0;font-size:14px;line-height:1.4}#name97{display:block;color:#d6f5b1;font-weight:600}
+#closet97 #done97{min-height:46px;margin:0}
+@media(orientation:landscape){#closet97 .panel{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(240px,300px);gap:18px;max-width:760px;max-height:560px;padding:14px 16px}.side97{overflow:auto}}
+@media(max-height:400px){#closet97{padding:6px}.side97{gap:7px}.side97 h2{font-size:20px}#closet97 #list97 button{min-height:38px;font-size:14px}#closet97 p{font-size:13px}#closet97 #done97{min-height:42px}}
+#menu #suitMenu97{display:flex;align-items:center;gap:6px;width:auto;min-height:32px;margin:0 0 0 auto;padding:3px 12px;font-size:13px;font-weight:600}#suitMenu97 svg,#suitTitle97 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#suitMenu97.hidden,#suitTitle97.hidden{display:none!important}
+#tools93 .cards93{grid-template-columns:repeat(3,1fr)}#tools93 .card93.short{display:flex;padding:8px 12px;gap:8px;justify-content:flex-start}#tools93 .card93 strong{font-size:15px}
+@media(orientation:portrait){#tools93 .card93.short{flex-direction:column;justify-content:center;gap:4px;padding:8px 4px;min-height:64px}#tools93 .card93 strong{font-size:13.5px;text-align:center}}
+@media(orientation:portrait){#menu .info .pair h2{font-size:20px;white-space:nowrap}#menu #suitMenu97 svg{display:none}}
 </style></head>
 <body class="cover">
 <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="fx"></canvas><div id="shade"></div><div id="veil55"></div>
@@ -392,7 +411,7 @@ body:not(.pair92) #near92{display:none}#menu .pair91{grid-template-columns:1fr 1
 <section id="intro"><div class="landing"><h1>Зелений<br>горизонт</h1><p id="garden93"></p><div id="pages93"><div id="load93" role="progressbar" aria-label="Завантаження"><i></i></div>
 <div class="page93" id="main93"><div class="actions"><button id="start" class="primary">Почати прогулянку</button><button class="full" aria-label="На весь екран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div><div class="row93"><button id="duo93"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.2"/><path d="M2.8 19c.3-3.6 2.5-5.6 5.7-5.6s5.4 2 5.7 5.6"/><path d="M15.4 5.2a3.1 3.1 0 0 1 .6 6M17 13.8c2.5.5 4 2.3 4.3 5.2"/></svg>Гра вдвох</button><button id="leave93" class="guest92"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20V6.5C7 4.5 9 3 12 3s5 1.5 5 3.5V20M13.8 12v.6"/></svg>До свого саду</button><button id="tune93"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.1"/><circle cx="9" cy="17" r="2.1"/></svg>Налаштування</button><button id="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-7M12 13C12 8 8.5 5.5 4 5.5 4 10.5 7 13 12 13ZM12 15.5c0-4 2.8-6.5 8-6.5 0 4.5-3 6.5-8 6.5Z"/></svg>Як грати</button></div></div>
 <div class="page93 hidden" id="pair93"><div class="head93"><button class="back93" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><h2>Гра вдвох</h2></div><div class="cards93"><button class="card93" id="open92"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7h14v-7"/></svg><strong>Запросити друга</strong><small>Надішли посилання, і друг прийде у твій сад.</small></button><button class="card93" id="join92"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20V6.5C7 4.5 9 3 12 3s5 1.5 5 3.5V20M13.8 12v.6"/></svg><strong>Піти в гості</strong><small>Встав посилання або код, який надіслав друг.</small></button></div></div>
-<div class="page93 hidden" id="tools93"><div class="head93"><button class="back93" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><h2>Налаштування</h2></div><div class="cards93"><button class="card93 short" id="picture93"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg><strong>Графіка</strong></button><button class="card93 short" id="sound93"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.6" cy="17.5" r="2.4"/><circle cx="16.6" cy="15.5" r="2.4"/></svg><strong>Звук</strong></button><button class="card93 short" id="hands93"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5V6M12 18v2.5M3.5 12H6M18 12h2.5"/></svg><strong>Керування</strong></button><button class="card93 short" id="copies93"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5zM4 8.5l8 4.5 8-4.5M12 13v7"/></svg><strong>Копії саду</strong></button></div></div>
+<div class="page93 hidden" id="tools93"><div class="head93"><button class="back93" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><h2>Налаштування</h2></div><div class="cards93"><button class="card93 short" id="picture93"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg><strong>Графіка</strong></button><button class="card93 short" id="sound93"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.6" cy="17.5" r="2.4"/><circle cx="16.6" cy="15.5" r="2.4"/></svg><strong>Звук</strong></button><button class="card93 short" id="hands93"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5V6M12 18v2.5M3.5 12H6M18 12h2.5"/></svg><strong>Керування</strong></button><button class="card93 short" id="suitTitle97"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 14 0v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M8 12.2c0-2 1.6-3.2 4-3.2s4 1.2 4 3.2-1.6 2.6-4 2.6-4-.6-4-2.6zM8.5 17.5 7.6 21m7.9-3.5.9 3.5"/></svg><strong>Скафандр</strong></button><button class="card93 short" id="copies93"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5zM4 8.5l8 4.5 8-4.5M12 13v7"/></svg><strong>Копії саду</strong></button></div></div>
 <div class="page93 hidden" id="lobby92"><p id="say92" role="status"></p><div class="track92"><div id="bar92"></div></div><small id="sub92"></small><button id="own92">До свого саду</button></div>
 </div></div><small id="version93"></small></section>
 <section class="hidden" id="shop20"><div class="panel">
@@ -414,7 +433,7 @@ body:not(.pair92) #near92{display:none}#menu .pair91{grid-template-columns:1fr 1
 <div id="dots74" aria-hidden="true"></div><small id="count74"></small>
 <div id="card74"><h2 id="name74"></h2><p id="text74"></p></div>
 <div id="keys74"><button id="prev74" aria-label="Попереднє">‹</button><button id="next74" aria-label="Наступне">›</button><button id="far74" aria-label="Далі від мене">−</button><button id="near74" aria-label="Ближче">+</button><button id="tour74" aria-pressed="false">Спокійна мандрівка</button><button id="exit74">Відійти</button></div></section>
-<section id="menu" class="hidden"><div class="panel"><div class="info"><div class="pair"><h2>Карта саду</h2><div id="bioOpen"></div></div><p id="summary"></p><div id="map95"><canvas id="map" role="img" aria-label="Карта саду" tabindex="0" width="1" height="1"></canvas><div id="tell95" class="hidden" role="status"></div><div id="zoom95"><button id="in95" aria-label="Наблизити">+</button><button id="out95" aria-label="Віддалити">−</button></div></div><div class="bar95"><div id="legend95"><span id="lgMe95"><canvas></canvas>Ти</span><span id="lgFriend95" class="hidden"><canvas></canvas>Друг</span><span id="lgBase95"><canvas></canvas>База</span><span id="lgCar95" class="hidden"><canvas></canvas>Транспорт</span><span><i class="green95"></i>Засіяно</span><span id="lgCrater95"><i class="ring95"></i>Кратер, майбутнє озеро</span><span id="lgLake95" class="hidden"><i class="lake95"></i>Озеро</span></div><div class="mapTools"><button id="me95">До мене</button><button id="all95">Увесь сад</button><button id="enlarge">Розгорнути</button></div></div></div><div class="options"><button id="planet15">Еволюція планети</button><button id="grid">Межі ділянок</button><button id="night">Приглушене світло</button><div class="soundButtons pair91"><button id="menu92">Гра вдвох</button><button id="near92">До друга</button><button id="home">На платформу</button><button class="full"><span id="fullText91">На весь екран</span></button></div><div class="soundButtons"><button id="graphics">Графіка</button><button id="mixerOpen">Звук</button></div><div class="soundButtons"><button id="input15">Керування</button><button id="help">Як грати</button></div><button class="primary" id="resume">Продовжити</button><div class="soundButtons"><button id="backups151">Копії саду</button><button id="reset">Новий сад</button></div></div></div></section>
+<section id="menu" class="hidden"><div class="panel"><div class="info"><div class="pair"><h2>Карта саду</h2><button id="suitMenu97"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 14 0v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M8 12.2c0-2 1.6-3.2 4-3.2s4 1.2 4 3.2-1.6 2.6-4 2.6-4-.6-4-2.6zM8.5 17.5 7.6 21m7.9-3.5.9 3.5"/></svg>Скафандр</button><div id="bioOpen"></div></div><p id="summary"></p><div id="map95"><canvas id="map" role="img" aria-label="Карта саду" tabindex="0" width="1" height="1"></canvas><div id="tell95" class="hidden" role="status"></div><div id="zoom95"><button id="in95" aria-label="Наблизити">+</button><button id="out95" aria-label="Віддалити">−</button></div></div><div class="bar95"><div id="legend95"><span id="lgMe95"><canvas></canvas>Ти</span><span id="lgFriend95" class="hidden"><canvas></canvas>Друг</span><span id="lgBase95"><canvas></canvas>База</span><span id="lgCar95" class="hidden"><canvas></canvas>Транспорт</span><span><i class="green95"></i>Засіяно</span><span id="lgCrater95"><i class="ring95"></i>Кратер, майбутнє озеро</span><span id="lgLake95" class="hidden"><i class="lake95"></i>Озеро</span></div><div class="mapTools"><button id="me95">До мене</button><button id="all95">Увесь сад</button><button id="enlarge">Розгорнути</button></div></div></div><div class="options"><button id="planet15">Еволюція планети</button><button id="grid">Межі ділянок</button><button id="night">Приглушене світло</button><div class="soundButtons pair91"><button id="menu92">Гра вдвох</button><button id="near92">До друга</button><button id="home">На платформу</button><button class="full"><span id="fullText91">На весь екран</span></button></div><div class="soundButtons"><button id="graphics">Графіка</button><button id="mixerOpen">Звук</button></div><div class="soundButtons"><button id="input15">Керування</button><button id="help">Як грати</button></div><button class="primary" id="resume">Продовжити</button><div class="soundButtons"><button id="backups151">Копії саду</button><button id="reset">Новий сад</button></div></div></div></section>
 <section class="hidden" id="storage151"><div class="panel"><h2>Копії саду</h2><p id="notice151"></p>
 <div class="soundButtons hidden" id="review151"><button id="cancel151">Скасувати</button><button id="apply151" class="primary">Відновити</button></div>
 <button id="make151">Зберегти власну копію</button>
@@ -432,7 +451,7 @@ body:not(.pair92) #near92{display:none}#menu .pair91{grid-template-columns:1fr 1
 <label>Інерція руху <b id="moveVal"></b><input type="range" id="move15" min="0" max="100"></label>
 <div class="soundButtons"><button id="reset15">Стандартні</button><button class="primary" id="return15">Готово</button></div></div></section>
 <section id="mixer123" class="hidden"><div class="panel"><h2>Звук</h2><div class="volumes"><label>Загальна<span id="nummaster"></span><input type="range" id="volmaster" min="0" max="100" step="1"></label><label>Ембієнт<span id="numambient"></span><input type="range" id="volambient" min="0" max="100" step="1"></label><label>Вітер і листя<span id="numnature"></span><input type="range" id="volnature" min="0" max="100" step="1"></label><label>Дощ<span id="numrain"></span><input type="range" id="volrain" min="0" max="100" step="1"></label><label>Озера та бризки<span id="numwater"></span><input type="range" id="volwater" min="0" max="100" step="1"></label><label>Кроки й стрибки<span id="numfeet"></span><input type="range" id="volfeet" min="0" max="100" step="1"></label><label>Посів<span id="numgrow"></span><input type="range" id="volgrow" min="0" max="100" step="1"></label><label>Птахи й цвіркуни<span id="numlife"></span><input type="range" id="vollife" min="0" max="100" step="1"></label><label>Сигнали подій<span id="numtones"></span><input type="range" id="voltones" min="0" max="100" step="1"></label></div><div class="soundButtons"><button id="mute123">Вимкнути звук</button><button id="mixDone" class="primary">Готово</button></div></div></section><section id="quality" class="hidden"><div class="panel">
-<small>ВЕБВЕРСІЯ　 /　 0.44.0</small><h2>Графіка</h2>
+<small>ВЕБВЕРСІЯ　 /　 0.45.0</small><h2>Графіка</h2>
 <div class="tune"><div><label>Деталізація</label>
 <div id="modes"><button>Еко</button><button>Висока</button><button>Ультра</button></div>
 <button id="cycle">Доба</button><button id="weather12">Погода</button><button id="distance151"></button><button id="mist">Серпанок</button><p id="about"></p></div>
@@ -453,6 +472,7 @@ body:not(.pair92) #near92{display:none}#menu .pair91{grid-template-columns:1fr 1
 <div class="small92"><button id="copy92">Скопіювати</button><button id="fresh92">Новий код</button><button id="report92">Звіт</button><button id="shut92">Зачинити</button></div><small id="note92" role="status"></small>
 <div class="soundButtons"><button id="done92">Назад</button><button id="walk92">До саду</button></div></div></div></section>
 <section class="hidden" id="enter92"><div class="panel"><h2>Піти в гості</h2><p>Встав посилання або код, який надіслав друг. Твій власний сад при цьому не зміниться.</p><input id="typed92" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="k7m2p-x4d9q" aria-label="Код запрошення"><small id="bad92" role="status"></small><div class="soundButtons"><button id="back92">Назад</button><button id="go92" class="primary">Увійти</button></div></div></section>
+<section class="hidden" id="closet97" role="dialog" aria-label="Скафандр"><div class="panel"><div id="stage97"><canvas id="figure97" role="img" aria-label="Твій скафандр, його можна крутити"></canvas></div><div class="side97"><h2>Скафандр</h2><div id="list97"></div><p><strong id="name97"></strong><span id="text97"></span></p><button id="done97" class="primary">Готово</button></div></div></section>
 <section id="tips" class="hidden" role="dialog" aria-label="Як грати"><div class="panel"><h2>Як грати</h2><div class="text60"><dl id="moves60">
 <div class="touch60"><dt>Іти</dt><dd>веди пальцем по лівій половині екрана</dd></div>
 <div class="touch60"><dt>Озиратися</dt><dd>веди пальцем по правій половині</dd></div>
@@ -535,11 +555,14 @@ class Field{
 }
 </script><script>
 // ---- Link between two players (92). Knows nothing about the game.
-// Three free public message brokers introduce the two devices to each other. Then the devices try to talk directly (WebRTC).
-// Where a mobile network does not allow that, everything keeps going through the fastest broker, so the walk works either way.
+// Our own small service (94) introduces the two devices to each other. Then the devices try to talk directly (WebRTC).
+// Where a mobile network does not allow that, everything keeps going through the service, so the walk works either way.
+// Three free public brokers are the spare: they are opened when the service does not answer (its free daily limit is used up, a network blocks it)
+// and while nobody has come yet, because a version before 94 knows only them.
 // Everything that leaves the device through a broker is encrypted with a key made from the invitation code.
 const Link92=(()=>{
 const BROKERS=[['emqx','wss://broker.emqx.io:8084/mqtt'],['hivemq','wss://broker.hivemq.com:8884/mqtt'],['eclipse','wss://mqtt.eclipseprojects.io:443/mqtt']]
+const OWN='wss://link.green-horizon.workers.dev'
 const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]
 const ALPHABET='23456789abcdefghjkmnpqrstuvwxyz',now=()=>performance.now()
 const enc=new TextEncoder,dec=new TextDecoder,hex=b=>Array.from(b,v=>v.toString(16).padStart(2,'0')).join('')
@@ -548,12 +571,15 @@ const newCode=()=>{let s='';while(s.length<10){const v=crypto.getRandomValues(ne
 const clean=t=>{t=String(t||'').trim();const m=t.match(/#(.+)$/);t=(m?m[1]:t).toLowerCase().replace(/[^a-z0-9]/g,'');return t.length===10&&[...t].every(c=>ALPHABET.includes(c))?t:''}
 const show=c=>c.slice(0,5)+'-'+c.slice(5)
 // A small MQTT 3.1.1 client: only what is needed here (QoS 0).
+// With topic null it speaks to our own service instead: whole messages, no wrapping, and the address already says who is where.
 function broker(name,url,topic,on){
  let ws=null,buf=new Uint8Array(0),up=false,wait=1000,timer=0,beat=0,dead=false,heard=0
- const b={name,up:()=>up,fails:0,opened:0}
+ const own=topic===null,b={name,own,up:()=>up,fails:0,opened:0}
  const str=s=>{const a=enc.encode(s);return [a.length>>8,a.length&255,...a]}
  const packet=(head,body)=>{let n=body.length;const len=[];do{let v=n%128;n=n/128|0;len.push(n?v|128:v)}while(n);const out=new Uint8Array(1+len.length+body.length);out[0]=head;out.set(len,1);out.set(body,1+len.length);return out}
  const raw=p=>{if(ws&&ws.readyState===1)ws.send(p)}
+ const ready=()=>{clearTimeout(timer);up=true;wait=1000;b.opened++;beat=setInterval(()=>{ping();if(now()-heard>45000)drop()},18000);on.change()}
+ const ping=()=>raw(own?'i':packet(0xC0,[]))
  function drop(){
   clearInterval(beat);clearTimeout(timer);const old=ws;ws=null
   if(old){old.onopen=old.onmessage=old.onclose=old.onerror=null;try{old.close()}catch{}}
@@ -564,12 +590,13 @@ function broker(name,url,topic,on){
  function open(){
   clearTimeout(timer);if(dead||ws)return
   buf=new Uint8Array(0)
-  try{ws=new WebSocket(url,'mqtt')}catch{return drop()}
+  try{ws=own?new WebSocket(url):new WebSocket(url,'mqtt')}catch{return drop()}
   ws.binaryType='arraybuffer';timer=setTimeout(drop,9000)
-  ws.onopen=()=>raw(packet(0x10,[...str('MQTT'),4,2,0,40,...str('gh'+hex(crypto.getRandomValues(new Uint8Array(9))))]))
+  ws.onopen=()=>own?(heard=now(),ready()):raw(packet(0x10,[...str('MQTT'),4,2,0,40,...str('gh'+hex(crypto.getRandomValues(new Uint8Array(9))))]))
   ws.onclose=ws.onerror=drop
   ws.onmessage=e=>{
    heard=now()
+   if(own){if(typeof e.data!=='string')on.message(new Uint8Array(e.data),b);return}
    const add=new Uint8Array(e.data),all=new Uint8Array(buf.length+add.length);all.set(buf);all.set(add,buf.length);buf=all
    for(;;){
     let n=0,k=1,i=1,v
@@ -578,15 +605,15 @@ function broker(name,url,topic,on){
     if(buf.length<i+n)return
     const type=buf[0]>>4,body=buf.slice(i,i+n);buf=buf.slice(i+n)
     if(type===2){if(body[1])return drop();raw(packet(0x82,[0,1,...str(topic),0]))}
-    else if(type===9){clearTimeout(timer);up=true;wait=1000;b.opened++;beat=setInterval(()=>{raw(packet(0xC0,[]));if(now()-heard>45000)drop()},18000);on.change()}
+    else if(type===9)ready()
     else if(type===3){const t=body[0]<<8|body[1];on.message(body.slice(2+t),b)}
    }
   }
  }
- b.send=(to,data)=>{if(!up)return false;const t=str(to),p=new Uint8Array(t.length+data.length);p.set(t);p.set(data,t.length);raw(packet(0x30,p));return true}
+ b.send=(to,data)=>{if(!up)return false;if(own){raw(data);return true}const t=str(to),p=new Uint8Array(t.length+data.length);p.set(t);p.set(data,t.length);raw(packet(0x30,p));return true}
  b.waiting=()=>ws?ws.bufferedAmount:0
  // A phone that slept may hold a dead socket that still looks open.
- b.wake=()=>{if(dead)return;if(!ws){wait=1000;return open()}if(!up)return;const at=now();raw(packet(0xC0,[]));setTimeout(()=>{if(ws&&up&&heard<at){wait=1000;drop()}},3500)}
+ b.wake=()=>{if(dead)return;if(!ws){wait=1000;return open()}if(!up)return;const at=now();ping();setTimeout(()=>{if(ws&&up&&heard<at){wait=1000;drop()}},3500)}
  b.close=()=>{dead=true;drop()}
  open();return b
 }
@@ -615,7 +642,7 @@ function open(code,host,on,opt={}){
  const directWell=()=>directOpen()&&now()-path('direct').heard<5000
  function relay(){
   let best=null,b=Infinity
-  for(const x of brokers)if(x.up()){const p=path(x.name),late=now()-p.heard>12000,v=(late?1e5:0)+(p.rtt||9e3);if(v<b){b=v;best=x}}
+  for(const x of brokers)if(x.up()){const p=path(x.name),late=now()-p.heard>12000;if(x.own&&!late)return x;const v=(late?1e5:0)+(p.rtt||9e3);if(v<b){b=v;best=x}}
   return best
  }
  const kind=()=>directWell()?'direct':relay()?'relay':''
@@ -648,8 +675,8 @@ function open(code,host,on,opt={}){
   const body=f.subarray(9),p=path(from==='direct'?'direct':from.name)
   let o=null
   if(type!==POSE&&type!==CHUNK)try{o=JSON.parse(dec.decode(body))}catch{return}
-  if(type===HELLO){if(host)hello(o,ep);return}
-  if(type===WELCOME){if(!host&&o&&o.to===me)welcome(o,ep);return}
+  if(type===HELLO){if(host)hello(o,ep,p);return}
+  if(type===WELCOME){if(!host&&o&&o.to===me)welcome(o,ep,p);return}
   if(type===BUSY){if(!host&&o?.to===me&&!peer)on.busy?.(o.why);return}
   // From here on only the other player counts.
   if(!peer||ep!==peerEpoch)return
@@ -669,21 +696,21 @@ function open(code,host,on,opt={}){
   if(state==='lost'){stat.gaps.push(Math.round(gap));on.back?.();set('together')}
  }
  // ---- Meeting
- function hello(o,ep){
+ function hello(o,ep,p){
   if(!o||typeof o.me!=='string')return
   if(o.v!==PROTO)return sendJson(BUSY,{to:o.me,why:'version'})
   if(peer&&peer!==o.me&&now()-lastSeen<12000)return sendJson(BUSY,{to:o.me,why:'busy'})
   const fresh=peer!==o.me||peerEpoch!==ep,first=peer!==o.me
   if(fresh){rtc?.end();rtc=null;tries=0;nextTry=0;paths.forEach(p=>p.heard=-1e9)}
-  peer=o.me;peerEpoch=ep;seenPeer()
+  peer=o.me;peerEpoch=ep;p.heard=now();seenPeer()
   sendJson(WELCOME,{to:o.me,me,v:PROTO})
   if(!stat.firstPeer)stat.firstPeer=now()-began
   if(fresh){joinedAt=now();set('together');on.peer?.({have:!!o.have,gz:!!o.gz,first})}
  }
- function welcome(o,ep){
+ function welcome(o,ep,p){
   const fresh=peerEpoch!==ep
   if(fresh){rtc?.end();rtc=null;paths.forEach(p=>p.heard=-1e9)}
-  peer=o.me;peerEpoch=ep;seenPeer()
+  peer=o.me;peerEpoch=ep;p.heard=now();seenPeer()
   if(!stat.firstPeer)stat.firstPeer=now()-began
   set('together');if(fresh){joinedAt=now();on.peer?.({first:true})}
  }
@@ -759,7 +786,23 @@ function open(code,host,on,opt={}){
   if(host&&state==='together'&&!directWell()&&now()>nextTry&&now()-(rtc?.born??-1e9)>9000&&tries<8)offer()
   for(const c of coming.values())if(!c.done&&now()-c.at>1600){const miss=[];for(let i=0;i<c.n&&miss.length<200;i++)if(!c.have.has(i))miss.push(i);c.at=now();sendJson(NEED,{id:c.id,miss})}
  }
- const clock=setInterval(tick,500)
+ const add=(name,url,topic)=>brokers.push(broker(name,url,topic,{message:fromBroker,change(){
+  const n=brokers.filter(b=>b.up()).length;note('brokers '+n)
+  if(n&&!stat.firstBroker)stat.firstBroker=now()-began
+  if(n&&(state==='start'||state==='offline')){set('waiting');lastHello=-1e9;tick()}
+ }}))
+ let ownDown=now(),spareUntil=0
+ function spares(){
+  if(closed||!key||!brokers.length)return
+  const own=brokers[0],t=now(),with94=state==='together'&&(peerAway||t-lastSeen<4000)&&t-path(own.name).heard<20000
+  if(own.up())ownDown=t
+  // Together through our service, or directly while the service still carries the greetings: the spare is not needed.
+  if(t-ownDown>2500||!with94&&t-began>4000)spareUntil=t+15000
+  const open=brokers.length>1
+  if(!open&&t<spareUntil)for(const [name,url] of BROKERS)add(name,url,'gh92/'+room+(host?'/h':'/g'))
+  else if(open&&t>=spareUntil)for(const b of brokers.splice(1))b.close()
+ }
+ const clock=setInterval(()=>{spares();tick()},500)
  function wake(){if(document.hidden||closed)return;brokers.forEach(b=>b.wake());if(host&&!directWell()){tries=0;nextTry=0}lastHello=lastPing=lastWide=-1e9;tick()}
  document.addEventListener('visibilitychange',wake);addEventListener('online',wake);addEventListener('pageshow',wake)
  const goodbye=()=>{if(peer)sendJson(BYE,{})}
@@ -769,12 +812,8 @@ function open(code,host,on,opt={}){
    const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('greenhorizon-guests-92'),iterations:100000,hash:'SHA-256'},base,384))
    if(closed)return
    room=hex(bits.slice(0,16));key=await crypto.subtle.importKey('raw',bits.slice(16),'AES-GCM',false,['encrypt','decrypt'])
-   for(const [name,url] of BROKERS)brokers.push(broker(name,url,'gh92/'+room+(host?'/h':'/g'),{message:fromBroker,change(){
-    const n=brokers.filter(b=>b.up()).length;note('brokers '+n)
-    if(n&&!stat.firstBroker)stat.firstBroker=now()-began
-    if(n&&(state==='start'||state==='offline')){set('waiting');lastHello=-1e9;tick()}
-   }}))
-   setTimeout(()=>{if(!closed&&state==='start')set('offline')},12000)
+   add('свій',OWN+'/1/'+room+(host?'/h/':'/g/')+hex(crypto.getRandomValues(new Uint8Array(6))),null)
+   setTimeout(()=>{if(!closed&&state==='start')set('offline')},14000)
   }catch(e){note('key '+e.name);set('offline')}
  })()
  const q=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,Math.floor(a.length*p))]:NaN
@@ -806,7 +845,7 @@ const app93=/\.invalid$/.test(location.hostname),SITE93='https://boikoilliia44-a
 let store92=null
 function memory92(real){
  // The controls are read from the real settings but not written: the host's early life of the garden sits in the same note.
- const own=/^(visual02|sound123|grid|dusk|view55)$/,mem=new Map(),keep=k=>real&&own.test(k)
+ const own=/^(visual02|sound123|grid|dusk|view55|suit97)$/,mem=new Map(),keep=k=>real&&own.test(k)
  if(real&&real.getItem('options15'))mem.set('options15',real.getItem('options15'))
  const api={
   getItem(k){return keep(k)?real.getItem(k):mem.has(k)?mem.get(k):null},
@@ -4150,107 +4189,345 @@ $('home').onclick=()=>{home();save();resume()}
 const HIP47=.93,KNEE47=.50,ANKLE47=.095,THIGH47=HIP47-KNEE47,SHIN47=KNEE47-ANKLE47,BALL47=.085,HEEL47=-.115,BACK47=.24
 const bones47={pelvis:0,torso:1,head:2,thigh:3,shin:5,foot:7,toe:9,upper:11,fore:13} // paired bones: +0 left, +1 right
 let body47=null
-function model47(){
- const V=[],I=[],TAU4=Math.PI*2
- const suit=[.93,.91,.86],panel=[.47,.50,.52],dark=[.24,.24,.25],accent=[.47,.70,.50],shell=[.96,.95,.92],boot=[.70,.69,.67],metal=[.62,.64,.66]
- // A tube through closed rings. Rings are [points], attributes come from skin(p) and paint(ring,point).
- function loft(rings,skin,paint,closeA,closeB){
- const n=rings[0].length,first=V.length/13,m=rings.length
- const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]]
- const center=r=>r.reduce((s,p)=>[s[0]+p[0]/n,s[1]+p[1]/n,s[2]+p[2]/n],[0,0,0])
- // Outward sign is found once for the whole tube.
- const normal=(j,i)=>{
- const a=sub(rings[j][(i+1)%n],rings[j][(i+n-1)%n]),b=sub(rings[Math.min(m-1,j+1)][i],rings[Math.max(0,j-1)][i])
- const c=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],l=Math.hypot(...c)||1
- return [c[0]/l,c[1]/l,c[2]/l]
- }
- let sign=0
- const mid=m>>1,cm=center(rings[mid])
- for(let i=0;i<n;i++){const q=normal(mid,i),d=sub(rings[mid][i],cm);sign+=q[0]*d[0]+q[1]*d[1]+q[2]*d[2]}
- sign=Math.sign(sign)||1
- const put=(p,q,c,mat)=>{const [a,b,w]=skin(p);V.push(p[0],p[1],p[2],q[0],q[1],q[2],c[0],c[1],c[2],mat,a,b,w)}
- for(let j=0;j<m;j++)for(let i=0;i<n;i++){const [c,mat]=paint(j,i,rings[j][i]);put(rings[j][i],normal(j,i).map(v=>v*sign),c,mat)}
- for(let j=0;j<m-1;j++)for(let i=0;i<n;i++){const a=first+j*n+i,b=first+j*n+(i+1)%n;I.push(a,b,a+n,b,b+n,a+n)}
- for(const [on,j,k] of [[closeA,0,1],[closeB,m-1,m-2]])if(on){
- const c=center(rings[j]),d=sub(c,center(rings[k])),l=Math.hypot(...d)||1,q=d.map(v=>v/l),o=V.length/13,[col,mat]=paint(j,0,rings[j][0])
- put(c,q,col,mat);for(let i=0;i<n;i++)put(rings[j][i],q,col,mat)
- for(let i=0;i<n;i++)I.push(o,o+1+i,o+1+(i+1)%n)
- }
- }
- // Rounded-rectangle ring. e=2 is an ellipse, larger is boxier.
- const oval=(x,y,z,rx,rz,e=2,n=26)=>Array.from({length:n},(_,i)=>{const a=i/n*TAU4,c=Math.cos(a),s=Math.sin(a),k=(Math.abs(c)**e+Math.abs(s)**e)**(-1/e);return [x+rx*c*k,y,z+rz*s*k]})
+// ---- Space suits (97). Five models on one skeleton: every vertex follows two of the 15 bones, so all movements, seats and vehicles fit every suit.
+// Rest pose in metres: x right, y up, z forward. Material numbers are explained in the shader of the suit (init47).
+const suits97=[
+ {id:'obriy',name:'Обрій',text:'Легкий світлий скафандр на щодень.'},
+ {id:'mandrivnyk',name:'Мандрівник',text:'Наплічник, ковдра й ліхтарі для далеких прогулянок.'},
+ {id:'zorianyi',name:'Зоряний',text:'Темний, із тихими вогниками. Найгарніший уночі.'},
+ {id:'vodolaz',name:'Водолаз',text:'Мідний шолом і балони, як у старих мандрівках під водою.'},
+ {id:'sadivnyk',name:'Садівник',text:'Капелюх, фартух і маленький сад за плечима.'}
+]
+function model97(kind){
+ const V=[],I=[],TAU4=Math.PI*2,B=bones47
+ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],len=a=>Math.hypot(...a)||1,one=a=>{const l=len(a);return a.map(v=>v/l)}
+ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
  const soft=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
- // Smooth radius along a limb from a short table.
+ // Heights of the rings: close together where a joint folds, sparse elsewhere, exact where a colour changes.
+ const levels=(top,low,joint,half,cuts,step=.021)=>{const L=[top,low,...cuts.filter(y=>y<top&&y>low)];for(let y=joint+half;y>joint-half-.001;y-=.00575)if(y<top&&y>low)L.push(y);const S=[...new Set(L.map(v=>+v.toFixed(5)))].sort((a,b)=>b-a),R=[S[0]];for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i],n=Math.ceil((a-b)/step-.01);for(let k=1;k<=n;k++)R.push(a+(b-a)*k/n)}return R}
+ const only=b=>()=>[b,b,0],bump=(x,c,w)=>Math.exp(-(((x-c)/w)**2))
+ const vert=(p,q,c,skin)=>{const [a,b,w]=skin(p);return V.push(p[0],p[1],p[2],q[0],q[1],q[2],c[0],c[1],c[2],c[3]||0,a,b,w)/13-1}
+ // A skin through closed rings. paint(j,i) colours the piece between ring j and j+1, so two colours meet in a clean line. A ring given twice makes a hard edge.
+ function loft(rings,skin,paint,closeA,closeB){
+  const n=rings[0].length,m=rings.length,color=typeof paint==='function'?paint:()=>paint
+  const center=r=>r.reduce((s,p)=>add(s,p,1/n),[0,0,0])
+  const normal=(j,i)=>cross(sub(rings[j][(i+1)%n],rings[j][(i+n-1)%n]),sub(rings[Math.min(m-1,j+1)][i],rings[Math.max(0,j-1)][i]))
+  let sign=0
+  for(let j=0;j<m;j++){const c=center(rings[j]);for(let i=0;i<n;i+=3)sign+=Math.sign(dot(normal(j,i),sub(rings[j][i],c)))}
+  sign=Math.sign(sign)||1
+  const N=rings.map((r,j)=>r.map((_,i)=>{const q=normal(j,i);if(Math.hypot(...q)<1e-12)return one(sub(center(rings[j]),center(rings[j?j-1:1])));return one(q).map(v=>v*sign)}))
+  const seen=new Map(),at=(j,i,c)=>{i%=n;const k=(j*n+i)+':'+c;let v=seen.get(k);if(v===undefined){v=vert(rings[j][i],N[j][i],c,skin);seen.set(k,v)}return v}
+  for(let j=0;j<m-1;j++)for(let i=0;i<n;i++){
+   const c=color(j,i);if(!c)continue
+   const a=at(j,i,c),b=at(j,i+1,c),d=at(j+1,i,c),e=at(j+1,i+1,c);I.push(a,b,d,b,e,d)
+  }
+  for(const [on,j,k] of [[closeA,0,1],[closeB,m-1,m-2]])if(on){
+   const c=center(rings[j]);let q=sub(c,center(rings[k]));if(Math.hypot(...q)<1e-9)q=sub(c,center(rings[m>>1]));q=one(q)
+   const col=color(Math.min(j,m-2),0),o=vert(c,q,col,skin);rings[j].forEach(p=>vert(p,q,col,skin));for(let i=0;i<n;i++)I.push(o,o+1+i,o+1+(i+1)%n)
+  }
+ }
+ const oval=(x,y,z,rx,rz,e=2,n=26)=>Array.from({length:n},(_,i)=>{const a=i/n*TAU4,c=Math.cos(a),s=Math.sin(a),k=(Math.abs(c)**e+Math.abs(s)**e)**(-1/e);return [x+rx*c*k,y,z+rz*s*k]})
  const along=(t,y)=>{let i=1;while(i<t.length-1&&y<t[i][0])i++;const a=t[i-1],b=t[i],k=soft(a[0],b[0],y);return a.map((v,q)=>v+(b[q]-v)*k)}
- const only=b=>()=>[b,b,0]
+ // Turned part around any axis. Profile = [radius, height]; sharp corners stay sharp.
+ function lathe(o,axis,profile,skin,paint,n=20){
+  const w=one(axis),u=one(cross(Math.abs(w[1])>.9?[1,0,0]:[0,1,0],w)),v=cross(w,u),P=[],from=[]
+  profile.forEach((p,j)=>{P.push(p);from.push(j)
+   const a=profile[j-1],b=profile[j+1];if(a&&b){const d1=[p[0]-a[0],p[1]-a[1]],d2=[b[0]-p[0],b[1]-p[1]],c=(d1[0]*d2[0]+d1[1]*d2[1])/(Math.hypot(...d1)*Math.hypot(...d2)||1);if(c<.80){P.push(p);from.push(j)}}})
+  loft(P.map(([r,h])=>Array.from({length:n},(_,i)=>{const a=i/n*TAU4;return add(add(add(o,w,h),u,Math.max(r,1e-4)*Math.cos(a)),v,Math.max(r,1e-4)*Math.sin(a))})),skin,typeof paint==='function'?(j,i)=>paint(from[j],i):paint,false,false)
+ }
+ // Box with round edges and exact normals. turn = [x,y,z] rotation; taper narrows the top.
+ function rbox(o,size,r,skin,col,turn,taper=0,q=r<.0125?r<.006?1:2:3){
+  const h=size.map(v=>v/2-r),[ax,ay,az]=turn||[0,0,0]
+  const spin=p=>{let [x,y,z]=p,c=Math.cos(ax),s=Math.sin(ax);[y,z]=[y*c-z*s,y*s+z*c];c=Math.cos(ay);s=Math.sin(ay);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(az);s=Math.sin(az);return [x*c-y*s,x*s+y*c,z]}
+  const lat=[],lon=[],first=[]
+  for(let k=0;k<=q;k++)lat.push([-1,-Math.PI/2+k/q*Math.PI/2]);for(let k=0;k<=q;k++)lat.push([1,k/q*Math.PI/2])
+  for(let e=0;e<4;e++)for(let k=0;k<=q;k++)lon.push([[1,1],[-1,1],[-1,-1],[1,-1]][e].concat((e+k/q)*Math.PI/2))
+  for(const [sy,f] of lat){const row=[];for(const [sx,sz,a] of lon){
+   const N=[Math.cos(f)*Math.cos(a),Math.sin(f),Math.cos(f)*Math.sin(a)],y=sy*h[1]+r*N[1],k=1-taper*(y/size[1]+.5)
+   row.push(vert(add(o,spin([(sx*h[0]+r*N[0])*k,y,(sz*h[2]+r*N[2])*k])),spin(N),col,skin))}first.push(row)}
+  for(let j=0;j<first.length-1;j++)for(let i=0;i<lon.length;i++){const e=(i+1)%lon.length,a=first[j],b=first[j+1];I.push(a[i],a[e],b[i],a[e],b[e],b[i])}
+ }
+ // Hose, strap or frame along points. r is a number or r(t); flat squeezes it across the outward direction.
+ function tube(points,r,skin,paint,closed=false,n=8,flat=1,out=null){
+  const m=points.length,rad=typeof r==='function'?r:()=>r;let u=null;const rings=[]
+  for(let j=0;j<m+(closed?1:0);j++){
+   const p=points[j%m],d=one(sub(points[closed?(j+1)%m:Math.min(m-1,j+1)],points[closed?(j+m-1)%m:Math.max(0,j-1)]))
+   let w=out?out(p):u||(Math.abs(d[1])<.8?[0,1,0]:[0,0,1]);w=one(add(w,d,-dot(w,d)));u=w
+   const v=cross(d,w),k=rad(j/(m-1));rings.push(Array.from({length:n},(_,i)=>{const a=i/n*TAU4;return add(add(p,w,k*flat*Math.cos(a)),v,k*Math.sin(a))}))
+  }
+  loft(rings,skin,paint,!closed,!closed)
+ }
+ // Smooth curve through a few points
+ const curve=(P,n=14)=>Array.from({length:n+1},(_,k)=>{const t=k/n*(P.length-1),i=Math.min(P.length-2,t|0),f=t-i,a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];return [0,1,2].map(q=>.5*(2*b[q]+(c[q]-a[q])*f+(2*a[q]-5*b[q]+4*c[q]-d[q])*f*f+(3*b[q]-a[q]-3*c[q]+d[q])*f*f*f))})
+ // Leaf or petal: a bent blade, visible from both sides.
+ function blade(o,dir,up,long,wide,bend,col,skin,n=5){
+  const d=one(dir),s=one(cross(d,up)),q=one(cross(s,d)),L=[]
+  for(let k=0;k<=n;k++){const t=k/n,w=wide*Math.sin(Math.PI*(.10+.90*t)**.75)*(k===n?0:1),c=add(add(o,d,long*t),q,bend*long*(t-t*t*1.6)),N=one(add(q,d,-bend*(1-3.2*t)));L.push([vert(add(c,s,-w),one(add(N,s,-.35)),col,skin),vert(add(c,q,-.12*w),N,col.map((v,i)=>i<3?v*.88:v),skin),vert(add(c,s,w),one(add(N,s,.35)),col,skin)])}
+  for(let k=0;k<n;k++){const a=L[k],b=L[k+1];for(const i of [0,1])I.push(a[i],a[i+1],b[i],a[i+1],b[i+1],b[i])}
+ }
+ // Point on a helmet seen from its centre
+ const ball=(c,R,az,el,k=0)=>[c[0]+(R[0]+k)*Math.sin(az)*Math.cos(el),c[1]+(R[1]+k)*Math.sin(el),c[2]+(R[2]+k)*Math.cos(az)*Math.cos(el)]
+ // A window lying on the helmet, a little domed, with a frame around it. edge(a) gives azimuth and height of the border.
+ function window97(c,R,edge,mid,lift,dome,col,frame,frameR,n=40,m=6){
+  const skin=only(2),rings=[]
+  for(let k=0;k<=m;k++){const t=k/m;rings.push(Array.from({length:n},(_,i)=>{const [a,e]=edge(i/n*TAU4);return ball(c,R,mid[0]+(a-mid[0])*t,mid[1]+(e-mid[1])*t,lift+dome*(1-t*t))}))}
+  const N=(k,i)=>{const q=k?rings[k]:rings[1],p=rings[k][i],A=sub(q[(i+1)%n],q[(i+n-1)%n]),D=k===0?null:sub(rings[Math.min(m,k+1)][i],rings[k-1][i]);const o=one([(p[0]-c[0])/R[0],(p[1]-c[1])/R[1],(p[2]-c[2])/R[2]]);if(!D)return o;const x=one(cross(A,D));return dot(x,o)<0?x.map(v=>-v):x}
+  const id=rings.map((r,k)=>r.map((p,i)=>vert(p,N(k,i),col,skin)))
+  for(let k=0;k<m;k++)for(let i=0;i<n;i++){const e=(i+1)%n;I.push(id[k][i],id[k][e],id[k+1][i],id[k][e],id[k+1][e],id[k+1][i])}
+  if(frame)tube(rings[m].map(p=>add(p,one(sub(p,c)),-.001)),frameR,skin,frame,true,7,.8,p=>sub(p,c))
+ }
+ const sq=(v,e)=>Math.sign(v)*Math.abs(v)**e
+ // ---- Colours: r, g, b, material
+ const K={
+  obriy:{cloth:[.89,.86,.79,0],panel:[.44,.60,.47,0],joint:[.25,.28,.29,7],accent:[.90,.50,.27,2],shell:[.90,.89,.85,5],plate:[.44,.60,.47,5],boot:[.90,.88,.82,2],toe:[.30,.34,.33,1],sole:[.22,.23,.23,1],glove:[.30,.34,.34,2],cuff:[.90,.50,.27,2],metal:[.72,.74,.75,3],visor:[.50,.76,.78,6]},
+  mandrivnyk:{cloth:[.80,.43,.23,0],panel:[.86,.72,.50,0],joint:[.33,.25,.20,7],accent:[.95,.80,.52,2],shell:[.93,.87,.74,5],plate:[.86,.72,.50,2],boot:[.42,.27,.18,9],toe:[.24,.18,.15,1],sole:[.19,.16,.14,1],glove:[.42,.27,.18,9],cuff:[.86,.72,.50,2],metal:[.70,.66,.58,3],visor:[1,.74,.34,6]},
+  zorianyi:{cloth:[.17,.20,.36,0],panel:[.27,.30,.52,0],joint:[.09,.10,.17,7],accent:[.42,.92,.90,4],shell:[.17,.19,.37,5],plate:[.27,.30,.54,5],boot:[.17,.19,.35,2],toe:[.10,.11,.19,1],sole:[.09,.09,.15,1],glove:[.13,.15,.27,2],cuff:[.42,.92,.90,4],metal:[.62,.66,.82,3],visor:[.46,.50,.90,6]},
+  vodolaz:{cloth:[.80,.66,.42,9],panel:[.66,.50,.29,9],joint:[.42,.29,.18,7],accent:[.88,.56,.27,3],shell:[.88,.56,.27,3],plate:[.88,.56,.27,3],boot:[.36,.24,.17,9],toe:[.88,.56,.27,3],sole:[.24,.20,.17,1],glove:[.40,.26,.17,9],cuff:[.88,.56,.27,3],metal:[.90,.70,.40,3],visor:[.42,.70,.72,6]},
+  sadivnyk:{cloth:[.88,.81,.67,9],panel:[.40,.53,.31,0],joint:[.36,.40,.28,7],accent:[.93,.72,.33,2],shell:[.93,.90,.81,5],plate:[.40,.53,.31,2],boot:[.34,.47,.30,1],toe:[.28,.40,.26,1],sole:[.86,.76,.55,1],glove:[.62,.44,.27,9],cuff:[.40,.53,.31,2],metal:[.78,.70,.52,3],visor:[.62,.84,.70,6]}
+ }[kind],is=k=>kind===k,leather=[.40,.26,.17,9],dark=[.17,.17,.18,2],torso=only(1)
+ // ---- Legs
+ const slim=is('zorianyi'),wide=is('vodolaz')?1.10:is('sadivnyk')?1.05:slim?.96:1.02
  for(const s of [-1,1]){
- const side=s>0?1:0,X=.098*s,T=bones47.thigh+side,S=bones47.shin+side,F=bones47.foot+side,O=bones47.toe+side
- const legSkin=p=>p[1]>.72?[bones47.pelvis,T,1-soft(.80,.99,p[1])]:p[1]>.30?[T,S,1-soft(KNEE47-.075,KNEE47+.075,p[1])]:[S,F,1-soft(ANKLE47+.02,ANKLE47+.10,p[1])]
- // [y, rx, rz, z offset]
- const leg=[[1.0,.088,.112,-.004],[.90,.098,.116,-.002],[.80,.097,.108,.004],[.68,.089,.096,.006],[.58,.079,.084,.006],[.50,.074,.080,.006],[.43,.073,.081,-.004],[.36,.074,.083,-.010],[.28,.066,.073,-.006],[.22,.062,.067,-.002]]
- const rings=[],at=[]
- for(let y=1.0;y>.2199;y-=.0125){
- const [,rx,rz,dz]=along(leg,y)
- // Soft bellows behind the knee and above the boot.
- const fold=.0032*Math.sin(y*210)*Math.exp(-(((y-KNEE47)/.085)**2))
- rings.push(oval(X*(y>.9?1:1+.02*(.9-y)),y,dz,rx+fold,rz+fold,2.15));at.push(y)
+  const side=s>0?1:0,X=.098*s,T=B.thigh+side,S=B.shin+side,F=B.foot+side,O=B.toe+side
+  const legSkin=p=>p[1]>.72?[B.pelvis,T,1-soft(.80,.99,p[1])]:p[1]>.30?[T,S,1-soft(KNEE47-.075,KNEE47+.075,p[1])]:[S,F,1-soft(ANKLE47+.02,ANKLE47+.10,p[1])]
+  const leg=[[1.0,.086,.112,-.003],[.93,.097,.127,-.002],[.88,.101,.127,.0],[.80,.101,.116,.004],[.68,.093,.101,.006],[.585,.084,.090,.006],[.55,.076,.082,.006],[.50,.073,.079,.006],[.455,.075,.082,-.002],[.42,.080,.088,-.006],[.36,.082,.090,-.010],[.285,.071,.078,-.006],[.262,.060,.066,-.004],[.22,.050,.056,-.002]]
+  const rings=[],at=levels(1.0,.22,.502,.052,[.93,.90,.555,.455,.35],is('vodolaz')?.0145:.021),n=26
+  for(const y of at){
+   const [,rx,rz,dz]=along(leg,y),k=1+(wide-1)*soft(1,.85,y)*soft(.27,.32,y)*(1-.6*bump(y,.50,.05)),fold=.0036*Math.sin(y*273)*bump(y,.50,.052)+(is('vodolaz')?.0035*Math.sin(y*92+s)*bump(y,.33,.09):0)
+   rings.push(oval(X*(y>.9?1:1+.02*(.9-y)),y,dz,rx*k+fold,rz*k+fold,2.2,n))
+  }
+  const outer=i=>{const a=i+.5;return s>0?(a<2.5||a>n-2.5):Math.abs(a-n/2)<2.5}
+  loft(rings,legSkin,(j,i)=>{const y=(at[j]+at[j+1])/2
+   if(Math.abs(y-.502)<.047)return K.joint
+   if(is('obriy')&&outer(i)&&y<.93)return K.panel
+   if(is('mandrivnyk')&&y<.455)return K.panel
+   if(is('zorianyi')&&outer(i))return K.panel
+   if(is('sadivnyk')&&y<.35)return K.panel
+   return K.cloth},false,false)
+  // Side light of the star suit
+  if(is('zorianyi')){const line=(a,b)=>{const P=[];for(let y=a;y>b;y-=.02){const [,rx,,dz]=along(leg,y);P.push([X*(y>.9?1:1+.02*(.9-y))+s*(rx*.965+.0005),y,dz])}tube(P,.0042,legSkin,K.accent,false,6,.8)};line(.92,.565);line(.445,.285)}
+  // Knee guard
+  const guard=is('vodolaz')?.86:is('zorianyi')?.86:1
+  if(!is('sadivnyk')){
+   const K1=()=>[S,T,.5];rbox([X,KNEE47+.002,is('vodolaz')?.073:.068],[.108*guard,.156*guard,.056],.025,K1,is('vodolaz')?leather:K.plate,[0,0,0],0,4)
+   if(is('obriy'))rbox([X,KNEE47+.002,.0945],[.050,.013,.006],.0025,K1,K.accent)
+   if(is('mandrivnyk'))rbox([X,KNEE47+.002,.080],[.100,.020,.040],.008,K1,leather)
+   if(slim)rbox([X,KNEE47+.002,.0945],[.006,.070,.005],.002,K1,K.accent)
+  }else rbox([X,KNEE47,.080],[.092,.115,.034],.0145,()=>[S,T,.5],leather)
+  // Boot
+  const N=32,big=is('vodolaz')?1.05:1,outline=(y,front,back,half,toe,grow=0)=>Array.from({length:N},(_,i)=>{
+   const a=i/N*TAU4,c=Math.cos(a),q=Math.sin(a),k=(Math.abs(c)**2.5+Math.abs(q)**2.5)**(-1/2.5),f=front+grow,b=back-grow
+   const z=(f+b)/2+(f-b)/2*q*k,t=(z-b)/(f-b),w=(half+grow)*big*(1-.16*bump(t,.40,.17)*toe)*(t<.45?1-.10*toe:1)
+   return [X*1.02+w*c*k+s*.006*toe*Math.sin(t*3),y,z]})
+  const footSkin=p=>p[2]>BALL47-.03&&p[1]<.12?[F,O,soft(BALL47-.03,BALL47+.03,p[2])]:p[1]>ANKLE47+.02?[F,S,soft(ANKLE47+.02,ANKLE47+.10,p[1])]:[F,F,0]
+  const at2=(v,g=0)=>outline(v[0],v[1],v[2],v[3],v[4]??1,g)
+  loft([[0,.160,-.130,.056],[.007,.167,-.137,.0625],[.026,.169,-.139,.064],[.036,.168,-.138,.0635],[.040,.163,-.133,.0595]].map(v=>at2(v)),footSkin,K.sole,true,true)
+  const up=[[.036,.160,-.130,.0585,1],[.050,.161,-.130,.0595,1],[.068,.156,-.130,.0585,1],[.084,.144,-.129,.057,1],[.097,.124,-.127,.0555,.9],[.108,.103,-.124,.054,.8],[.122,.086,-.119,.053,.6],[.138,.075,-.113,.053,.4],[.156,.070,-.106,.055,.2],[.178,.070,-.099,.058,.1],[.200,.074,-.095,.062,0],[.225,.079,-.094,.067,0],[.250,.084,-.095,.072,0],[.270,.087,-.096,.074,0]]
+  loft(up.map(v=>at2(v)),footSkin,(j,i)=>{const a=(i+.5)/N,front=a>.115&&a<.385;return j<3&&front?K.toe:j<2?K.toe:is('sadivnyk')&&j>10?K.sole:K.boot},false,false)
+  // Collar of the boot
+  const cuff=[[.262,.086,-.095,.073],[.262,.094,-.103,.081],[.268,.097,-.106,.084],[.290,.097,-.106,.084],[.296,.094,-.103,.081],[.298,.082,-.091,.069],[.285,.070,-.080,.058]].map(v=>at2([...v,0]))
+  loft(cuff,()=>[S,S,0],is('obriy')?K.accent:is('mandrivnyk')?K.panel:is('zorianyi')?K.joint:is('vodolaz')?leather:K.sole,false,false)
+  if(slim)loft([[.2755,.0985,-.1075,.0855],[.2825,.0985,-.1075,.0855]].map(v=>at2([...v,0])),()=>[S,S,0],K.accent,false,false)
+  // Straps over the instep
+  for(const y0 of is('mandrivnyk')||is('vodolaz')?[.128,.176]:is('sadivnyk')?[]:[.150]){
+   const q=up.reduce((a,b)=>Math.abs(b[0]-y0)<Math.abs(a[0]-y0)?b:a),st=[];for(const [dy,g] of [[-.011,.000],[-.010,.004],[.010,.004],[.011,.000]]){const v=along(up.slice().reverse(),y0+dy);st.push(at2([y0+dy,...v.slice(1)],g))}
+   loft(st,footSkin,is('obriy')?K.panel.slice(0,3).concat(2):is('zorianyi')?K.toe:is('mandrivnyk')?K.panel:K.metal,false,false)
+  }
  }
- loft(rings,legSkin,(j,i,p)=>{const out=(p[0]-X)*s;return at[j]<.90&&at[j]>.60&&out>.074?[panel,0]:[suit,0]},false,false)
- // Knee guard: a shallow shell in front of the joint.
- const knee=[]
- for(let k=0;k<=8;k++){const y=KNEE47+.078-.0195*k,q=Math.sin(Math.PI*(k+.35)/8.7),w=.030+.026*q;knee.push(Array.from({length:18},(_,i)=>{const a=i/18*TAU4,c=Math.cos(a),z=Math.sin(a);return [X+w*Math.sign(c)*Math.abs(c)**.75,y,.066+(z>0?.026*q*Math.sqrt(z):-.02*Math.abs(z))]}))}
- loft(knee,p=>[S,T,.5],(j)=>[j===1||j===7?dark:panel,2],true,true)
- // Boot: contour of the foot at each height, matching the print left in the sand.
- const N=34,outline=(y,front,back,half,toe)=>Array.from({length:N},(_,i)=>{
- const a=i/N*TAU4,c=Math.cos(a),q=Math.sin(a),k=(Math.abs(c)**2.5+Math.abs(q)**2.5)**(-1/2.5)
- const z=(front+back)/2+(front-back)/2*q*k,t=(z-back)/(front-back)
- const w=half*(1-.20*Math.exp(-(((t-.40)/.17)**2))*toe)*(t<.45?1-.13*toe:1)
- return [X*1.02+w*c*k+s*.006*toe*Math.sin(t*3),y,z]
- })
- const footSkin=p=>p[2]>BALL47-.03&&p[1]<.12?[F,O,soft(BALL47-.03,BALL47+.03,p[2])]:p[1]>ANKLE47+.02?[F,S,soft(ANKLE47+.02,ANKLE47+.10,p[1])]:[F,F,0]
- const sole=[[0,.158,-.128,.054],[.006,.164,-.133,.0585],[.022,.166,-.135,.060],[.032,.165,-.134,.0595]].map(v=>outline(v[0],v[1],v[2],v[3],1))
- loft(sole,footSkin,()=>[dark,1],true,true)
- const up=[[.030,.157,-.126,.0545,1],[.042,.158,-.127,.055,1],[.060,.154,-.127,.0545,1],[.076,.143,-.126,.053,1],[.088,.124,-.124,.0515,.9],[.098,.104,-.121,.050,.8],[.112,.084,-.116,.049,.6],[.130,.070,-.109,.049,.4],[.150,.064,-.101,.051,.2],[.175,.063,-.093,.053,.1],[.200,.066,-.088,.056,0],[.225,.071,-.087,.061,0],[.250,.076,-.088,.066,0],[.272,.080,-.090,.069,0]]
- loft(up.map(v=>outline(...v)),footSkin,(j,i,p)=>[j<3&&p[2]>.10?dark:j===12?accent:j===13?dark:boot,j<3&&p[2]>.10?1:2],false,false)
- loft([[.272,.080,-.090,.069],[.284,.079,-.089,.068],[.290,.070,-.080,.059],[.280,.060,-.072,.050]].map(v=>outline(...v,0)),p=>[S,S,0],()=>[dark,0],false,false)
- // Strap over the instep.
- const strap=[]
- for(let k=0;k<4;k++){const y=.150+.011*k;strap.push(outline(y,.0685+.0006*k,-.103+.002*k,.0545,.2))}
- loft(strap,footSkin,()=>[accent,2],false,false)
+ // ---- Pelvis, belt, torso
+ const thick=is('vodolaz')?1.05:slim?.965:1
+ const trunk=[[1.47,.112,.100,-.010],[1.43,.155,.112,-.006],[1.38,.186,.130,.0],[1.30,.191,.138,.004],[1.20,.178,.130,.006],[1.12,.158,.115,.004],[1.06,.157,.112,.0],[1.0,.170,.122,-.002],[.94,.173,.124,-.003],[.88,.138,.102,-.004],[.84,.085,.076,-.004]]
+ {
+  const rings=[],at=levels(1.47,.84,1.115,.035,[1.33,1.15,1.08]),n=40
+  for(const y of at){const [,rx,rz,dz]=along(trunk,y),f=.0034*Math.sin(y*273)*bump(y,1.115,.035);rings.push(oval(0,y,dz,rx*thick+f,rz*thick+f,2.4,n))}
+  const skin=p=>[B.pelvis,B.torso,soft(1.0,1.17,p[1])],flank=i=>{const a=(i+.5)/n;return Math.min(a,1-a)<.055||Math.abs(a-.5)<.055},front=i=>{const a=(i+.5)/n;return a>.10&&a<.40}
+  loft(rings,skin,(j,i)=>{const y=(at[j]+at[j+1])/2
+   if(y>1.08&&y<1.150&&!is('sadivnyk')&&!is('vodolaz'))return K.joint
+   if(is('obriy')&&y>1.15&&flank(i))return K.panel
+   if(is('mandrivnyk')&&y>1.33)return K.panel
+   if(is('zorianyi')&&y>1.15&&flank(i))return K.panel
+   if(is('sadivnyk')&&y>1.15)return K.panel
+   return K.cloth},true,true)
+  // Belt
+  const ring=(y,h,g,col,e=2.4)=>{const p=along(trunk,y);loft([[y-h,0],[y-h,g],[y-h,g],[y+h,g],[y+h,g],[y+h,0]].map(([v,k])=>oval(0,v,p[3],p[1]*thick+k,p[2]*thick+k,e,n)),skin,col,false,false)}
+  ring(1.048,.019,.011,is('obriy')?K.panel.slice(0,3).concat(2):is('zorianyi')?K.toe:leather)
+  if(slim)ring(1.048,.0035,.0135,K.accent)
+  if(!slim)rbox([0,1.048,.130*thick],[.058,.042,.018],.007,skin,K.metal)
+  const pouch=(a,w,h,d,col,flap,y=1.030)=>{const p=along(trunk,y),x=Math.sin(a)*(p[1]*thick+d*.4),z=Math.cos(a)*(p[2]*thick+d*.4);rbox([x,y,z],[w,h,d],.011,skin,col,[0,a,0]);rbox([x+Math.sin(a)*d*.10,y+h*.27,z+Math.cos(a)*d*.10],[w*1.05,h*.50,d*1.02],.010,skin,flap,[0,a,0]);rbox([x+Math.sin(a)*d*.60,y+h*.07,z+Math.cos(a)*d*.60],[.014,.014,.008],.003,skin,K.metal,[0,a,0])}
+  if(is('mandrivnyk')){pouch(1.12,.072,.082,.044,K.plate,leather);pouch(-1.12,.072,.082,.044,K.plate,leather);pouch(2.0,.060,.070,.036,leather,K.plate);pouch(-2.0,.060,.070,.036,leather,K.plate)}
+  if(is('obriy')){pouch(1.25,.052,.060,.030,K.shell.slice(0,3).concat(2),K.panel.slice(0,3).concat(2))}
+  if(is('vodolaz'))for(const a of [.62,-.62,1.25,-1.25,1.95,-1.95]){const p=along(trunk,1.03);rbox([Math.sin(a)*(p[1]*thick+.012),1.035,Math.cos(a)*(p[2]*thick+.012)],[.050,.062,.026],.007,skin,[.42,.44,.46,3],[0,a,0])}
+  if(is('sadivnyk')){
+   // Apron: bib, skirt, pocket with tools
+   const bib=(y0,y1,w0,w1,col,g,m=8)=>{const rows=[],q=12;for(let k=0;k<=m;k++){const y=y0+(y1-y0)*k/m,p=along(trunk,y),w=w0+(w1-w0)*k/m,line=[];for(let i=0;i<=q;i++){const x=(i/q*2-1)*w,rx=p[1]*thick+g,rz=p[2]*thick+g;line.push([x,y,p[3]+rz*(1-Math.min(.98,Math.abs(x/rx))**2.4)**(1/2.4)])}rows.push(line)}
+    const back=rows.map(r=>r.map(p=>[p[0],p[1],p[2]-.012]));loft(rows.map((r,k)=>[...r,...back[k].reverse()]),skin,col,true,true)}
+   bib(1.055,1.335,.150,.098,leather,.012);bib(1.315,1.337,.101,.099,K.accent,.0145,2)
+   for(const s of [-1,1])tube(curve([[s*.090,1.325,.140],[s*.108,1.40,.128],[s*.112,1.462,.060],[s*.105,1.475,-.02],[s*.10,1.44,-.10]],14),.0115,torso,leather,false,8,.42,p=>[p[0]*.3,p[1]-1.36,p[2]])
+   rbox([0,1.165,.146],[.150,.082,.022],.010,skin,[.48,.32,.21,9]);rbox([0,1.203,.148],[.156,.012,.025],.005,skin,K.accent)
+   // Trowel and a rolled packet of seeds
+   lathe([-.045,1.195,.150],[-.08,1,.06],[[.0,0],[.0085,.002],[.0095,.030],[.0075,.052],[.0,.056]],torso,[.72,.45,.24,2],10);lathe([.042,1.190,.150],[.10,1,.04],[[0,0],[.013,.001],[.013,.052],[0,.053]],torso,[.94,.86,.66,2],10);lathe([.0452,1.222,.1512],[.10,1,.04],[[.0136,0],[.0136,.009]],torso,[.86,.40,.42,2],10)
+   const flap=(s)=>{const T=B.thigh+(s>0?1:0),rows=[];for(let k=0;k<=8;k++){const y=1.040-.205*k/8,w=.150-.012*k/8,a=[],b=[];for(let i=0;i<=8;i++){const x=s*(.004+w*i/8),z=.143+.018*Math.sin(k/8*2.4)-.30*Math.max(0,Math.abs(x)-.085)**1.15-.004*(k/8);a.push([x,y,z]);b.push([x,y,z-.012])}rows.push([...a,...b.reverse()])}loft(rows,p=>[B.pelvis,T,.75*soft(1.0,.86,p[1])],leather,true,true)}
+   flap(-1);flap(1)
+  }
+  // ---- Chest
+  if(is('obriy')){
+   const plate=(y0,y1,g,col,cut)=>{const R=[],m=10;for(let k=0;k<=m;k++){const y=y0+(y1-y0)*k/m,p=along(trunk,y),e=k===0||k===m?g*.35:g;R.push(oval(0,y,p[3],p[1]*thick+e*.8,p[2]*thick+e,2.7,n))}loft(R,torso,(j,i)=>cut(j,i)?col:null,false,false)}
+   plate(1.225,1.415,.015,K.shell,(j,i)=>{const a=(i+.5)/n;return a>.10&&a<.40})
+   rbox([0,1.265,.158],[.118,.070,.030],.011,torso,K.panel.slice(0,3).concat(5));rbox([-.020,1.272,.1735],[.050,.032,.006],.0025,torso,[.55,.90,.66,4]);for(const y of [1.283,1.270])rbox([.034,y,.1735],[.022,.007,.006],.0025,torso,y>1.28?K.accent:K.metal)
+   lathe([-.062,1.330,.146],[-.18,.05,1],[[.021,0],[.021,.012],[.015,.016],[0,.016]],torso,(j)=>j>1?[.55,.90,.66,4]:K.metal,18)
+   for(const s of [-1,1])tube(curve([[s*.052,1.250,.160],[s*.105,1.205,.150],[s*.165,1.20,.085],[s*.190,1.22,-.02],[s*.150,1.235,-.13]],16),.0105,torso,K.joint,false,9)
+  }
+  if(is('mandrivnyk')){
+   for(const s of [-1,1]){tube(curve([[s*.120,1.462,-.085],[s*.122,1.480,-.02],[s*.122,1.455,.075],[s*.118,1.36,.138],[s*.122,1.24,.142],[s*.150,1.14,.095],[s*.172,1.09,.0],[s*.150,1.09,-.10]],26),.0185,torso,leather,false,10,.42,p=>[p[0]*.6,(p[1]-1.30)*.5,p[2]]);rbox([s*.118,1.335,.150],[.046,.030,.014],.005,torso,K.metal)}
+   tube([[-.118,1.285,.151],[-.06,1.285,.157],[0,1.285,.159],[.06,1.285,.157],[.118,1.285,.151]],.0105,torso,leather,false,8,.45,()=>[0,0,1]);rbox([0,1.285,.163],[.034,.030,.012],.004,torso,K.metal)
+   rbox([.118,1.225,.160],[.056,.075,.026],.009,torso,K.panel.slice(0,3).concat(9),[-.05,.2,0]);rbox([.118,1.250,.164],[.059,.034,.026],.008,torso,leather,[-.05,.2,0])
+   lathe([-.118,1.245,.150],[0,0,1],[[.026,0],[.026,.014],[.021,.018],[0,.0185]],torso,(j)=>j>1?[.93,.90,.80,2]:K.metal,20);rbox([-.118,1.249,.1695],[.0035,.026,.003],.001,torso,[.80,.25,.18,2],[0,0,.6])
+  }
+  if(is('zorianyi')){
+   const P=[];for(let i=0;i<=28;i++){const a=(-.92+1.84*i/28),p=along(trunk,1.33-.055*Math.cos(a*1.5)),e=2.4,c=Math.sin(a),q=Math.cos(a),k=(Math.abs(c)**e+Math.abs(q)**e)**(-1/e);P.push([p[1]*thick*c*k*1.002,1.33-.055*Math.cos(a*1.5),p[3]+p[2]*thick*q*k*1.002])}
+   tube(P,.0042,torso,K.accent,false,6,.8)
+   lathe([0,1.272,.128],[0,-.04,1],[[.030,0],[.030,.012],[.026,.016],[.018,.016],[.018,.013],[0,.0145]],torso,(j)=>j===4?K.accent:j>4?[.70,.98,1,4]:K.metal,26)
+   // A few stars sewn on the chest and the arms of the pack: the Plough
+   for(const [x,y,r] of [[-.128,1.392,.0042],[-.100,1.402,.0036],[-.078,1.388,.0036],[-.052,1.380,.0042],[-.046,1.352,.0036],[-.014,1.350,.0036],[-.008,1.386,.0046]]){const p=along(trunk,y),e=2.4,z=p[3]+p[2]*thick*(1-Math.abs(x/(p[1]*thick))**e)**(1/e);lathe([-x,y,z-.002],[0,.1,1],[[r,0],[r,.003],[0,.0055]],torso,[.92,.95,1,4],8)}
+  }
  }
- // Pelvis, belt, torso.
- const trunk=[[.84,.105,.092,-.004],[.88,.150,.116,-.004],[.94,.172,.126,-.004],[1.0,.168,.122,-.002],[1.06,.156,.112,.0],[1.12,.156,.112,.004],[1.20,.170,.122,.006],[1.30,.186,.130,.004],[1.38,.182,.122,.0],[1.43,.150,.105,-.006],[1.47,.112,.100,-.010]]
- const rings=[],at=[]
- for(let y=.84;y<1.4701;y+=.0175){const [,rx,rz,dz]=along(trunk.slice().reverse(),y);rings.push(oval(0,y,dz,rx,rz,2.4,34));at.push(y)}
- const trunkSkin=p=>[bones47.pelvis,bones47.torso,soft(1.0,1.17,p[1])]
- loft(rings,trunkSkin,(j,i,p)=>[at[j]>1.13&&at[j]<1.40&&Math.abs(p[0])>.150?panel:suit,0],true,true)
- loft([[1.035,.160,.116],[1.040,.169,.125],[1.070,.169,.125],[1.075,.160,.116]].map(v=>oval(0,v[0],.0,v[1],v[2],2.4,34)),trunkSkin,()=>[dark,2],false,false)
- const box=(x,y,z,w,h,d,skin,col,mat,r=.012)=>loft([[0,-r],[0,0],[r,0],[h-r,0],[h,0],[h,-r]].map(([dy,g],k)=>oval(x,y+(k===1?r*.3:k===4?h-r*.3:dy),z,w/2+g,d/2+g,7,24)),skin,()=>[col,mat],true,true)
- box(0,1.036,.124,.052,.038,.020,trunkSkin,metal,3,.004)
- box(0,1.185,.140,.150,.110,.046,only(1),shell,2)
- box(-.038,1.225,.166,.040,.030,.008,only(1),dark,2,.003)
- box(.036,1.228,.166,.014,.014,.010,only(1),accent,4,.002)
- box(0,1.02,-.185,.300,.440,.150,only(1),shell,2,.03)
- box(0,1.13,-.262,.200,.200,.020,only(1),panel,2,.008)
+ // ---- Arms and gloves
  for(const s of [-1,1]){
- const side=s>0?1:0,U=bones47.upper+side,A=bones47.fore+side,X=.222*s
- const arm=[[1.44,.050,.056],[1.40,.066,.070],[1.30,.060,.063],[1.18,.053,.056],[1.12,.051,.054],[1.04,.052,.054],[.94,.045,.048],[.88,.043,.046]],rr=[],ay=[]
- for(let y=1.44;y>.879;y-=.0175){const [,rx,rz]=along(arm,y);rr.push(oval(X,y,-.01,rx,rz,2.1,20));ay.push(y)}
- loft(rr,p=>p[1]>1.24?[1,U,1-soft(1.36,1.47,p[1])]:[U,A,1-soft(1.12-.06,1.12+.06,p[1])],(j)=>[suit,0],true,false)
- loft([[.905,.050],[.900,.054],[.880,.054],[.875,.049]].map(v=>oval(X,v[0],-.01,v[1],v[1]*1.04,2,20)),only(A),()=>[accent,2],false,false)
- // Glove: palm and four soft fingers in one shape, thumb apart.
- loft([[.885,.041,.045],[.850,.036,.049],[.815,.030,.052],[.792,.024,.050],[.784,.014,.042]].map((v,k)=>oval(X-s*.003*k,v[0],-.008+.003*k,v[1],v[2],3,20)),only(A),(j)=>[j<1?panel:boot,2],false,true)
- for(let f=0;f<4;f++){
- const z=-.034+.0235*f,long=[.86,1,1.04,.92][f],r=[.0105,.0118,.0122,.0115][f]
- loft([[0,0,1],[.022,.002,1.04],[.044,.009,.98],[.062,.021,.94],[.075,.034,.82],[.081,.040,.45]].map(([d,c,k])=>oval(X-s*(.010+c),.797-d*long,z+.004*d*10,r*k,r*k,2,10)),only(A),()=>[boot,2],false,true)
+  const side=s>0?1:0,U=B.upper+side,A=B.fore+side,X=.222*s,n=24
+  const skin=p=>p[1]>1.24?[1,U,1-soft(1.36,1.47,p[1])]:[U,A,1-soft(1.06,1.18,p[1])]
+  const arm=[[1.452,.012,.013],[1.447,.030,.032],[1.435,.048,.051],[1.415,.062,.066],[1.385,.069,.073],[1.30,.065,.068],[1.20,.059,.062],[1.16,.054,.057],[1.12,.052,.055],[1.08,.054,.057],[1.03,.058,.061],[.95,.052,.055],[.88,.046,.050]],w=is('vodolaz')?1.07:slim?.96:1
+  const rr=[],ay=levels(1.452,.88,1.12,.042,[1.447,1.441,1.435,1.425,1.415,1.40,1.16,1.08]);for(const y of ay){const [,rx,rz]=along(arm,y),f=.0032*Math.sin(y*273)*bump(y,1.12,.042);rr.push(oval(X,y,-.01,rx*w+f,rz*w+f,2.1,n))}
+  const outer=i=>{const a=i+.5;return s>0?(a<2.2||a>n-2.2):Math.abs(a-n/2)<2.2}
+  loft(rr,skin,(j,i)=>{const y=(ay[j]+ay[j+1])/2;if(Math.abs(y-1.12)<.040)return K.joint
+   if((is('obriy')||is('zorianyi'))&&outer(i))return K.panel
+   if(is('mandrivnyk')&&y<1.08)return K.panel
+   if(is('sadivnyk')&&y>1.08)return K.panel
+   return K.cloth},true,false)
+  if(slim)for(const [a,b] of [[1.33,1.165],[1.075,.935]]){const P=[];for(let y=a;y>b;y-=.02){const [,rx]=along(arm,y);P.push([X+s*(rx*w*.965),y,-.01])}tube(P,.0038,skin,K.accent,false,6,.8)}
+  // Shoulder: a round cap that follows the arm half way
+  if(!is('sadivnyk')&&!is('vodolaz')){
+   const cap=()=>[1,U,.62],c=[X-s*.004,1.371,-.010],R=.0915*w+.001,prof=[];for(let k=0;k<=8;k++){const e=-.42+(Math.PI/2+.42)*k/8;prof.push([R*Math.cos(e),R*.94*Math.sin(e)])}
+   lathe(c,[s*.42,.91,0],[[R*.88,-R*.42],...prof],cap,(j)=>j===0?K.joint:is('obriy')&&j===2?K.accent:is('mandrivnyk')&&j<2?leather:K.plate,26)
+   if(slim)lathe(c,[s*.42,.91,0],[[R*.985,R*.10],[R*1.015,R*.115],[R*1.015,R*.155],[R*.985,R*.17]],cap,K.accent,26)
+  }
+  // Wrist ring
+  lathe([X,.872,-.01],[0,1,0],[[.044,-.002],[.054,-.002],[.057,.002],[.057,.030],[.054,.034],[.044,.034]].map(([r,h])=>[r*w,h]),only(A),is('zorianyi')?K.toe:K.cuff,24)
+  if(slim)lathe([X,.872,-.01],[0,1,0],[[.054,.012],[.0585,.013],[.0585,.019],[.054,.020]].map(([r,h])=>[r*w,h]),only(A),K.accent,24)
+  if(is('mandrivnyk')&&s<0){rbox([X-.058,1.0,-.01],[.016,.062,.052],.007,only(A),dark);rbox([X-.0665,1.0,-.01],[.004,.044,.036],.0015,only(A),[.96,.74,.40,4])}
+  if(is('obriy')&&s<0){rbox([X-.054,1.0,-.01],[.016,.058,.046],.007,only(A),K.shell);rbox([X-.0625,1.0,-.01],[.004,.040,.030],.0015,only(A),[.55,.90,.66,4])}
+  // Glove: palm and four fingers bent a little, thumb apart
+  const grow=is('vodolaz')||is('mandrivnyk')?1.08:slim?.98:1.03
+  loft([[.885,.043,.047],[.852,.038,.050],[.818,.0325,.053],[.795,.0265,.052],[.784,.016,.044]].map((v,k)=>oval(X-s*.003*k,v[0],-.008+.003*k,v[1]*grow,v[2]*grow,3,22)),only(A),K.glove,false,true)
+  rbox([X+s*.031,.835,-.006],[.012,.046,.062],.0055,only(A),is('mandrivnyk')||is('vodolaz')||is('sadivnyk')?leather.map((v,i)=>i<3?v*1.35:v):K.panel.slice(0,3).concat(2))
+  for(let f=0;f<4;f++){
+   const z=-.036+.0242*f,long=[.88,1,1.04,.93][f],r=[.0118,.0130,.0134,.0127][f]*grow
+   loft([[0,0,1],[.022,.002,1.04],[.044,.009,.98],[.062,.021,.95],[.075,.034,.84],[.0815,.0405,.48]].map(([d,c,k])=>oval(X-s*(.010+c),.799-d*long,z+.004*d*10,r*k,r*k,2,8)),only(A),K.glove,false,true)
+  }
+  loft([[.848,.018],[.818,.0195],[.786,.0175],[.768,.010]].map((v,k)=>oval(X-s*(.012+.006*k),v[0],.042+.008*k,v[1]*grow,v[1]*grow,2,12)),only(A),K.glove,true,true)
  }
- loft([[.845,.017],[.815,.018],[.785,.016],[.768,.009]].map((v,k)=>oval(X-s*(.012+.006*k),v[0],.040+.008*k,v[1],v[1],2,12)),only(A),()=>[boot,2],true,true)
+ // ---- Pack on the back
+ const pack=torso,roll=(o,axis,L,R,col,end,n=22)=>lathe(add(o,one(axis),-L/2),axis,[[0,0],[R*.80,0],[R,R*.18],[R,L-R*.18],[R*.80,L],[0,L]],pack,(j)=>j===0||j===4?end:col,n)
+ if(is('obriy')){
+  rbox([0,1.235,-.198],[.250,.345,.120],.045,pack,K.shell,[.04,0,0],.10,4)
+  rbox([0,1.260,-.262],[.120,.200,.022],.010,pack,K.panel.slice(0,3).concat(5),[.04,0,0]);rbox([0,1.325,-.2735],[.066,.010,.006],.0025,pack,[.55,.90,.66,4]);for(const y of [1.27,1.25,1.23])rbox([0,y,-.2735],[.070,.007,.006],.0025,pack,K.joint.slice(0,3).concat(2))
+  for(const s of [-1,1]){lathe([s*.142,1.090,-.190],[0,1,0],[[0,0],[.030,.003],[.040,.018],[.040,.235],[.030,.252],[.014,.256],[.014,.268],[0,.268]],pack,(j)=>j===3?K.cloth.slice(0,3).concat(5):j>4?K.metal:K.accent,22);lathe([s*.142,1.150,-.190],[0,1,0],[[.0412,0],[.0412,.014]],pack,K.panel.slice(0,3).concat(2),22)}
  }
- const split=I.length
- // Neck ring and helmet are left out while looking through the character's own eyes.
- loft([[1.455,.118],[1.462,.130],[1.490,.130],[1.497,.118]].map(v=>oval(0,v[0],-.008,v[1],v[1],2,28)),only(1),()=>[metal,3],false,false)
- const dome=[];for(let k=0;k<=16;k++){const a=-.62+(Math.PI/2+.60)*k/16;dome.push(oval(0,1.625+.165*Math.sin(a),0,.158*Math.cos(a)+.001,.165*Math.cos(a)+.001,2,30))}
- loft(dome,only(2),()=>[shell,5],false,true)
+ if(is('mandrivnyk')){
+  rbox([0,1.215,-.195],[.290,.370,.130],.036,pack,K.panel.slice(0,3).concat(9),[.03,0,0],.06,4);rbox([0,1.355,-.202],[.300,.115,.146],.034,pack,leather,[.03,0,0],.05,4)
+  rbox([0,1.140,-.268],[.180,.130,.040],.017,pack,leather);rbox([0,1.185,-.272],[.186,.050,.042],.015,pack,K.cloth.slice(0,3).concat(9))
+  for(const s of [-1,1]){rbox([s*.070,1.265,-.277],[.020,.170,.010],.004,pack,leather.map((v,i)=>i<3?v*.8:v),[.03,0,0]);rbox([s*.070,1.225,-.283],[.028,.022,.008],.003,pack,K.metal);rbox([s*.158,1.160,-.190],[.044,.150,.090],.018,pack,leather)}
+  // Rolled blanket with stripes, a bottle, a small lantern
+  lathe([-.185,1.055,-.222],[1,0,0],[[0,0],[.040,0],[.050,.008],[.050,.05],[.050,.075],[.050,.105],[.050,.265],[.050,.295],[.050,.320],[.050,.362],[.040,.370],[0,.370]],pack,(j)=>j===0||j===10?[.62,.70,.62,9]:j===3||j===7?[.93,.86,.70,9]:j===5||j===5?[.36,.50,.50,9]:[.36,.50,.50,9],22)
+  for(const s of [-1,1])lathe([s*.09-.008,1.055,-.222],[1,0,0],[[.0515,0],[.0535,.001],[.0535,.017],[.0515,.018]],pack,leather,22)
+  lathe([.182,1.165,-.190],[0,1,0],[[0,0],[.024,.002],[.028,.010],[.028,.105],[.015,.125],[.015,.140],[0,.141]],pack,(j)=>j>3?leather:[.55,.70,.66,3],18)
+  tube([[-.120,1.40,-.225],[-.120,1.52,-.230],[-.120,1.64,-.236],[-.120,1.735,-.243]],(t)=>.0042-.0020*t,pack,K.metal,false,6)
+ }
+ if(is('zorianyi')){
+  rbox([0,1.265,-.178],[.230,.290,.084],.036,pack,K.shell,[.05,0,0],.16,4)
+  tube(curve([[-.062,1.375,-.222],[-.070,1.30,-.232],[-.048,1.205,-.233],[0,1.170,-.231],[.048,1.205,-.233],[.070,1.30,-.232],[.062,1.375,-.222]],26),.0050,pack,K.accent,false,6,.8)
+  lathe([0,1.295,-.220],[0,.05,-1],[[.028,0],[.028,.008],[.022,.012],[0,.013]],pack,(j)=>j>1?[.70,.98,1,4]:K.metal,22)
+  for(const s of [-1,1])loft([0,1,2,3,4,5].map(k=>{const t=k/5;return oval(s*(.080+.090*t),1.330-.170*t,-.175-.004*t,.036*(1-.62*t),.030*(1-.55*t),2.6,16).map(p=>[p[0],p[1]+(p[0]-s*(.080+.090*t))*s*-.2,p[2]])}),pack,K.plate,true,true)
+ }
+ if(is('vodolaz')){
+  rbox([0,1.225,-.165],[.200,.300,.050],.018,pack,leather)
+  for(const s of [-1,1]){const c=[s*.066,1.030,-.215];lathe(c,[0,1,0],[[0,0],[.030,.002],[.052,.020],[.058,.045],[.058,.300],[.052,.330],[.030,.352],[.016,.358],[.016,.380],[0,.381]],pack,(j)=>j>5?K.metal:[.27,.50,.47,5],24);for(const y of [.090,.235])lathe(add(c,[0,y,0]),[0,1,0],[[.057,0],[.0605,.001],[.0605,.019],[.057,.020]],pack,K.metal,24)}
+  tube(curve([[-.066,1.415,-.215],[-.03,1.432,-.222],[.03,1.432,-.222],[.066,1.415,-.215]],10),.008,pack,K.metal,false,8);lathe([0,1.430,-.224],[0,0,-1],[[.016,0],[.020,.004],[.020,.012],[0,.013]],pack,K.accent,14)
+ }
+ if(is('sadivnyk')){
+  // A wooden box with a living garden
+  const wood=[.60,.41,.25,9],wood2=[.52,.35,.21,9]
+  rbox([0,1.180,-.200],[.260,.040,.130],.010,pack,wood2);for(let k=0;k<4;k++)rbox([0,1.212+.050*k,-.266],[.272,.045,.014],.005,pack,k%2?wood:wood2)
+  for(const s of [-1,1])for(let k=0;k<4;k++)rbox([s*.131,1.212+.050*k,-.200],[.014,.045,.130],.005,pack,k%2?wood2:wood)
+  rbox([0,1.285,-.142],[.262,.200,.014],.005,pack,wood2);for(const s of [-1,1])rbox([s*.128,1.285,-.264],[.022,.215,.022],.005,pack,leather)
+  loft([[1.372,.120,.058],[1.384,.105,.048],[1.390,.050,.024]].map(v=>oval(0,v[0],-.203,v[1],v[2],5,24)),pack,[.27,.18,.13,9],false,true)
+  lathe([.150,1.085,-.195],[0,1,0],[[0,0],[.028,0],[.034,.070],[.036,.072],[.036,.078],[.030,.078],[0,.066]],pack,K.metal,18);tube(curve([[.150,1.160,-.231],[.150,1.200,-.215],[.150,1.200,-.175],[.150,1.160,-.159]],10),.0032,pack,K.metal,false,6)
+ }
+ for(const s of is('obriy')?[-1,1]:[]){tube(curve([[s*.108,1.40,-.140],[s*.118,1.462,-.085],[s*.124,1.478,-.02],[s*.126,1.452,.070],[s*.124,1.395,.128],[s*.120,1.345,.147]],20),.0145,torso,K.joint.slice(0,3).concat(2),false,8,.45,p=>[p[0]*.5,p[1]-1.30,p[2]]);rbox([s*.120,1.340,.152],[.038,.026,.014],.005,torso,K.metal)}
+ // Everything from here on is left out while looking through the character's own eyes.
+ const split=I.length,head=only(2)
+ // ---- Neck ring and helmet
+ const C=[0,1.640,.004]
+ const shell=(R,low,paint,n=36,m=14)=>{const rows=[];for(let k=0;k<=m;k++){const e=low+(Math.PI/2-low)*k/m;rows.push(Array.from({length:n},(_,i)=>ball(C,R,i/n*TAU4,e)))}loft(rows,head,paint,false,true)}
+ const neck=(col,col2,R=.134)=>lathe([0,1.448,-.006],[0,1,0],[[R-.012,-.004],[R+.004,.0],[R+.008,.006],[R+.008,.026],[R+.002,.032],[R-.006,.034],[R-.006,.048],[R-.018,.050]],torso,(j)=>j<4?col:col2,34)
+ const ears=(col,mid,r=.036,x=.166,y=1.630)=>{for(const s of [-1,1])lathe([s*(x-.010),y,-.004],[s,0,0],[[r,0],[r,.016],[r*.86,.021],[r*.55,.021],[r*.55,.018],[0,.020]],head,(j)=>j>2?mid:col,24)}
+ if(is('obriy')){
+  neck(K.accent,K.joint.slice(0,3).concat(2));const R=[.171,.176,.180]
+  shell(R,-.98,K.shell,38)
+  {const P=[];for(let k=0;k<=24;k++)P.push(ball(C,R,0,.60+2.75*k/24,-.001));tube(P,.017,head,K.plate,false,10,.30,p=>sub(p,C))}
+  window97(C,R,a=>{const c=Math.cos(a),s=Math.sin(a);return [1.18*sq(c,.62),.03+(s>0?.50:.52)*sq(s,.72)*(1-.10*Math.abs(c))]},[0,.03],.003,.010,K.visor,K.plate,.0095,46,7)
+  ears(K.shell,K.accent)
+  for(const s of [-1,1])rbox([s*.142,1.728,.070],[.020,.018,.040],.007,head,[1,.93,.74,4],[-.3,s*.55,0])
+ }
+ if(is('mandrivnyk')){
+  neck(K.metal,K.joint.slice(0,3).concat(2));const R=[.172,.177,.180]
+  shell(R,-.98,(j)=>j>9?K.cloth.slice(0,3).concat(5):j===9?K.plate:K.shell,36)
+  window97(C,R,a=>{const c=Math.cos(a),s=Math.sin(a);return [.98*sq(c,.75),-.03+(s>0?.43:.47)*sq(s,.85)]},[0,-.03],.003,.012,K.visor,leather.slice(0,3).concat(2),.011,42,6)
+  // Peak over the visor, lamps on both sides
+  const rows=[];for(let k=0;k<=5;k++){const t=k/5,line=[],un=[];for(let i=0;i<=22;i++){const a=-1.12+2.24*i/22,e=.52-.02*Math.cos(a),out=(.002+.058*t)*Math.cos(a*1.15)**.7;const p=ball(C,R,a,e,out*1.0);p[1]-=.022*t*t;line.push([p[0],p[1]+.004,p[2]]);un.push([p[0],p[1]-.004,p[2]])}rows.push([...line,...un.reverse()])}
+  loft(rows,head,K.cloth.slice(0,3).concat(2),true,true)
+  for(const s of [-1,1]){lathe([s*.165,1.695,.010],[0,-.06,1],[[0,-.030],[.018,-.028],[.024,-.012],[.027,.030],[.027,.040],[.022,.040],[.022,.036],[0,.039]],head,(j)=>j>5?[1,.88,.58,4]:j>2?K.metal:dark,20)}
+  ears(K.plate,leather,.034,.168,1.615)
+ }
+ if(is('zorianyi')){
+  neck(K.toe,K.accent,.128);const R=[.166,.178,.176]
+  shell(R,-.98,K.shell,36)
+  // One dark window from the chin to the crown
+  window97(C,R,a=>{const c=Math.cos(a),s=Math.sin(a);return [.88*sq(c,.80)*(1-.10*s),.12+(s>0?.74:.72)*sq(s,.86)]},[0,.12],.002,.010,K.visor,K.accent,.0042,46,8)
+  const P=[];for(let k=0;k<=16;k++)P.push(ball(C,R,Math.PI,-.55+1.75*k/16,.0005));tube(P,.0042,head,K.accent,false,6,.8)
+  ears(K.plate,K.accent,.026,.163,1.628)
+ }
+ if(is('vodolaz')){
+  // Broad breastplate with bolts, round copper helmet with four portholes
+  const cz=-.004;loft([[1.352,.176,.140],[1.352,.196,.162],[1.352,.196,.162],[1.360,.200,.166],[1.366,.196,.162],[1.392,.186,.150],[1.425,.166,.136],[1.452,.143,.127],[1.462,.138,.126]].map(v=>oval(0,v[0],cz,v[1],v[2],2.3,44)),torso,K.shell,false,false)
+  for(let k=0;k<12;k++){const a=(k+.5)/12*TAU4;lathe([.186*Math.cos(a),1.366,cz+.152*Math.sin(a)],[Math.cos(a)*.35,1,Math.sin(a)*.35],[[.0085,-.004],[.0085,.007],[.005,.011],[0,.0115]],torso,K.metal,8)}
+  neck(K.metal,K.accent,.136);const R=[.178,.180,.180]
+  shell(R,-1.0,K.shell,36)
+  const port=(az,el,r,bars)=>{const d=one([Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)]),o=ball(C,R,az,el,-r*r/.36-.004)
+   lathe(o,d,[[r*1.26,-.012],[r*1.26,.018],[r*1.18,.026],[r*1.02,.026],[r*.98,.016]],head,K.metal,30);lathe(o,d,[[r*.99,.014],[r*.80,.0185],[r*.45,.0225],[0,.0245]],head,K.visor,26)
+   for(let k=0;k<8;k++){const a=(k+.5)/8*TAU4,u=one(cross([0,1,0],d)),v=cross(d,u);lathe(add(add(add(o,u,r*1.13*Math.cos(a)),v,r*1.13*Math.sin(a)),d,.025),d,[[.0050,0],[.0050,.004],[0,.0058]],head,K.accent,7)}
+   if(bars){const u=one(cross([0,1,0],d)),v=cross(d,u);for(const [q,w] of [[u,v],[v,u]])for(const k of [-.33,.33])tube(curve([add(add(add(o,q,-r*1.05),w,r*k),d,.026),add(add(add(o,q,-r*.6),w,r*k),d,.041),add(add(add(o,q,r*.6),w,r*k),d,.041),add(add(add(o,q,r*1.05),w,r*k),d,.026)],10),.0032,head,K.metal,false,6)}}
+  port(0,.0,.084,false);port(1.42,.0,.052,true);port(-1.42,.0,.052,true);port(0,1.02,.044,false)
+  lathe(ball(C,R,Math.PI,.42,-.004),[0,.42,-1],[[.024,0],[.024,.012],[.017,.016],[.017,.030],[0,.031]],head,K.metal,18)
+  for(const s of [-1,1])tube(curve([[s*.012,1.712,-.190],[s*.050,1.690,-.235],[s*.085,1.590,-.262],[s*.082,1.480,-.250],[s*.066,1.405,-.218]],20),.0100,p=>[1,2,soft(1.50,1.68,p[1])],K.joint,false,9)
+ }
+ if(is('sadivnyk')){
+  neck(K.panel.slice(0,3).concat(2),K.metal);const R=[.170,.174,.178]
+  shell(R,-.98,K.shell,36)
+  window97(C,R,a=>{const c=Math.cos(a),s=Math.sin(a);return [1.06*sq(c,.80),-.10+(s>0?.42:.42)*sq(s,.86)]},[0,-.10],.003,.012,K.visor,K.panel.slice(0,3).concat(2),.0095,42,6)
+  // Straw hat over the helmet
+  const straw=[.93,.78,.47,11],y0=1.705
+  loft([[.170,.006],[.200,.004],[.235,-.004],[.268,-.016],[.292,-.026],[.297,-.022],[.292,-.017],[.262,-.006],[.230,.006],[.196,.014],[.181,.018],[.181,.018],[.178,.050],[.168,.088],[.142,.118],[.090,.134],[.030,.138]].map(([r,h],k)=>Array.from({length:44},(_,i)=>{const a=i/44*TAU4,w=k<10?.010*Math.sin(a*2+.7)*soft(.18,.30,r):0;return [r*1.0*Math.cos(a),y0+h+w,.002+r*1.02*Math.sin(a)]})),head,(j)=>j===10||j===11?K.panel.slice(0,3).concat(0):straw,false,true)
+  // Flower at the ribbon
+  const f=[.150,y0+.045,.118],d=one([.75,.25,.62]);for(let k=0;k<7;k++){const a=k/7*TAU4,u=one(cross([0,1,0],d)),v=cross(d,u),q=add(add([0,0,0],u,Math.cos(a)),v,Math.sin(a));blade(add(f,q,.006),one(add(q,d,.35)),d,.034,.0125,.10,[.98,.62,.58,8],head,4)}
+  lathe(f,d,[[.011,-.002],[.010,.006],[0,.010]],head,[.98,.80,.34,2],12);for(const a of [.3,2.2])blade(f,one([.3*Math.cos(a),.2,-.5+Math.sin(a)]),d,.045,.014,.1,[.42,.62,.30,8],head,4)
+  // The garden in the box: ferns, small flowers, a vine over the edge
+  const box=torso,rnd=(k=>()=>(k=(k*16807)%2147483647)/2147483647)(4711),up=[0,1,0]
+  for(const [x,z,n,L] of [[-.080,-.200,9,.150],[.030,-.215,8,.130],[.088,-.190,7,.115]])for(let k=0;k<n;k++){const a=k/n*TAU4+rnd()*.5,t=.35+.75*rnd(),d=one([Math.cos(a)*t,1,Math.sin(a)*t*.8-.12]);blade([x,1.382,z],d,one([-d[0],.35,-d[2]]),L*(.75+.4*rnd()),.0125,-.32,k%3?[.38,.60,.28,8]:[.52,.70,.34,8],box,6)}
+  for(const [x,z,h,c] of [[-.030,-.225,.175,[.98,.86,.46,8]],[.060,-.232,.140,[.93,.58,.76,8]],[-.108,-.225,.120,[.96,.96,.92,8]],[.112,-.215,.165,[.98,.66,.42,8]],[.012,-.180,.200,[.72,.66,.96,8]]]){
+   const o=[x,1.38+h,z-.015];tube([[x,1.38,z],[x+.004,1.38+h*.5,z-.004],o],.0024,box,[.40,.58,.28,8],false,5)
+   for(let k=0;k<6;k++){const a=k/6*TAU4;blade(o,one([Math.cos(a),.45,Math.sin(a)]),up,.030,.0105,.05,c,box,3)}lathe(add(o,[0,.002,0]),up,[[.0075,0],[.006,.005],[0,.007]],box,[.97,.78,.30,2],8)}
+  for(const [x,L] of [[-.070,.17],[.045,.22],[.105,.12]]){const P=curve([[x,1.385,-.245],[x+.006,1.400,-.275],[x-.004,1.385-L*.45,-.288],[x+.008,1.385-L,-.285]],10);tube(P,.0022,box,[.40,.58,.28,8],false,5);P.forEach((p,i)=>{if(i>1)blade(p,one([(i%2?1:-1)*.9,-.35,-.4]),[0,.3,-1],.026,.0095,.08,i%3?[.44,.66,.32,8]:[.58,.76,.40,8],box,3)})}
+ }
  return {data:new Float32Array(V),index:new Uint16Array(I),split,verts:V.length/13}
 }
 const REACH47=THIGH47+SHIN47-.004
@@ -4522,13 +4799,9 @@ function init47(){
  fbo47=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbo47)
  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,map47,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE)
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0)
- const m=model47(),skin=`attribute vec3 p47,n47;attribute vec4 c47;attribute vec3 b47;uniform highp mat4 bones47[15];
+ const skin=`attribute vec3 p47,n47;attribute vec4 c47;attribute vec3 b47;uniform highp mat4 bones47[15];
  vec3 skin47(vec3 p,float w){return (bones47[int(b47.x)]*vec4(p,w)).xyz*(1.-b47.z)+(bones47[int(b47.y)]*vec4(p,w)).xyz*b47.z;}`
- body47={split:m.split,count:m.index.length,vao:gl.createVertexArray()}
- gl.bindVertexArray(body47.vao)
- gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,m.data,gl.STATIC_DRAW)
- ;[[3,0],[3,12],[4,24],[3,40]].forEach(([n,o],i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,52,o)})
- gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.index,gl.STATIC_DRAW)
+ body47={}
  body47.flat=gl.createVertexArray();gl.bindVertexArray(body47.flat);body47.quads=gl.createBuffer()
  gl.bindBuffer(gl.ARRAY_BUFFER,body47.quads);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12)
  gl.bindVertexArray(null)
@@ -4542,7 +4815,7 @@ function init47(){
  vec3 v=skin47(p47,1.);at47=v;q47=p47;face47=skin47(n47,0.);paint47=c47;gl_Position=lens47(v);deep47=gl_Position.w;
  }`,`precision highp float;
  varying highp vec3 at47,q47;varying highp vec3 face47;varying mediump vec4 paint47;varying highp float deep47;
- uniform vec3 eye,lightRGB,solar,haze,zenith,bounce47;uniform vec4 state47;uniform float density;
+ uniform vec3 eye,lightRGB,solar,haze,zenith,bounce47;uniform vec4 state47;uniform float density,studio97;
  ${bioLight19}
  ${light46}
  float hash47(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -4551,44 +4824,46 @@ function init47(){
  void main(){
  vec3 n=normalize(face47),view=normalize(eye-at47),c=paint47.rgb;
  float mat=floor(paint47.a+.5);
+ // 0 cloth, 1 rubber, 2 hard and matt, 3 metal, 4 light, 5 glossy shell, 6 window of the helmet, 7 ribbed joint, 8 leaf, 9 canvas and leather, 11 straw
  float near=1.-smoothstep(3.,9.,deep47);
- float cloth=mat<.5?1.:0.,side=abs(q47.x);
+ float weave=mat>8.5&&mat<9.5?1.:0.,cloth=mat<.5?1.:weave,side=abs(q47.x);
  float wide=noise47(q47*vec3(21.,34.,21.)),fine=noise47(q47*vec3(70.,95.,70.)+7.);
  // Relief: folds gather at the joints, stitched seams run along the limbs.
- float bend=exp(-pow((q47.y-.50)/.10,2.))+.8*exp(-pow((q47.y-.30)/.05,2.))+.7*exp(-pow((q47.y-.92)/.08,2.))+.7*exp(-pow((q47.y-1.12)/.07,2.));
- float relief=cloth*(.0030*wide+.0011*fine+.0042*bend*noise47(q47*vec3(9.,78.,9.)));
+ float bend=exp(-pow((q47.y-.50)/.10,2.))+.8*exp(-pow((q47.y-.33)/.05,2.))+.7*exp(-pow((q47.y-.92)/.08,2.))+.7*exp(-pow((q47.y-1.12)/.09,2.));
+ float relief=cloth*(.0015*wide+.0008*fine+.0030*bend*noise47(q47*vec3(9.,78.,9.)));
  float seam=0.;
- if(cloth>.5){
- float s1=abs(q47.z-.012),s2=min(abs(q47.y-.665),min(abs(q47.y-.835),abs(q47.y-1.135)));
- seam=max((1.-smoothstep(.0012,.0042,s1))*step(q47.y,.99),1.-smoothstep(.0012,.0042,s2));
- relief-=.0022*seam;
+ if(mat<.5){
+ float s1=abs(q47.z-.012),s2=min(abs(q47.y-.665),min(abs(q47.y-.835),abs(q47.y-1.235)));
+ float f1=fwidth(q47.z),f2=fwidth(q47.y);
+ seam=max((1.-smoothstep(.0008,.0026+f1*1.2,s1))*step(q47.y,.99)*min(1.,.0036/(f1+.0001)),(1.-smoothstep(.0008,.0026+f2*1.2,s2))*step(q47.y,1.25)*min(1.,.0036/(f2+.0001)));
+ relief-=.0012*seam*step(max(f1,f2),.0016);
  }
- if(mat>.5&&mat<1.5)relief+=.0022*smoothstep(-.2,.2,sin((q47.z+.35*side)*230.))*step(.004,q47.y);
- if(mat>1.5&&mat<2.5)relief+=.0005*fine;
+ if(mat>.5&&mat<1.5)relief+=.0022*smoothstep(-.2,.2,sin((q47.z+.35*side)*230.))*step(.004,q47.y)*step(q47.y,.03);
+ if(mat>1.5&&mat<2.5)relief+=.0004*fine;
+ if(mat>10.5)relief+=.0016*sin(length(q47.xz)*620.+q47.y*500.);
  {
  vec3 a=dFdx(at47),b=dFdy(at47),r1=cross(b,n),r2=cross(n,a);float det=dot(a,r1);
  vec3 grad=sign(det)*(dFdx(relief)*r1+dFdy(relief)*r2);
  vec3 m=abs(det)*n-near*grad;if(dot(m,m)>1e-16)n=normalize(m);
  }
- c*=1.-.30*seam;
- c*=.93+.14*wide;
+ float leaf=mat>7.5&&mat<8.5?1.:0.;
+ if(leaf>.5&&dot(n,view)<0.)n=-n;
+ c*=1.-.26*seam;
+ c*=mix(1.,.965+.07*wide,step(mat,2.5)+cloth*.5);
+ if(mat>6.5&&mat<7.5)c*=.72+.42*(.5+.5*sin(q47.y*273.));
+ if(mat>10.5)c*=.82+.24*(.5+.5*sin(length(q47.xz)*620.+q47.y*500.))*(.6+.8*fine);
  // Dust of the planet climbs from the soles. Grass and water take it off again.
- float climb=state47.x*(1.-smoothstep(.0,.52,q47.y+.20*(wide-.5)))*(.30+.62*fine);
- climb=max(climb,state47.x*.80*(1.-smoothstep(.02,.11,q47.y+.07*(wide-.5))));
- c=mix(c,vec3(.74,.50,.36),clamp(climb,0.,.70)*(mat>4.5?0.:1.));
- // The visor is an oval window cut into the helmet.
- float visor=0.;
- if(mat>4.5){
- float d=length(vec2(q47.x/.125,(q47.y-1.635)/.088))-1.;
- float w=max(fwidth(d),.002);
- visor=(1.-smoothstep(-w,w,d))*step(0.,q47.z);
- c=mix(c,vec3(.34,.36,.38),(1.-smoothstep(.10-w,.10+w,d))*step(0.,q47.z));
- }
+ float climb=state47.x*(1.-smoothstep(.0,.52,q47.y+.20*(wide-.5)))*(.24+.56*fine);
+ climb=max(climb,state47.x*.72*(1.-smoothstep(.02,.11,q47.y+.07*(wide-.5))));
+ c=mix(c,vec3(.74,.50,.36),clamp(climb,0.,.66));
+ float visor=mat>5.5&&mat<6.5?1.:0.;
  c*=1.-.35*state47.y*(1.-smoothstep(.2,.7,q47.y));
  float ao=(.70+.30*smoothstep(.02,.13,side))*(.80+.20*smoothstep(.0,.25,q47.y));
  if(q47.y>1.0)ao=1.;
  ao*=1.-.30*exp(-pow((q47.y-.88)/.09,2.));
- float vis=sun36(at47+n*.014,1.4).x;
+ // The helmet and the shoulders shade what lies under them.
+ ao*=1.-.34*exp(-pow((q47.y-1.445)/.030,2.))*step(length(q47.xz),.19);
+ float vis=studio97>.5?1.:sun36(at47+n*.014,1.4).x;
  vec3 key=solar.y<0.?-solar:solar;
  float ndl=clamp((dot(n,key)+.12)/1.12,0.,1.);
  vec3 light;
@@ -4596,20 +4871,30 @@ function init47(){
  float strength=mix(.42,1.,smoothstep(-.02,.16,abs(solar.y)))*(1.-.80*state47.w);
  vec3 sky=mix(bounce47,vec3(.66,.72,.86),.5+.5*n.y)*mix(1.,1.18,state47.w);
  light=lightRGB*(sky*ao*.86+vec3(.86,.79,.68)*ndl*vis*strength*open);
- light+=lamp35(at47.xz)*vec3(.95,.62,.27)*(.45+.45*n.y)*open;
+ if(studio97<.5)light+=lamp35(at47.xz)*vec3(.95,.62,.27)*(.45+.45*n.y)*open;
  // Under a roof the lamps shine from above.
  light+=state47.z*ao*(vec3(.30,.235,.17)*(.62+.38*n.y)+vec3(.13,.12,.11));
+ light+=leaf*lightRGB*.22*clamp(dot(-n,key),0.,1.)*vis*strength*open;
  float half47=max(0.,dot(n,normalize(key+view))),rim=pow(1.-clamp(dot(n,view),0.,1.),4.);
  vec3 col=c*light;
- float gloss=mat<.5?0.:mat<1.5?.10:mat<2.5||mat>4.5?.22:.7;
- gloss*=1.-.8*clamp(climb*1.4,0.,1.);
- col+=lightRGB*gloss*(pow(half47,mat>2.5&&mat<4.5?60.:26.)*vis*open*strength*.9+rim*.22);
- col+=c*lightRGB*rim*.10*cloth;
- if(mat>3.5&&mat<4.5)col=c*1.35;
- if(visor>0.){
+ float metal=mat>2.5&&mat<3.5?1.:0.,shell=mat>4.5&&mat<5.5?1.:0.;
+ float gloss=cloth>.5||leaf>.5||mat>6.5?.02:mat<1.5?.10:mat<2.5?.16:shell>.5?.34:.7;
+ float clean=1.-.8*clamp(climb*1.4,0.,1.);gloss*=clean;
+ // What a smooth surface mirrors: ground, horizon, sky.
+ vec3 env=vec3(0.);
+ if(metal+shell+visor>.5){
  vec3 r=reflect(-view,n);
- vec3 env=mix(haze/255.,zenith/255.,smoothstep(0.,.6,r.y));env=mix(vec3(.42,.27,.21)*lightRGB,env,smoothstep(-.06,.05,r.y));
- col=mix(col,mix(vec3(.03,.045,.06),env,.45+.5*rim)+lightRGB*pow(max(0.,dot(r,key)),220.)*vis*1.6,visor);
+ env=mix(haze/255.,zenith/255.,smoothstep(0.,.6,r.y));env=mix(bounce47*vec3(.72,.64,.60)*lightRGB,env,smoothstep(-.10,.10,r.y));
+ env=mix(env,(vec3(.34,.27,.20)*(.5+.5*r.y)+vec3(.10,.09,.08))*(.8+.4*lightRGB),state47.z*.8);
+ }
+ col=mix(col,c*(env*1.10+light*.34),metal*.72*clean);
+ col+=env*shell*clean*(.045+.42*rim);
+ col+=lightRGB*gloss*(pow(half47,metal>.5?46.:shell>.5?80.:26.)*vis*open*strength*.9+rim*.14);
+ col+=c*lightRGB*rim*.12*cloth;
+ if(mat>3.5&&mat<4.5)col=c*mix(1.32,1.02,clamp(dot(lightRGB,vec3(.33)),0.,1.));
+ if(visor>.5){
+ float lit=pow(max(0.,dot(reflect(-view,n),key)),260.)*vis*open;
+ col=c*vec3(.055,.06,.075)+env*mix(c,vec3(1.),.18)*(.46+.50*rim)+lightRGB*lit*1.5;
  }
  float veil=clamp((deep47-5.)*.0055*density,0.,.88);
  gl_FragColor=vec4(mix(col,haze/255.,veil),1.);
@@ -4638,7 +4923,7 @@ function shadow47(){
  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo47);gl.viewport(0,0,TEX47,TEX47);gl.clear(gl.DEPTH_BUFFER_BIT)
  gl.useProgram(body47.cast.pr);gl.uniformMatrix4fv(body47.cast.l('bones47[0]'),false,mats47);gl.uniformMatrix4fv(body47.cast.l('bodyM47'),false,bodyM47)
  gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3)
- gl.bindVertexArray(body47.vao);gl.drawElements(gl.TRIANGLES,body47.count,gl.UNSIGNED_SHORT,0);if(!at55)cast92();gl.bindVertexArray(null)
+ gl.bindVertexArray(body97().vao);gl.drawElements(gl.TRIANGLES,body97().count,gl.UNSIGNED_SHORT,0);if(!at55)cast92();gl.bindVertexArray(null)
  if(at55)shade55(bodyM47)
  gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(prog)
  }
@@ -4675,7 +4960,7 @@ function draw47(w,h,eye,f,r,u){
  g.roof=lerp(g.roof??roof,roof,.08);g.green=lerp(g.green??0,seed[cellX(position[0])+NX*cellZ(position[1])]||mask[cellX(position[0])+NX*cellZ(position[1])]>128?1:0,.05)
  gl.uniform3fv(b.l('bounce47'),mix([.60,.43,.36],[.42,.52,.36],g.green))
  gl.uniform4f(b.l('state47'),g.dust,contact7?1:rain12*(1-roof)*.7,g.roof,Math.min(1,storm122+.5*Math.max(0,cloud12-.7)))
- gl.bindVertexArray(body47.vao);gl.drawElements(gl.TRIANGLES,flight292||riding55()&&drive55.view&&!bare83(eye)?body47.count:body47.split,gl.UNSIGNED_SHORT,0);gl.bindVertexArray(null)
+ gl.bindVertexArray(body97().vao);gl.drawElements(gl.TRIANGLES,flight292||riding55()&&drive55.view&&!bare83(eye)?body97().count:body97().split,gl.UNSIGNED_SHORT,0);gl.bindVertexArray(null)
  gl.useProgram(prog)
 }
 function home(){
@@ -4879,7 +5164,7 @@ function hint91(){
  if(!pc91.mouse||pc91.told||!canvas.requestPointerLock)return
  hint91.timer=setTimeout(()=>{if(!paused&&!pc91.lock&&$('hint').textContent===''){pc91.told=true;message('Клацни по саду, щоб озиратися мишею')}},900)
 }
-const panels91=[['invite92','done92'],['enter92','back92'],['load45','exit45'],['storage151','exit151'],['evolution','close15'],['handling','return15'],['mixer123','mixDone'],['quality','done']]
+const panels91=[['closet97','done97'],['invite92','done92'],['enter92','back92'],['load45','exit45'],['storage151','exit151'],['evolution','close15'],['handling','return15'],['mixer123','mixDone'],['quality','done']]
 function escape91(){
  // The browser has just let the mouse go for the same press.
  if(performance.now()-pc91.at<350)return
@@ -14915,6 +15200,111 @@ for(const id of ['guide','help'])$(id).onclick=()=>{
 $('close').onclick=close60
 $('tips').onclick=e=>{if(e.target===$('tips')&&performance.now()-opened60>400)close60()}
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('tips').classList.contains('hidden')){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)close60()}},true)
+// ---- Which suit is worn (97), the friend's suit, and the wardrobe window with a turning figure.
+let suit97=0
+try{const i=suits97.findIndex(s=>s.id===JSON.parse(localStorage.suit97||'""'));if(i>0)suit97=i}catch{}
+const worn97=[]
+// Every suit is built once, when somebody first wears it.
+function mesh97(i){
+ if(!suits97[i])i=0
+ if(worn97[i])return worn97[i]
+ const m=model97(suits97[i].id),o={split:m.split,count:m.index.length,vao:gl.createVertexArray()}
+ gl.bindVertexArray(o.vao)
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,m.data,gl.STATIC_DRAW)
+ ;[[3,0],[3,12],[4,24],[3,40]].forEach(([n,q],k)=>{gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,n,gl.FLOAT,false,52,q)})
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.index,gl.STATIC_DRAW)
+ gl.bindVertexArray(null)
+ return worn97[i]=o
+}
+const body97=()=>mesh97(suit97)
+function wear97(i){
+ suit97=i;try{localStorage.suit97=JSON.stringify(suits97[i].id)}catch{}
+ for(const b of $('list97').children)b.setAttribute('aria-pressed',+b.dataset.i===i)
+ $('name97').textContent=suits97[i].name;$('text97').textContent=suits97[i].text
+}
+// ---- The figure in the window: a quiet standing pose, drawn into its own buffer so the picture of the garden stays untouched.
+const show97={on:false,yaw:.55,spin:0,drag:null,at:0,t:0,fb:null,w:0,h:0,m:new Float32Array(240),turned:0}
+function stand97(t){
+ const M=show97.m,up=[0,1,0],F=[0,0,-1]
+ const bone=(i,o,y,z,rx,ry,rz)=>{const x=cross47(z,y),m=i*16;for(let k=0;k<3;k++){M[m+k]=x[k];M[m+4+k]=y[k];M[m+8+k]=z[k];M[m+12+k]=o[k]-x[k]*rx-y[k]*ry-z[k]*rz}M[m+15]=1}
+ const at=(i,x,y,z)=>{const m=i*16;return [0,1,2].map(k=>M[m+k]*x+M[m+4+k]*y+M[m+8+k]*z+M[m+12+k])}
+ const breath=Math.sin(t*1.5),sway=Math.sin(t*.5)*.010,H=[sway,HIP47-.012,0]
+ bone(0,H,unit47([sway*.6,1,0]),F,0,HIP47,0)
+ for(const s of [-1,1]){
+  const i=s>0?1:0,out=s*.045,A=[s*.130+0,ANKLE47,s*.030],Z=unit47([s*.22,0,-1]),J=at(0,s*.098,HIP47,0)
+  const d=sum47(A,J,-1),l=Math.min(Math.hypot(...d),THIGH47+SHIN47-.001),u=unit47(d);let p=[Z[0]*.6,0,Z[2]];p=unit47(sum47(p,u,-dot47(p,u)))
+  const a=(THIGH47*THIGH47-SHIN47*SHIN47+l*l)/(2*l),b=Math.sqrt(Math.max(0,THIGH47*THIGH47-a*a)),K=sum47(sum47(J,u,a),p,b)
+  for(const [id,q,e,ry] of [[3,J,K,HIP47],[5,K,A,KNEE47]]){const Y=unit47(sum47(q,e,-1));bone(id+i,q,Y,unit47(sum47(p,Y,-dot47(p,Y))),s*.098,ry,0)}
+  bone(7+i,A,up,Z,s*.100,ANKLE47,0);const B=at(7+i,s*.100,.012,BALL47);bone(9+i,B,up,Z,s*.100,.012,BALL47)
+ }
+ const [Yt,Zt]=turn47(up,F,.010*breath-.01);bone(1,at(0,0,1.08,0),Yt,Zt,0,1.08,0)
+ const look=.16*Math.sin(t*.37),[Yn,Zn]=turn47(up,[Math.sin(look),0,-Math.cos(look)],.02);bone(2,at(1,0,1.47,0),Yn,Zn,0,1.47,0)
+ for(const s of [-1,1]){
+  const i=s>0?1:0,R=cross47(Zt,Yt),[Y1,Z1]=turn47(Yt,Zt,-.07),Y2=unit47(sum47(Y1,R,-s*(.20+.008*breath))),Z2=unit47(sum47(Z1,Y2,-dot47(Z1,Y2)))
+  bone(11+i,at(1,s*.222,1.40,-.01),Y2,Z2,s*.222,1.40,-.01)
+  const [Y3,Z3]=turn47(Y2,Z2,-.30),Y4=unit47(sum47(Y3,R,s*.10));bone(13+i,at(11+i,s*.222,1.12,-.01),Y4,unit47(sum47(Z3,Y4,-dot47(Z3,Y4))),s*.222,1.12,-.01)
+ }
+}
+function paint97(){
+ const S=show97,cv=$('figure97'),W=cv.clientWidth,H=cv.clientHeight
+ if(!W||!H||lost)return
+ if(!body47)init47()
+ const k=Math.min(devicePixelRatio||1,Math.sqrt(520000/(W*H))),w=Math.max(2,Math.round(W*k)),h=Math.max(2,Math.round(H*k))
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ if(!S.fb||S.w!==w||S.h!==h){
+  free97();S.w=w;S.h=h;S.fb=gl.createFramebuffer();S.flat=gl.createFramebuffer();S.rb=[0,1,2].map(()=>gl.createRenderbuffer())
+  const n=Math.min(4,gl.getParameter(gl.MAX_SAMPLES))
+  gl.bindRenderbuffer(gl.RENDERBUFFER,S.rb[0]);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,n,gl.RGBA8,w,h)
+  gl.bindRenderbuffer(gl.RENDERBUFFER,S.rb[1]);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,n,gl.DEPTH_COMPONENT24,w,h)
+  gl.bindRenderbuffer(gl.RENDERBUFFER,S.rb[2]);gl.renderbufferStorage(gl.RENDERBUFFER,gl.RGBA8,w,h)
+  gl.bindFramebuffer(gl.FRAMEBUFFER,S.fb);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,S.rb[0]);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,S.rb[1])
+  gl.bindFramebuffer(gl.FRAMEBUFFER,S.flat);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,S.rb[2])
+  S.data=new ImageData(w,h);S.raw=new Uint8Array(w*h*4);S.view=new Uint32Array(S.raw.buffer);S.out=new Uint32Array(S.data.data.buffer)
+ }
+ const mesh=body97(),clear=gl.getParameter(gl.COLOR_CLEAR_VALUE);stand97(S.t)
+ gl.bindFramebuffer(gl.FRAMEBUFFER,S.fb);gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.depthMask(true);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ // The whole figure fits, whatever the shape of the window.
+ const a=S.yaw,far=Math.max(1.0/.72,.52/(.72*w/h))+.30,tilt=.10,f=[-Math.sin(a)*Math.cos(tilt),-Math.sin(tilt),Math.cos(a)*Math.cos(tilt)],r=[-Math.cos(a),0,-Math.sin(a)],u=[-Math.sin(a)*Math.sin(tilt),Math.cos(tilt),Math.cos(a)*Math.sin(tilt)],eye=[0,1,2].map(i=>[0,.93,0][i]-f[i]*far)
+ // The light stays with the viewer while the figure turns.
+ const key=unit47([0,1,2].map(i=>-f[i]*.62+r[i]*.55+[0,.62,0][i])),b=body47.suit
+ feed36(b.pr);feed35(b.pr);view47(b,w,h,eye,f,r,u);gl.uniform1f(b.l('studio97'),1)
+ gl.uniformMatrix4fv(b.l('bones47[0]'),false,S.m);gl.uniform3f(b.l('lightRGB'),.93,.92,.95);gl.uniform3fv(b.l('solar'),key);gl.uniform3f(b.l('haze'),236,188,150);gl.uniform3f(b.l('zenith'),104,128,176);gl.uniform1f(b.l('density'),0)
+ gl.uniform3f(b.l('bounce47'),.56,.50,.42);gl.uniform4f(b.l('state47'),.10,0,0,0)
+ gl.bindVertexArray(mesh.vao);gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0);gl.bindVertexArray(null);gl.uniform1f(b.l('studio97'),0)
+ gl.bindFramebuffer(gl.READ_FRAMEBUFFER,S.fb);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,S.flat);gl.blitFramebuffer(0,0,w,h,0,0,w,h,gl.COLOR_BUFFER_BIT,gl.NEAREST)
+ gl.bindFramebuffer(gl.FRAMEBUFFER,S.flat);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,S.raw)
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.clearColor(...clear);gl.useProgram(prog)
+ // Upside down, and the soft edges get their full colour back.
+ const {view,out,raw}=S,px=S.data.data
+ for(let y=0;y<h;y++){const from=(h-1-y)*w;for(let x=0;x<w;x++){const v=view[from+x],q=v>>>24;if(q===0||q===255)out[y*w+x]=v;else{const i=(from+x)*4,o=(y*w+x)*4,g=255/q;px[o]=raw[i]*g;px[o+1]=raw[i+1]*g;px[o+2]=raw[i+2]*g;px[o+3]=q}}}
+ cv.getContext('2d').putImageData(S.data,0,0)
+}
+function free97(){const S=show97;if(!S.fb)return;gl.deleteFramebuffer(S.fb);gl.deleteFramebuffer(S.flat);for(const q of S.rb)gl.deleteRenderbuffer(q);S.fb=S.data=S.raw=S.view=S.out=null}
+function loop97(now){
+ const S=show97;if(!S.on)return
+ requestAnimationFrame(loop97)
+ if(now-S.at<30)return
+ const dt=Math.min(.1,(now-S.at)/1000);S.at=now;S.t+=dt
+ // Turns slowly by itself until a finger takes over.
+ if(!S.drag){S.spin+=((now<S.turned?0:.24)-S.spin)*Math.min(1,dt*(now<S.turned?3:1));S.yaw+=S.spin*dt}
+ paint97()
+}
+function closet97(){
+ if(!gl2_36)return
+ $('closet97').classList.remove('hidden');wear97(suit97)
+ const S=show97;S.on=true;S.at=performance.now()-31;S.yaw=.55;S.spin=0;S.turned=S.at+1600;requestAnimationFrame(loop97)
+}
+function leave97(){show97.on=false;$('closet97').classList.add('hidden');if(gl)free97();if(paused)prevScene=prevScene||'drawn'}
+{
+ const list=$('list97')
+ suits97.forEach((s,i)=>{const b=document.createElement('button'),d=document.createElement('i'),t=document.createElement('span');d.style.background=['linear-gradient(135deg,#f1ecdf 50%,#7ba084 50%)','linear-gradient(135deg,#d57a45 50%,#e6c793 50%)','linear-gradient(135deg,#2b3158 50%,#74efe8 50%)','linear-gradient(135deg,#d99350 50%,#4b8780 50%)','linear-gradient(135deg,#efcf83 50%,#66874e 50%)'][i];t.textContent=s.name;b.append(d,t);b.dataset.i=i;b.onclick=()=>wear97(i);list.append(b)})
+ const cv=$('figure97'),S=show97
+ cv.onpointerdown=e=>{S.drag={id:e.pointerId,x:e.clientX,t:e.timeStamp};S.spin=0;try{cv.setPointerCapture(e.pointerId)}catch{}}
+ cv.onpointermove=e=>{const d=S.drag;if(!d||d.id!==e.pointerId)return;const x=(e.clientX-d.x)*.011;S.yaw+=x;S.spin=S.spin*.6+x/Math.max(.008,(e.timeStamp-d.t)/1000)*.4;d.x=e.clientX;d.t=e.timeStamp}
+ cv.onpointerup=cv.onpointercancel=e=>{if(S.drag?.id===e.pointerId){S.drag=null;S.spin=clamp(S.spin,-5,5);S.turned=performance.now()+3500}}
+ $('done97').onclick=leave97;$('suitMenu97').onclick=$('suitTitle97').onclick=closet97
+ if(!gl2_36)for(const id of ['suitMenu97','suitTitle97'])$(id).classList.add('hidden')
+}
 // ---- Two in one garden (92). The host's garden is the real one. The guest walks in a copy that lives only in memory.
 // What travels: the pose of the body (all 15 bones, so walking, jumping and sitting look exactly as they are), the time of day and the weather, new grass, shooting stars.
 const guest92=visit92.guest
@@ -14931,7 +15321,7 @@ function tell92(rest){
  let d=0;for(let i=0;i<240;i++)d=Math.max(d,Math.abs(mats47[i]-out92.last[i]))
  if(d<.0025&&t-out92.at<900)return
  const y=drive55.on?car55.y:feet,b=new Uint8Array(POSE92),v=new DataView(b.buffer)
- v.setUint8(0,(rest83||drive55.on?1:0)|(d<.0025?2:0));v.setUint32(1,Math.round(t));v.setFloat32(5,position[0]);v.setFloat32(9,y);v.setFloat32(13,position[1])
+ v.setUint8(0,(rest83||drive55.on?1:0)|(d<.0025?2:0)|suit97<<2);v.setUint32(1,Math.round(t));v.setFloat32(5,position[0]);v.setFloat32(9,y);v.setFloat32(13,position[1])
  const o=[position[0],y,position[1]];let q=21
  for(let i=0;i<15;i++){
   const m=i*16
@@ -14954,7 +15344,7 @@ function heard92(b){
  const last=f.buf[f.buf.length-1];if(last&&t<=last.t)return
  f.late=clamp(Math.max(f.late*.992,(gap-f.shift)*1.1+(last&&t-last.t<250?t-last.t:80)*1.35),110,650)
  const p=new Float32Array(15*9);for(let i=0,q=21;i<135;i++,q+=2)p[i]=v.getInt16(q)
- f.buf.push({t,o,p,seat:!!(v.getUint8(0)&1)});if(f.buf.length>40)f.buf.shift()
+ f.suit=v.getUint8(0)>>2&15;f.buf.push({t,o,p,seat:!!(v.getUint8(0)&1)});if(f.buf.length>40)f.buf.shift()
  f.here=true
 }
 const wide92=(a,b)=>Math.hypot(a.o[0]-b.o[0],a.o[1]-b.o[1],a.o[2]-b.o[2])>4
@@ -14985,7 +15375,7 @@ function shade92(h,wide,deep){
 }
 function cast92(){
  const f=friend92;if(!seen92()||!f.near)return
- gl.uniformMatrix4fv(body47.cast.l('bones47[0]'),false,f.m);gl.drawElements(gl.TRIANGLES,body47.count,gl.UNSIGNED_SHORT,0)
+ const m=mesh97(f.suit);gl.bindVertexArray(m.vao);gl.uniformMatrix4fv(body47.cast.l('bones47[0]'),false,f.m);gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0)
 }
 function drawFriend92(w,h,eye,f,r,u){
  const F=friend92
@@ -15018,7 +15408,7 @@ function drawFriend92(w,h,eye,f,r,u){
  F.roof=lerp(F.roof,sheltered17(x,z)||inside24(x,z)?1:0,.08);F.green=lerp(F.green,seed[cell]||mask[cell]>128?1:0,.05)
  gl.uniform3fv(b.l('bounce47'),mix([.60,.43,.36],[.42,.52,.36],F.green))
  gl.uniform4f(b.l('state47'),.35,rain12*(1-F.roof)*.7,F.roof,Math.min(1,storm122+.5*Math.max(0,cloud12-.7)))
- gl.bindVertexArray(body47.vao);gl.drawElements(gl.TRIANGLES,body47.count,gl.UNSIGNED_SHORT,0);gl.bindVertexArray(null)
+ const m=mesh97(F.suit);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0);gl.bindVertexArray(null)
  gl.useProgram(prog)
 }
 // A door opens for the friend too.
@@ -15203,7 +15593,7 @@ if(guest92){
  try{if(sessionStorage['guests92:open'])host92()}catch{}
 }
 // ---- Title page (93)
-const VERSION93='0.44.0'
+const VERSION93='0.45.0'
 function page93(id){for(const p of ['main93','pair93','tools93'])$(p).classList.toggle('hidden',p!==id)}
 function title93(){
  const m2=Math.round(field.total/4),part=100*field.total/SIZE,b=t=>{const e=document.createElement('b');e.textContent=t;return e},line=$('garden93')
@@ -15224,6 +15614,7 @@ $('copies93').onclick=()=>$('backups151').onclick()
 $('leave93').onclick=home93
 // The Back button of the phone asks here first. True means that something was closed.
 window.back93=()=>{
+ if(!$('closet97').classList.contains('hidden')){leave97();return true}
  if(large11&&!$('menu').classList.contains('hidden')){$('enlarge').onclick();return true}
  if(panels91.some(([id])=>!/92$/.test(id)&&!$(id).classList.contains('hidden'))||!$('tips').classList.contains('hidden'))return false
  for(const [id,b] of [['invite92','done92'],['enter92','back92']])if(!$(id).classList.contains('hidden')){$(b).onclick();return true}
