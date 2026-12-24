@@ -1,5 +1,5 @@
 // Newest version first, the kept one when there is no network
-const KEEP='greenhorizon-0.50.0',FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','ogg-vorbis-decoder.min.js']
+const KEEP='greenhorizon-0.51.0',FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','ogg-vorbis-decoder.min.js']
 self.addEventListener('install',e=>e.waitUntil(caches.open(KEEP).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('greenhorizon-')&&n!==KEEP).map(n=>caches.delete(n)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{
