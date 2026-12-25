@@ -504,6 +504,8 @@ body.air110:not(.fly292) .controls #look55{bottom:calc(var(--b) + 136px)!importa
 body.air110:not(.pilot110):not(.fly292) .controls #seed110,body.air110.keys60:not(.fly292) .controls #seed110{bottom:calc(var(--b) + 4px)}
 body.air110:not(.pilot110):not(.fly292) .controls #look55,body.air110.keys60:not(.fly292) .controls #look55{bottom:calc(var(--b) + 18px)!important}
 @media(orientation:portrait){body.air110:not(.keys60) .controls #plans20{margin-bottom:30px}}
+.controls,#hud{transition:opacity .9s}
+body.air110.calm111 #hud{opacity:.22}body.air110.calm111 .controls{opacity:.38}
 </style></head>
 <body class="cover">
 <canvas id="sky"></canvas><canvas id="world"></canvas><canvas id="fx"></canvas><div id="shade"></div><div id="visor100" aria-hidden="true"></div><div id="glass107" aria-hidden="true"><svg viewBox="0 0 200 120"><defs><clipPath id="clip107"><path class="lip107"/></clipPath></defs><path class="lip107" fill="#22090dcc"/><g clip-path="url(#clip107)"><ellipse cx="100" cy="90" rx="30" ry="20" fill="#d8686c"/></g><path class="lip107" fill="none" stroke="#fff1d6" stroke-width="7" stroke-linejoin="round"/></svg></div><div id="veil55"></div>
@@ -563,7 +565,7 @@ body.air110:not(.pilot110):not(.fly292) .controls #look55,body.air110.keys60:not
 <label>Інерція руху <b id="moveVal"></b><input type="range" id="move15" min="0" max="100"></label>
 <div class="soundButtons"><button id="reset15">Стандартні</button><button class="primary" id="return15">Готово</button></div></div></section>
 <section id="mixer123" class="hidden"><div class="panel"><h2>Звук</h2><div class="volumes"><label>Загальна<span id="nummaster"></span><input type="range" id="volmaster" min="0" max="100" step="1"></label><label>Ембієнт<span id="numambient"></span><input type="range" id="volambient" min="0" max="100" step="1"></label><label>Вітер і листя<span id="numnature"></span><input type="range" id="volnature" min="0" max="100" step="1"></label><label>Дощ<span id="numrain"></span><input type="range" id="volrain" min="0" max="100" step="1"></label><label>Озера та бризки<span id="numwater"></span><input type="range" id="volwater" min="0" max="100" step="1"></label><label>Кроки й стрибки<span id="numfeet"></span><input type="range" id="volfeet" min="0" max="100" step="1"></label><label>Посів<span id="numgrow"></span><input type="range" id="volgrow" min="0" max="100" step="1"></label><label>Птахи й нічні звуки<span id="numlife"></span><input type="range" id="vollife" min="0" max="100" step="1"></label><label>Сигнали подій<span id="numtones"></span><input type="range" id="voltones" min="0" max="100" step="1"></label><label>Клаксони й голоси<span id="numhorn"></span><input type="range" id="volhorn" min="0" max="100" step="1"></label></div><div class="soundButtons"><button id="mute123">Вимкнути звук</button><button id="mixDone" class="primary">Готово</button></div><p class="thanks101">Рояль: Salamander Grand Piano, Alexander Holm, CC BY 3.0. Інші записи у вільному доступі (CC0).</p></div></section><section id="quality" class="hidden"><div class="panel">
-<small>ВЕБВЕРСІЯ　 /　 0.53.0</small><h2>Графіка</h2>
+<small>ВЕБВЕРСІЯ　 /　 0.54.0</small><h2>Графіка</h2>
 <div class="tune"><div><label>Деталізація</label>
 <div id="modes"><button>Еко</button><button>Висока</button><button>Ультра</button></div>
 <button id="cycle">Доба</button><button id="weather12">Погода</button><button id="distance151"></button><button id="mist">Серпанок</button><p id="about"></p></div>
@@ -4867,12 +4869,12 @@ function mouth107(b,S){
 // after a restart it is moored at home again, and the player stands where the flight began.
 const HOME110={x:-18,z:-4},DECK110=.10,WIDE110=.97,TOP110=46
 // on: this player is in the basket. role: 1 heats and steers, 2 rides along. st: 1 climbing in, 2 inside, 3 climbing out. from: where the flight began.
-const air110={on:false,role:0,st:0,q:0,a:null,from:[0,34],fromY:0,view:1,v:1,seed:false,body:0,arm:0,ox:0,oz:0,cut:false}
+const air110={on:false,role:0,st:0,q:0,a:null,from:[0,34],fromY:0,view:1,v:1,w:0,lean:0,hand:-9,look:-9,seed:false,body:0,arm:0,ox:0,oz:0,cut:false}
 // The balloon itself. y: underside of the basket. air: it floats. g: ground below, top: how high the basket must be to pass over trees and houses.
-const ball110={x:HOME110.x,y:null,z:HOME110.z,yaw:2.23,vx:0,vy:0,vz:0,wy:0,heat:0,air:false,home:false,k:1,g:0,top:0,look:-9,spot:null,spotAt:-9,tx:0,tz:0,open:0,wet:false}
+const ball110={x:HOME110.x,y:null,z:HOME110.z,yaw:2.23,vx:0,vy:0,vz:0,wy:0,heat:0,air:false,home:false,k:1,g:0,top:0,look:-9,spot:null,spotAt:-9,tx:0,tz:0,open:0,wet:false,ride:0,free:-9,still:0,basket:2.23}
 // The friend: known once a message about the balloon has come.
 const pal110={known:false,on:false,role:0,st:0,ox:0,oz:0,seed:false,to:null,at:-9}
-try{if(localStorage.view110==='0')air110.view=air110.v=0}catch{}
+try{const v=+(localStorage.view110??1);if(v===0||v===2){air110.view=v;air110.v=0;air110.w=v===2?1:0}}catch{}
 const inside110=()=>air110.on&&!testing45&&!gardenPreview
 // Highest ground under the basket.
 function rest110(x,z){let g=groundAt(x,z);for(let i=0;i<8;i++)g=Math.max(g,groundAt(x+.8*Math.cos(i*TAU/8),z+.8*Math.sin(i*TAU/8)));return g-.05}
@@ -4890,6 +4892,12 @@ const POST110=[1.75,1.15]
 // Where the player is kept in the saved garden while aloft.
 const kept110=()=>air110.on?air110.from:position
 const calm110=()=>air110.on?1-ease8((ball110.y-ball110.g-3)/22):1 // how much of the life on the ground is still heard
+// ---- Seven little jellyfish sleep over the garden (111). Whoever flies close wakes one; from then on it belongs to the family, follows the balloon and helps to sow.
+// Place and height over the ground, then the colours of the two kinds of strips. Which are found is kept beside the garden (localStorage.kids111), not in its file.
+const kids111=[[-54,40,13,[.62,.88,.80],[1,.97,.84]],[70,122,17,[.98,.80,.52],[1,.95,.82]],[-150,92,16,[.56,.76,.96],[.94,.97,1]],[214,58,20,[.99,.66,.60],[1,.90,.80]],[-250,330,19,[.72,.86,.52],[.99,.98,.80]],[36,428,23,[.95,.62,.80],[1,.90,.92]],[262,486,18,[.55,.84,.90],[.90,.98,.95]]].map(([X,Z,H,a,b],i)=>({i,X,Z,H,a,b,x:X,y:null,z:Z,vx:0,vy:0,vz:0,yaw:i*1.7,open:0,glad:-9}))
+let found111=0
+try{if(!visit92.guest)found111=(+localStorage.kids111||0)&127}catch{}
+const has111=i=>(found111>>i&1)===1,family111=()=>{let n=0;for(let i=0;i<7;i++)n+=found111>>i&1;return n}
 const gait47={ready:false,yaw:0,vx:0,vz:0,v:0,phase:0,walking:false,air:false,rise:0,low:0,crouch:0,push:0,dust:.75,lift:0}
 const wrap47=a=>Math.atan2(Math.sin(a),Math.cos(a))
 const heading47=()=>flight292?flight292.yaw:own100.n===3?own100.yaw:yaw
@@ -5413,7 +5421,7 @@ function pause(){if(scope74.on)return;if(shop20||open38on)return;end292();sync19
 $('start').onclick=()=>{enter92();resume()};$('resume').onclick=resume;$('pause').onclick=()=>scope74.on?closeScope74():open38on?close38():pause()
 $('reset').onclick=()=>{if(confirm('Видалити поточний сад і почати заново?')){
  if(field.total&&!snapshot151(reserve151)){alert('Не вдалося створити страхову копію. Сад збережено без змін.');return}
- wipe106();for(let item of baseChunks.values())release(item.m);baseChunks.clear();firstUpload=true;field.clear();farView232=null;greenBase23(field);mask.set(seed);built20=panels21=antenna22=loft25=dome24=choice24=links291=garage30=gate30=door24=lantern35=rides38=ride38=shown38=0;car55.out=false;clear74();green73=0;refresh73();refresh31();ready24=false;lastPlan20="";waves19=[];lastBio19=-10;$('award19').innerHTML='';sync19();started8=[];syncLakes();reset8();gridKey="";grassView=null;growth.clear();home();save();start60();resume()
+ wipe106();wipe111();for(let item of baseChunks.values())release(item.m);baseChunks.clear();firstUpload=true;field.clear();farView232=null;greenBase23(field);mask.set(seed);built20=panels21=antenna22=loft25=dome24=choice24=links291=garage30=gate30=door24=lantern35=rides38=ride38=shown38=0;car55.out=false;clear74();green73=0;refresh73();refresh31();ready24=false;lastPlan20="";waves19=[];lastBio19=-10;$('award19').innerHTML='';sync19();started8=[];syncLakes();reset8();gridKey="";grassView=null;growth.clear();home();save();start60();resume()
 }}
 const isFull=()=>document.fullscreenElement||document.webkitFullscreenElement
 // Full screen of the web version. iPhones have none for pages, there the buttons stay hidden: the Home Screen icon does the same.
@@ -5766,6 +5774,7 @@ function places95(){
  if(green73)a.push({name:'Оранжерея',x:GX73,z:GZ73,round:[5,5],text:'Оранжерея з механічною рукою.'})
  if(mush104.k)a.push({name:'Гриб-батут',x:G104.x,z:G104.z,round:[G104.R,G104.R],text:'Гриб-батут. Стрибай у такт, і злетиш вище.'})
  if(gl2_36&&ball110.k===1)a.push({name:'Повітряна куля',x:ball110.x,z:ball110.z,round:[1.6,1.6],text:'Куля-медуза. Сідай, грій повітря і лети над садом.'})
+ if(gl2_36&&ball110.k===1)for(const o of kids111)if(!has111(o.i))a.push({name:'Медузеня',x:o.X,z:o.Z,round:[1.4,1.4],text:'Тут високо над садом спить медузеня. Пролети поруч, і воно прокинеться.'})
  for(const P of piers108)if(P.k===1){const c=off108(P,P.L/2,0);a.push({name:'Риболовля',x:c[0],z:c[2],round:[1.6,P.L/2],text:'Місток із двома кріслами. Сідай і закидай вудку.'})}
  if(ob74)a.push({name:'Обсерваторія',x:X74,z:Z74,round:[4.6,4.6],text:'Обсерваторія з телескопом.'})
  return a
@@ -18158,8 +18167,10 @@ function card108(){
 toggle233($('cast108'),act108)
 // ---- The hot air balloon (110)
 // Speed grows with the height, so low flight is slow and precise. With open seed bags it is slower.
-const cruise110=h=>Math.min(air110.seed||pal110.seed&&pal110.on?4.4:8.2,1.9+.14*Math.max(0,h))
-const SOW110=8 // square metres a second at any height: walking gives about five, running about ten
+const cruise110=h=>Math.min(sowing111()?4.8:9.5,2.6+.17*Math.max(0,h))
+const sowing111=()=>air110.on&&air110.seed||pal110.on&&pal110.seed
+// Half the width of the strip. Two strips side by side fill a plot; the family makes it wider.
+const half111=h=>clamp(2.7+.03*h,2.7,3.6)+.2*family111()
 const crown110=[[2.9,5.7],[2,7],[2.1,6.2],[1.1,1.4],[1.7,6.7],[2.9,5.4],[2.5,4.5],[1.1,6.5]] // half width and height of the plants of size 1
 // How high over the basket floor the balloon begins at this distance from its axis.
 const under110=d=>d<1.15?0:d>4.4?99:3.4+3.6*Math.max(0,(d-1.15)/3.25)**1.3
@@ -18210,7 +18221,7 @@ function flight110(dt,turn,up,stay){
  if(!b.air){b.g=b.top=b.y;b.wet=false}
  else if(clock>=b.look||clock<b.look-1){
   b.look=clock+.1;const q=under110at(b.x,b.z);b.g=q.g;b.wet=q.wet;b.near=q.top;let top=q.top
-  for(const t of [1.1,2.3,3.8])top=Math.max(top,under110at(b.x+b.vx*t,b.z+b.vz*t).top)
+  for(const t of [.5,1.1,1.7,2.3,3,3.8])top=Math.max(top,under110at(b.x+b.vx*t,b.z+b.vz*t).top)
   b.top=top
  }
  b.heat+=((up>0?1:0)-b.heat)*(1-Math.exp(-dt*(up>0?3.2:2.4)))
@@ -18227,18 +18238,23 @@ function flight110(dt,turn,up,stay){
  }else if(up<0&&h<13){
   if(!b.spot&&clock-b.spotAt>.6){b.spotAt=clock;b.spot=clearing110(b.x+b.vx*1.5,b.z+b.vz*1.5);if(!b.spot&&h<8&&air110.role===1&&clock-said110>5){said110=clock;message(b.wet?'Під нами озеро · сядемо на березі':'Тут тісно, щоб сісти · пролети трохи далі')}}
  }else if(up>0||clock-b.spotAt>1.5&&up===0)b.spot=null
+ b.still=turn||up?0:b.still+dt
+ const flow=river111(dt,turn,up,stay)
  const S=up<0?b.spot:null,far=S?Math.hypot(S[0]-b.x,S[1]-b.z):9
  // Straight above the clearing the way down is free, everywhere else it stays over the crowns.
  const floor=S&&far<1?b.g:Math.max(b.top+.8,b.g+.9),clear=b.y-floor
- let want=up>0?2.2*clamp((TOP110-h)/5,0,1):up<0?-1.9:0
+ let want=up>0?2.4*clamp((TOP110-h)/5,0,1):up<0?-2:0;if(flow)want=clamp((flow.p[1]-6-b.y)*.6,-2,2.4)
  if(want<0)want=S&&far<1?Math.max(want,-.28-clear*.55):Math.max(want,-Math.max(0,clear)*.8)
- if(clear<0&&!(S&&far<1))want=Math.max(want,clamp(-clear*1.3,0,3.6))
+ if(clear<0&&!(S&&far<1))want=Math.max(want,clamp(-clear*1.7,0,4.2))
  b.vy+=(want-b.vy)*(1-Math.exp(-dt*1.25))
- b.wy+=(turn*.52-b.wy)*(1-Math.exp(-dt*2));b.yaw+=b.wy*dt
+ b.wy+=(turn*(sowing111()?.85:.6)-b.wy)*(1-Math.exp(-dt*2));b.yaw+=b.wy*dt
+ const row=flow||stay||b.home||S?null:row111(dt)
  // The edge of the garden turns it back softly.
  const X=b.x+b.vx*5,Z=b.z+b.vz*5
- if(Math.abs(X)>HX-14||Z<-HZ+14||Z>ZMAX-14){const to=Math.atan2(-b.x*.5,b.z-lerp(b.z,230,.5));b.yaw+=clamp(wrap47(to-b.yaw),-1,1)*.65*dt}
- let go=stay?0:(b.home?9:cruise110(h))*ease8(clamp((h-.25)/3.2,0,1))*(clear<0?clamp(1+clear*.3,.12,1):1),vx=Math.sin(b.yaw)*go,vz=-Math.cos(b.yaw)*go
+ if(!flow&&(Math.abs(X)>HX-14||Z<-HZ+14||Z>ZMAX-14)){const to=Math.atan2(-b.x*.5,b.z-lerp(b.z,230,.5));b.yaw+=clamp(wrap47(to-b.yaw),-1,1)*.65*dt}
+ let go=stay?0:(b.home?9:cruise110(h))*ease8(clamp((h-.25)/3.2,0,1))*(clear<0?clamp(1+clear*.45,.1,1):1),vx=Math.sin(b.yaw)*go,vz=-Math.cos(b.yaw)*go
+ if(row){vx+=row[0];vz+=row[1]}
+ if(flow){vx=flow.v[0];vz=flow.v[1]}
  if(S){const v=Math.min(b.home?4.5:2.6,far*.75)/Math.max(.01,far);vx=(S[0]-b.x)*v;vz=(S[1]-b.z)*v}
  const k=1-Math.exp(-dt*(S?1.6:.75)),ax=(vx-b.vx)*k,az=(vz-b.vz)*k;b.vx+=ax;b.vz+=az
  b.tx+=(clamp(ax/dt*.012,-.03,.03)-b.tx)*(1-Math.exp(-dt*1.2));b.tz+=(clamp(az/dt*.012,-.03,.03)-b.tz)*(1-Math.exp(-dt*1.2))
@@ -18268,9 +18284,10 @@ function tick110(dt){
  }
  b.open+=((b.air||A.on||P.on||Math.hypot(position[0]-b.x,position[1]-b.z)<4.5?1:0)-b.open)*(1-Math.exp(-dt*2))
  if(!A.on&&tips110<2&&clock>hint110&&b.k===1&&near110(...position,3)){hint110=clock+60;tips110++;try{localStorage.tips110=tips110}catch{};message('Це куля-медуза · сідай, і політаємо')}
- sow110(dt);tell110();breath110()
+ {const to=air110.on&&A.v<.5&&A.w<.5?yaw:b.yaw;b.basket+=wrap47(to-b.basket)*(1-Math.exp(-dt*(air110.on&&A.v<.5?16:2)))}
+ kidsTick111(dt);sow110(dt);tell110();breath110()
 }
-function moored110(){Object.assign(ball110,{x:HOME110.x,z:HOME110.z,y:null,vx:0,vy:0,vz:0,wy:0,air:false,home:false,heat:0,spot:null,look:-9});base110();ball110.g=ball110.y;at36=[null,null]}
+function moored110(){Object.assign(ball110,{x:HOME110.x,z:HOME110.z,y:null,vx:0,vy:0,vz:0,wy:0,air:false,home:false,heat:0,spot:null,look:-9,ride:0});base110();ball110.g=ball110.y;at36=[null,null]}
 // ---- Getting in and out
 function near110spot(){
  const b=ball110;return able110()&&!air110.on&&!drive55.on&&!veil55&&!gardenPreview&&!flight292&&!resting28&&!rest83&&!go83&&grounded&&!b.air&&b.k===1&&near110(...position,2.5)&&Math.abs(feet-base110())<1.5
@@ -18284,7 +18301,7 @@ function board110(){
  if(!near110spot()||paused)return
  if(guest92&&!pal110.known)return message('Куля чекає на зв’язок із другом')
  const A=air110;setAuto(false);clearInput();audio();stopRest28(true);if(own100.n)stop100()
- Object.assign(A,{on:true,role:pal110.on&&pal110.role===1?2:1,st:1,q:0,a:[position[0],feet,position[1]],from:position.slice(),fromY:feet,seed:false,body:yaw,v:0,arm:0})
+ Object.assign(A,{on:true,role:pal110.on&&pal110.role===1?2:1,st:1,q:0,a:[position[0],feet,position[1]],from:position.slice(),fromY:feet,seed:false,body:yaw,v:0,w:0,lean:0,hand:performance.now(),arm:0})
  vx=vz=vy=0;prevAim=null;setRun(false);seat110(0);play123('lift','feet',.3,0,.8)
  document.body.classList.add('air110','ride55');buttons110();lastPlan20='';grassView=null;sent110=-1e9
 }
@@ -18310,7 +18327,7 @@ function use110(){
  b.home=!b.home;b.spot=null;lastPlan20='';if(b.home)message('Летимо додому · торкнись стрілки, щоб кермувати самому')
 }
 function left110(at){
- const A=air110;Object.assign(A,{on:false,role:0,st:0,seed:false,v:0,last:undefined});buttons110();document.body.classList.remove('air110','ride55');lastPlan20='';clearInput();setRun(false)
+ const A=air110;Object.assign(A,{on:false,role:0,st:0,seed:false,v:0,w:0,lean:0,last:undefined});buttons110();document.body.classList.remove('air110','ride55','calm111');quiet111=false;lastPlan20='';clearInput();setRun(false)
  if(at){position=[at[0],at[2]];feet=at[1];A.from=position.slice()}
  cameraY=feet;alt=feet-groundAt(...position);grounded=true;vx=vz=vy=0;aloft80=false;gait47.ready=false;reset222();contact7=null;prevAim=null;grassView=null;far100=0;sent110=-1e9;dirty=true
 }
@@ -18325,12 +18342,13 @@ function seat110(k){
 function ride110(x,z,dt){
  const A=air110,b=ball110,was=b.yaw,ox=position[0],oz=position[1],of=feet
  if(flight292)x=z=0
+ if(drag||pc91.lock)A.look=clock
  if(A.role===1){
   const free=A.st===2&&!flight292,turn=free?clamp(pad103.side+x,-1,1):0,up=free?clamp((pad103.foot==='gas103'?1:pad103.foot==='stop103'?-1:0)+z+(keys.Space?1:0),-1,1):0
   if((turn||up)&&b.home){b.home=false;b.spot=null;lastPlan20=''}
   // Before it lifts off it turns to where the pilot looks.
   if(!b.air&&up>0){const d=wrap47(yaw-b.yaw);b.yaw+=d*(1-Math.exp(-dt*2.2))}
-  else if(turn&&!drag)yaw+=wrap47(b.yaw-yaw)*(1-Math.exp(-dt*.8))
+  else if(turn&&clock-A.look>5)yaw+=wrap47(b.yaw-yaw)*(1-Math.exp(-dt*.7))
   const before=b.yaw,sky=b.air;flight110(dt,turn,up,flight292||running||!!(keys.ShiftLeft||keys.ShiftRight));if(sky&&!flight292)yaw+=b.yaw-before
   if(!sky&&b.air&&tips110<5){tips110=5;try{localStorage.tips110=5}catch{};message(keyboard91()?'W гріє, S вниз, A і D повертають, E сіє':'«Гріти» підіймає, «Нижче» опускає · вище вітер швидший')}
  }else if(!flight292)yaw+=A.last===undefined?0:wrap47(b.yaw-A.last)
@@ -18346,7 +18364,8 @@ function ride110(x,z,dt){
  }
  vx=b.vx;vz=b.vz;alt=feet-groundAt(...position);cameraY=feet
  if(Math.abs(position[0]-ox)+Math.abs(position[1]-oz)>1e-4)dirty=true
- A.v=clamp(A.v+(A.view&&A.st===2?dt:-dt)/1.1,0,1)
+ A.v=clamp(A.v+(A.view===1&&A.st===2?dt:-dt)/1.1,0,1);A.w=clamp(A.w+(A.view===2&&A.st===2&&b.air?dt:-dt)/1.1,0,1)
+ A.lean+=((A.st===2?clamp((-pitch-.32)/.5,0,1):0)-A.lean)*(1-Math.exp(-dt*4))
  A.arm=lerp(A.arm,A.role===1&&b.heat>.35?1:0,1-Math.exp(-dt*6))
  buttons110()
 }
@@ -18366,54 +18385,189 @@ function arms110(){
   arm100(mats47,mats47,s,goal,thumb,.96,pole)
  }
 }
-// First from the eyes of the pilot, or the whole jellyfish from behind.
+// Three views: from the basket, leaning over the rim; from outside, with the balloon aside and the garden in the middle; from under the basket, where nothing is in the way.
 function eye110(eye,f){
- const A=air110,b=ball110,k=ease8(A.v);if(k<.001)return eye
- const tall=canvas.clientWidth<canvas.clientHeight,c=[b.x,b.y+(tall?5.2:5.0),b.z],d=tall?25:19,p=c.map((v,i)=>v-f[i]*d);p[1]=Math.max(p[1],groundAt(clamp(p[0],-HX-20,HX+20),clamp(p[2],-HZ-20,ZMAX+20))+1.2)
- const e=mix83(eye,p,k);far100=Math.hypot(e[0]-eye[0],e[1]-eye[1],e[2]-eye[2]);return e
+ const A=air110,b=ball110,k=ease8(A.v),q=ease8(A.w)*clamp((b.y-b.g-1.8)/2,0,1),s=.02+.70*ease8(A.lean),F=[Math.sin(yaw),0,-Math.cos(yaw)]
+ let e=A.st===2?[eye[0]+F[0]*s*(1-k),eye[1]-.10*A.lean,eye[2]+F[2]*s*(1-k)]:eye
+ far100=0
+ if(q>.001){const o=1.7*Math.sin(Math.PI*q);e=mix83(e,[b.x,b.y-1.15,b.z],q).map((v,i)=>v+F[i]*o)}
+ if(k>.001){
+  const tall=canvas.clientWidth<canvas.clientHeight,side=tall?0:5.6,c=[b.x-F[2]*side,b.y+(tall?3.2:4.4),b.z+F[0]*side],d=tall?26:20,p=c.map((v,i)=>v-f[i]*d);p[1]=Math.max(p[1],groundAt(clamp(p[0],-HX-20,HX+20),clamp(p[2],-HZ-20,ZMAX+20))+1.2);e=mix83(e,p,k)
+ }
+ if(k>.001||q>.001)far100=Math.hypot(e[0]-eye[0],e[1]-eye[1],e[2]-eye[2])
+ return e
 }
 function look110(){
- const A=air110;A.view=A.view?0:1;try{localStorage.view110=A.view}catch{};play123('tap','tones',.12,0,1,0)
+ const A=air110;A.view=(A.view+1)%3;if(A.view===2&&pitch>-.35)tilt15-=pitch+.45
+ message(['Вигляд із кошика','Вигляд збоку',ball110.air?'Вигляд з-під кошика · ніщо не затуляє':'Вигляд з-під кошика · відкриється в повітрі'][A.view]);try{localStorage.view110=A.view}catch{};play123('tap','tones',.12,0,1,0)
 }
-// ---- Seeds. They fall for a while, drift with the balloon and bloom behind it in a loose strip: the last gaps are left to the feet.
+// ---- Seeds. They fall for a while, drift with the balloon and bloom behind it in a closed strip: nothing has to be sown again on foot.
+const path111=[null,null]
+function land111(){
+ const b=ball110,h=b.y-b.g,T=clamp(h/9,.55,3.6);return {x:b.x+b.vx*T*.35,z:b.z+b.vz*T*.35,T,half:half111(h)}
+}
 function sow110(dt){
  const b=ball110,A=air110,mine=A.on&&A.st===2&&A.seed&&may98(),his=pal110.on&&pal110.st===2&&pal110.seed
  if(b.air&&(mine||his)&&b.y-b.g>1.5){
   drip110+=dt
   if(drip110>=.16){
-   const h=b.y-b.g,v=Math.hypot(b.vx,b.vz),T=clamp(h/9,.55,3.6),half=clamp(1.7+.05*h,1.8,3.6),long=Math.max(.5,v*drip110),w=[b.vx/(v||1),b.vz/(v||1)]
-   for(const own of [mine,his])if(own){
-    const S={own:own===mine&&mine,x:b.x+b.vx*T*.35,z:b.z+b.vz*T*.35,c:v>.3?w[0]:1,s:v>.3?w[1]:0,half,long,t:clock+T,rich:Math.min(.72,SOW110*drip110/(2*half*long))}
-    if(S.own)drops110.push(S)
-    for(let i=0;i<(prefs18.dust?4:2);i++){const q=(Math.random()*2-1)*half*.9,e=(Math.random()-.5)*long;seeds110.push({a:[b.x+Math.cos(i*1.7+clock)*1.15,b.y+.9,b.z+Math.sin(i*1.7+clock)*1.15],b:[S.x-S.s*q+S.c*e,0,S.z+S.c*q+S.s*e],t:clock,T:T*(.9+.25*Math.random()),r:Math.random()*9})}
-    if(own===his&&mine===his)break
-   }
    drip110=0
+   const L=land111(),from=[b,...kids111.filter(o=>has111(o.i)&&Math.hypot(o.x-b.x,o.z-b.z)<22)]
+   if(mine){
+    // From the place of the last handful to this one, so that a turn leaves no gap either.
+    const p=path111[0],near=p&&clock-p.t<.6&&Math.hypot(p.x-L.x,p.z-L.z)<6
+    drops110.push({x:L.x,z:L.z,X:near?p.x:L.x,Z:near?p.z:L.z,half:L.half,t:clock+L.T});path111[0]={x:L.x,z:L.z,t:clock}
+   }
+   for(let i=0;i<(prefs18.dust?5:3);i++){const o=from[Math.floor(Math.random()*from.length)],a=Math.random()*TAU,q=Math.sqrt(Math.random())*L.half*.95,r=o===b?1.15:.5;seeds110.push({a:[o.x+Math.cos(a)*r,o===b?b.y+.9:o.y-.8,o.z+Math.sin(a)*r],b:[L.x+Math.cos(a)*q,0,L.z+Math.sin(a)*q],t:clock,T:L.T*(.9+.25*Math.random()),r:Math.random()*9})}
   }
  }
  while(drops110.length&&drops110[0].t<=clock)bloom110(drops110.shift())
  if(seeds110.length&&clock>=(seeds110[0].t+seeds110[0].T))seeds110=seeds110.filter(p=>clock<p.t+p.T)
- if(seeds110.length>150)seeds110.splice(0,seeds110.length-150)
+ if(seeds110.length>170)seeds110.splice(0,seeds110.length-170)
 }
 function bloom110(S){
  if(!may98())return
- const R=Math.hypot(S.half,S.long/2)+.4,i0=Math.max(0,cellX(S.x-R)),i1=Math.min(NX-1,cellX(S.x+R)),j0=Math.max(0,cellZ(S.z-R)),j1=Math.min(NZ-1,cellZ(S.z+R))
+ const R=S.half,ux=S.x-S.X,uz=S.z-S.Z,l=ux*ux+uz*uz,i0=Math.max(0,cellX(Math.min(S.x,S.X)-R)),i1=Math.min(NX-1,cellX(Math.max(S.x,S.X)+R)),j0=Math.max(0,cellZ(Math.min(S.z,S.Z)-R)),j1=Math.min(NZ-1,cellZ(Math.max(S.z,S.Z)+R))
  for(let b=j0;b<=j1;b++)for(let a=i0;a<=i1;a++){
-  const x=a*.5-HX+.25,z=b*.5-HZ+.25,dx=x-S.x,dz=z-S.z,u=dx*S.c+dz*S.s,v=(dz*S.c-dx*S.s)/S.half,k=a+b*NX
-  if(Math.abs(u)>S.long/2+.12||Math.abs(v)>1||hash(k*3+5)>S.rich*1.35*(1-.55*v*v)||deck(x,z))continue
-  const d=Math.abs(v)*S.half
+  if(seed[a+b*NX])continue
+  const x=a*.5-HX+.25,z=b*.5-HZ+.25,q=l?clamp(((x-S.X)*ux+(z-S.Z)*uz)/l,0,1):0,d=Math.hypot(x-S.X-ux*q,z-S.Z-uz*q)
+  if(d>R||deck(x,z))continue
   if(field.plant(a,b,(k,extra)=>{
-   if(!extra){seed123();if(together92())(guest92?mine98:sown92).push(k)}lakeSeed(k);if(roots8.has(k)&&(!roots8.get(k).dense15||era15()>=7)&&!basin[k])shoots8[k]=real8;growth.set(k,clock+(extra?.18:d*.12));dirty=true
-   if(!extra&&bursts.length<60&&hash(k+213)>.49)bursts.push({x,z,t:clock+d*.12,k})
+   if(!extra){seed123();if(together92())(guest92?mine98:sown92).push(k)}lakeSeed(k);if(roots8.has(k)&&(!roots8.get(k).dense15||era15()>=7)&&!basin[k])shoots8[k]=real8;growth.set(k,clock+(extra?.18:d*.14+.10*hash(k)));dirty=true
+   if(!extra&&bursts.length<60&&hash(k+213)>.80)bursts.push({x,z,t:clock+d*.14,k})
   }))finish19(a,b)
  }
 }
+// Rows: while it sows and nobody steers, it turns softly along the nearest side of the garden and slides to the middle of a row five metres wide.
+function row111(dt){
+ const b=ball110;if(!sowing111()||b.still<.35)return null
+ const to=Math.round(b.yaw/(Math.PI/2))*Math.PI/2,d=wrap47(to-b.yaw);if(Math.abs(d)>.40)return null
+ b.yaw+=d*(1-Math.exp(-dt*1.3));if(Math.abs(d)>.12)return null
+ const line=(v,o)=>o+2.5+5*Math.round((v-o-2.5)/5),slide=(v,o)=>clamp((line(v,o)-v)*.5,-.7,.7)
+ return Math.abs(Math.sin(to))>.5?[0,slide(b.z,-HZ)]:[slide(b.x,-HX),0]
+}
 function motes110(mote){
+ river111draw(mote)
+ // Where the seeds will land: a soft ring on the ground.
+ if(air110.on&&air110.seed&&ball110.air&&ball110.y-ball110.g>1.5){const L=land111();for(let i=0;i<20;i++){const a=i/20*TAU+clock*.25,x=L.x+Math.cos(a)*L.half,z=L.z+Math.sin(a)*L.half;mote(x,groundAt(clamp(x,-HX,HX),clamp(z,-HZ,ZMAX))+.35,z,.07,1,.55)}}
+ for(const o of kids111)if(clock-o.glad<1.8&&clock>=o.glad)for(let i=0;i<14;i++){const t=(clock-o.glad)/1.8,a=i*2.4,e=.8+2.2*t,y=1-2*(i+.5)/14,c=Math.sqrt(1-y*y);mote(o.x+Math.cos(a)*c*e,o.y+y*e,o.z+Math.sin(a)*c*e,.07,i%2?1:2,(1-t)*.9)}
  for(const p of seeds110){
   const t=clamp((clock-p.t)/p.T,0,1),x=lerp(p.a[0],p.b[0],t)+.22*Math.sin(t*7+p.r)*t,z=lerp(p.a[2],p.b[2],t)+.22*Math.cos(t*6+p.r)*t,g=groundAt(x,z)+.1
   mote(x,lerp(p.a[1],g,t*(.75+.25*t)),z,.055,p.r>4.5?1:2,Math.min(1,t*9)*(1-.6*t*t)*(p.r>4.5?.85:.95))
  }
 }
+// ---- A river of warm air (111): a wide loop over the whole garden, drawn by drifting lights. It carries the balloon by itself, any button leads out of it.
+let bed111=null
+function curve111(){
+ if(bed111)return bed111
+ const P=[],n=360;for(let i=0;i<=n;i++){const a=i/n*TAU;P.push([270*Math.sin(a)+52*Math.sin(3*a),27+4*Math.sin(2*a+1),250-285*Math.cos(a)+34*Math.sin(2*a),0])}
+ for(let i=1;i<=n;i++)P[i][3]=P[i-1][3]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2])
+ return bed111={P,n,long:P[n][3]}
+}
+function near111(x,z){const {P,n}=curve111();let b=0,d=1e9;for(let i=0;i<n;i++){const q=(P[i][0]-x)**2+(P[i][2]-z)**2;if(q<d){d=q;b=i}}return b}
+function at111(s){const {P,n,long}=curve111();s=(s%long+long)%long;let a=0,b=n;while(b-a>1){const m=a+b>>1;P[m][3]<=s?a=m:b=m}const t=(s-P[a][3])/(P[b][3]-P[a][3]);return [0,1,2].map(i=>lerp(P[a][i],P[b][i],t))}
+let told111=false
+function river111(dt,turn,up,stay){
+ const b=ball110;if(b.home||b.spot||stay||turn||up){if(b.ride&&(turn||up))b.free=clock+5;b.ride=0;return null}
+ const {P}=curve111()
+ if(!b.ride){
+  if(clock<b.free||b.still<.5||clock<(b.sniff||0)&&clock>(b.sniff||0)-1)return null
+  b.sniff=clock+.2;const i=near111(b.x,b.z),p=P[i];if(Math.hypot(p[0]-b.x,p[2]-b.z)>13||Math.abs(p[1]-6-b.y)>13)return null
+  b.ride=1;b.s=p[3];if(air110.on&&!told111){told111=true;message('Небесна течія · понесе сама, стрілка виведе убік')}if(air110.on)phrase101('pond',.55)
+ }
+ const p=at111(b.s),q=at111(b.s+9),l=Math.hypot(q[0]-p[0],q[2]-p[2])||1,go=sowing111()?4.8:12.5
+ // The place on the river that belongs to the balloon moves with it.
+ const ux=(q[0]-p[0])/l,uz=(q[2]-p[2])/l,ahead=(b.x-p[0])*ux+(b.z-p[2])*uz;b.s+=clamp(ahead,-4,20)*Math.min(1,dt*3)+go*dt*.5;b.s%=curve111().long
+ b.yaw+=wrap47(Math.atan2(ux,-uz)-b.yaw)*(1-Math.exp(-dt*.9))
+ return {p,v:[ux*go+clamp((p[0]-b.x+ux*ahead)*.4,-3,3),uz*go+clamp((p[2]-b.z+uz*ahead)*.4,-3,3)]}
+}
+function river111draw(mote){
+ if(!air110.on||!ball110.air)return
+ const b=ball110,{P,long}=curve111(),p=P[near111(b.x,b.z)],off=Math.hypot(p[0]-b.x,p[2]-b.z);if(off>170)return
+ const gap=2.4,run=clock*9,k0=Math.floor((p[3]-150-run)/gap),dim=.35+.65*(1-daylight)
+ for(let k=k0;k<k0+125;k++){
+  const s=k*gap+run,near=1-Math.abs(s-p[3])/152;if(near<=0)continue
+  const c=at111(s),w=k%4096+4096,a=hash(w)*TAU+s*.02,q=1.2+3.2*hash(w+77);mote(c[0]+Math.cos(a)*q,c[1]+Math.sin(a)*q*.7,c[2]+Math.sin(a+1)*q,.10+.10*hash(w+9),k&1?1:2,Math.min(1,near*2.2)*(.55+.45*dim)*(1-off/190))
+ }
+}
+// Three veils of light that wind round the middle of the river. The shape stands still, the light runs along it.
+let veil111=null
+function veils111(w,h,eye,f,r,u){
+ const b=ball110;if(!air110.on||!b.air)return
+ const {P}=curve111(),p=P[near111(b.x,b.z)],off=Math.hypot(p[0]-b.x,p[2]-b.z),k=1-ease8((off-150)/80);if(k<=0)return
+ if(!veil111){
+  const g=build55(`attribute vec3 a110,b110;uniform highp vec3 eye,front,right,up;uniform float aspect;uniform highp vec4 run111;varying highp vec2 uv;varying mediump vec2 way;
+ void main(){
+ highp vec3 v=a110+vec3(0.,.35*sin(b110.x*.11+run111.x*.9+b110.z*2.),0.)-eye;uv=vec2(b110.x-run111.x*run111.y,b110.z);way=vec2(b110.y,length(v)*.01);
+ float dep=dot(front,v);gl_Position=vec4(dot(right,v)/(.72*aspect),dot(up,v)/.72,dep*1.00016-.12,dep);}`,`precision mediump float;varying highp vec2 uv;varying mediump vec2 way;uniform highp vec4 run111;
+ void main(){
+ float x=1.-way.x*way.x,d=way.y;highp float s=uv.x;
+ float wave=.55+.25*sin(s*.23+uv.y*2.1+way.x*1.3)+.20*sin(s*.61-way.x*2.2+uv.y);
+ float thread=.6+.4*sin(way.x*9.+s*.17+uv.y*3.);
+ vec3 c=uv.y<.5?vec3(1.,.93,.74):uv.y<1.5?vec3(.80,.97,.93):vec3(.98,.82,.95);
+ float a=x*x*wave*thread*run111.z*smoothstep(.015,.09,d)*(1.-smoothstep(1.1,2.2,d));
+ gl_FragColor=vec4(c*a,a*run111.w);}`,['a110','b110'])
+  const {long}=curve111(),n=Math.round(long/4),v=[],ix=[]
+  for(let j=0;j<3;j++)for(let i=0;i<=n;i++){
+   const s=i/n*long,c=at111(s),q=at111(s+2),l=Math.hypot(q[0]-c[0],q[2]-c[2]),X=-(q[2]-c[2])/l,Z=(q[0]-c[0])/l,turns=TAU*Math.round(long/95)/long,a=s*turns+j*TAU/3,o=2.6+.8*Math.sin(s*TAU*9/long+j*2),e=a*2+j,W=.75+.35*Math.sin(s*TAU*23/long+j)
+   for(const m of [-1,1]){const h=o*Math.cos(a)+m*W*Math.cos(e),y=.7*o*Math.sin(a)+m*W*Math.sin(e);v.push(c[0]+X*h,c[1]+y,c[2]+Z*h,s,m,j)}
+   if(i<n){const k=(j*(n+1)+i)*2;ix.push(k,k+1,k+2,k+1,k+3,k+2)}
+  }
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW)
+  for(const i of [0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12)}
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);gl.bindVertexArray(null);veil111={g,vao,n,long}
+ }
+ const {g,vao,n,long}=veil111,night=1-daylight;view47(g,w,h,eye,f,r,u);gl.uniform4f(g.l('run111'),clock%3600,9,k*(.62-.22*night),.75-.55*night)
+ gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.ONE,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);gl.depthMask(false);gl.bindVertexArray(vao)
+ // Only the part that can be seen: 240 m to both sides of the nearest place.
+ const at=Math.round(p[3]/long*n),half=Math.min(n>>1,60);let a=at-half,z=at+half
+ for(let j=0;j<3;j++)for(const [q,t] of a<0?[[a+n,n],[0,z]]:z>n?[[a,n],[0,z-n]]:[[a,z]])gl.drawElements(gl.TRIANGLES,(t-q)*6,gl.UNSIGNED_SHORT,(j*n+q)*12)
+ gl.bindVertexArray(null);gl.depthMask(true);gl.disable(gl.BLEND);gl.useProgram(prog)
+}
+// ---- The family (111)
+const tune111=[0,2,4,1,3,5,6]
+function giggle111(o,k=1){
+ if(!ready101())return
+ const row=tones101(67,91,[...chord101().r,chord101().c]),t=ac.currentTime+.02,n=tune111[o.i]%Math.max(1,row.length-2);[0,2,1,2].forEach((d,i)=>note101(i===3?'g':'h',row[Math.min(row.length-1,n+d)],t+[0,.13,.27,.40][i],.24*k,.5*pan123(o.x,o.z),'tones'))
+}
+function wake111(o){
+ found111|=1<<o.i;o.glad=clock;at111told=-1e9;giggle111(o);try{if(!guest92)localStorage.kids111=found111}catch{}
+ const n=family111();if(air110.on)message(n===7?'Уся родина разом · сім медузенят!':'Медузеня прокинулося і летить з нами · '+n+' із 7')
+ if(n===7)phrase101('plot',.8)
+}
+let at111told=-1e9,hint111=-1
+function heard111(v){
+ if(v<0||v>127)return
+ for(const o of kids111)if(v>>o.i&1&&!has111(o.i)){found111|=1<<o.i;o.glad=clock;if(!guest92){try{localStorage.kids111=found111}catch{}}}
+}
+function wipe111(){found111=0;for(const o of kids111)Object.assign(o,{x:o.X,z:o.Z,y:null,vx:0,vy:0,vz:0,open:0});try{localStorage.removeItem('kids111')}catch{}}
+function kidsTick111(dt){
+ const b=ball110;if(b.k<1)return
+ const all=kids111.filter(o=>has111(o.i)),n=all.length
+ kids111.forEach(o=>{
+  if(o.y===null)o.y=groundAt(o.X,o.Z)+o.H
+  if(!has111(o.i)){
+   if(clock-(o.at||-9)>.3||clock<o.at){o.at=clock;o.base=Math.max(groundAt(o.X,o.Z)+o.H,Math.min(under110at(o.X,o.Z).top+3,groundAt(o.X,o.Z)+o.H+6))}
+   o.y+=(o.base+.5*Math.sin(clock*.5+o.i)-o.y)*Math.min(1,dt);o.yaw+=dt*.05
+   if(b.air&&(air110.on||pal110.on)&&Math.hypot(o.x-b.x,o.z-b.z)<24&&Math.abs(o.y-b.y-7)<20)wake111(o)
+   return
+  }
+  const j=all.indexOf(o),side=j%2?1:-1,row=Math.floor(j/2),go=clamp(Math.hypot(b.vx,b.vz)/2,0,1)*(b.air?1:0),a=j/n*TAU+clock*.07,C=Math.cos(b.yaw),S=Math.sin(b.yaw)
+  // At rest they float round the big one, in flight they follow in two lines like birds.
+  const X=side*(6.2+2.1*row),Z=1.5+3.2*row,R=7.2,T=[b.x+lerp(Math.cos(a)*R,C*X-S*Z,go),b.y+lerp(6.2+.6*Math.sin(clock*.7+j*2),6.6-.7*row+.7*Math.sin(clock*.8+j*1.9),go),b.z+lerp(Math.sin(a)*R,S*X+C*Z,go)]
+  const d=Math.hypot(T[0]-o.x,T[1]-o.y,T[2]-o.z);if(d>90||o.fresh===undefined&&clock-o.glad>9){o.x=T[0];o.y=T[1];o.z=T[2];o.vx=o.vy=o.vz=0}o.fresh=1
+  const most=Math.min(1,16/Math.max(.01,d*1.1)),k=1-Math.exp(-dt*2.2);o.vx+=(b.vx+(T[0]-o.x)*1.1*most-o.vx)*k;o.vy+=(b.vy*.8+(T[1]-o.y)*1.1*most-o.vy)*k;o.vz+=(b.vz+(T[2]-o.z)*1.1*most-o.vz)*k
+  o.x+=o.vx*dt;o.y+=o.vy*dt;o.z+=o.vz*dt;o.yaw+=wrap47((b.air?b.yaw:Math.atan2(position[0]-o.x,-(position[1]-o.z)))-o.yaw)*(1-Math.exp(-dt*1.5))
+  o.open+=((b.air||clock-o.glad<8?1:0)-o.open)*(1-Math.exp(-dt*1.5))
+ })
+ // Now and then one of them hums while everybody flies.
+ if(n&&b.air&&air110.on&&!paused&&clock>(kidsTick111.next||0)){if(kidsTick111.next)giggle111(all[Math.floor(Math.random()*n)],.45);kidsTick111.next=clock+16+Math.random()*14}
+ if(b.air&&air110.on&&n<7&&hint111!==n&&b.y-b.g>8&&(!hint111at||clock-hint111at>12)){hint111=n;hint111at=clock;if(!n)message('Десь над садом сплять медузенята · шукай ясні вогники')}
+ // The screen grows quiet while nobody touches it.
+ const quiet=air110.on&&air110.st===2&&b.air&&!paused&&!flight292&&performance.now()-air110.hand>5000&&!pad103.held.size;if(quiet!==quiet111)document.body.classList.toggle('calm111',quiet111=quiet)
+}
+let hint111at=0,quiet111=false
+for(const t of ['pointerdown','pointermove','keydown'])addEventListener(t,e=>{if(t!=='pointermove'||e.buttons||e.pointerType==='mouse')air110.hand=performance.now()},{capture:true,passive:true})
 // ---- Buttons
 function buttons110(){
  const A=air110,key=[A.on,A.st,A.seed,running,ball110.air].join();if(key===mark110)return
@@ -18432,6 +18586,7 @@ function tell110(){
  if(!together92())return
  const A=air110,b=ball110,P=pal110,t=performance.now(),busy=A.on||mine110()&&b.air,key=[A.on,A.st,A.role,A.seed,b.air,b.home].join()
  if(t-sent110<(busy?150:4000)&&key===tell110.key)return
+ if(t-at111told>5000||kids111told!==found111){at111told=t;kids111told=found111;say92({j:found111})}
  sent110=t;tell110.key=key;const r=v=>+v.toFixed(3)
  say92({l:[A.on?A.st:0,A.role,b.air?1:0,A.seed?1:0,r(b.x),r(b.y),r(b.z),r(b.yaw),r(b.vx),r(b.vy),r(b.vz),r(b.heat),r(A.ox),r(A.oz),b.home?1:0,r(b.wy)]})
 }
@@ -18477,8 +18632,8 @@ function sigh110(k){if(ready101())tones101(55,79,chord101().r).slice(0,4).forEac
 // Belonging: 0 basket, 1 bell (fills with air), 2 ribbons (hang and wave), 3 mooring post at home, 4 its rope.
 // Materials: 0 cloth of the bell, 1 wicker, 2 wood and metal, 3 plain cloth, 4 lantern glass, 5 leaves.
 const BELL110=[[.95,3.3],[1.32,3.6],[1.9,4.15],[2.5,4.8],[3.08,5.5],[3.55,6.2],[3.92,6.95],[4.15,7.75],[4.2,8.5],[4.1,9.25],[3.84,9.95],[3.42,10.6],[2.86,11.15],[2.15,11.6],[1.35,11.92],[.6,12.06],[0,12.09]]
-let gpu110=null,body110=null,fire110=null
-function build110(){
+let gpu110=null,body110=null,kid110=null,fire110=null
+function build110(lite=false){
  const V=[],I=[],put=(p,w,n,c,m)=>(V.push(...p,w,...n,...c,m),V.length/11-1)
  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=v=>{const l=Math.hypot(...v);return l>1e-9?v.map(x=>x/l):[0,1,0]}
  const surf=(fn,nu,nv,w,c,m,turn=1)=>{
@@ -18492,15 +18647,16 @@ function build110(){
  const line=(a,b)=>u=>[0,1,2].map(i=>lerp(a[i],b[i],u))
  // The bell: a smooth curve through the profile, sixteen soft folds.
  const at=u=>{const t=u*(BELL110.length-1),i=clamp(Math.floor(t),0,BELL110.length-2),q=t-i,P=k=>BELL110[clamp(k,0,BELL110.length-1)],f=k=>{const a=P(i-1)[k],b=P(i)[k],c=P(i+1)[k],d=P(i+2)[k];return .5*(2*b+(c-a)*q+(2*a-5*b+4*c-d)*q*q+(3*b-a-3*c+d)*q*q*q)};return [Math.max(0,f(0)),f(1)]}
- surf((u,v)=>{const [r,y]=at(u),a=v*TAU,k=1+.045*(Math.abs(Math.sin(a*8))**.7-.6)*Math.min(1,(1-u)*5)*Math.min(1,.3+u*4);return [r*k*Math.cos(a),y,r*k*Math.sin(a)]},36,128,1,[1,1,1],0)
+ surf((u,v)=>{const [r,y]=at(u),a=v*TAU,k=1+.045*(Math.abs(Math.sin(a*8))**.7-.6)*Math.min(1,(1-u)*5)*Math.min(1,.3+u*4);return [r*k*Math.cos(a),y,r*k*Math.sin(a)]},lite?16:36,lite?48:128,1,[1,1,1],0)
  // A frill round the bell, like the skirt of a jellyfish, and ribbons that hang from it.
- surf((u,v)=>{const a=v*TAU,s=.5+.5*Math.cos(a*16);return [(3.12+.46*u-.10*u*u+.07*u*Math.sin(a*32))*Math.cos(a),5.72-.62*u*(.62+.38*s)-.05*u,(3.12+.46*u-.10*u*u+.07*u*Math.sin(a*32))*Math.sin(a)]},4,192,1,u=>mix([.86,.70,.90],[1,.95,.88],u),3)
- for(let i=0;i<8;i++){
+ surf((u,v)=>{const a=v*TAU,s=.5+.5*Math.cos(a*16);return [(3.12+.46*u-.10*u*u+.07*u*Math.sin(a*32))*Math.cos(a),5.72-.62*u*(.62+.38*s)-.05*u,(3.12+.46*u-.10*u*u+.07*u*Math.sin(a*32))*Math.sin(a)]},lite?2:4,lite?64:192,1,u=>mix([.86,.70,.90],[1,.95,.88],u),3)
+ for(let i=0;i<8;i+=lite?2:1){
   const a=(i+.5)/8*TAU,L=i%2?2.05:1.6,wide=i%2?.17:.12,c=i%2?[.97,.72,.80]:[.74,.62,.92],C=Math.cos(a),S=Math.sin(a)
-  surf((u,v)=>{const r=3.28+.10*Math.sin(u*7+i),t=(v-.5)*2*wide*(1-.75*u*u)+.10*Math.sin(u*5+i*2);return [r*C-t*S,5.25-L*u,r*S+t*C]},12,2,u=>1+Math.min(1,u*1.2),u=>mix(c,[1,.94,.90],u*.7),3)
+  surf((u,v)=>{const r=3.28+.10*Math.sin(u*7+i),t=(v-.5)*2*wide*(1-.75*u*u)+.10*Math.sin(u*5+i*2);return [r*C-t*S,5.25-L*u,r*S+t*C]},lite?6:12,lite?1:2,u=>1+Math.min(1,u*1.2),u=>mix(c,[1,.94,.90],u*.7),3)
  }
  torus([0,12.06,0],.34,.10,18,6,1,[.55,.42,.74],3);ball([0,12.16,0],[.24,.20,.24],1,[1,.90,.72],3)
  torus([0,3.30,0],.95,.045,40,6,1,[.55,.42,.74],3)
+ if(!lite){
  // Basket: wicker outside and inside, a floor, a padded rim, a band.
  ring([0,0,0],[[.70,.0],[.84,.03],[.90,.12],[.94,.45],[.96,.75],[.95,1.0]],48,0,[.80,.56,.33],1,-1)
  ring([0,0,0],[[.89,1.0],[.90,.75],[.88,.45],[.85,.10]],48,0,[.70,.47,.28],1,-1)
@@ -18526,15 +18682,17 @@ function build110(){
  {const y=groundAt(HOME110.x+POST110[0],HOME110.z+POST110[1])-rest110(HOME110.x,HOME110.z),[x,z]=POST110
   tube(u=>[x+.05*u,y-.3+1.25*u,z],u=>.085-.02*u,3,[.62,.43,.29],2,6,10);ball([x+.05,y+.97,z],[.10,.075,.10],3,[.62,.40,.72],3,7,12);torus([x+.045,y+.72,z],.085,.022,14,6,3,[.92,.82,.66],2)
   tube(u=>{const a=[x+.02,y+.72,z],b=[.80,.92,.52];return [lerp(a[0],b[0],u),lerp(a[1],b[1],u)-.20*Math.sin(Math.PI*u),lerp(a[2],b[2],u)]},.013,4,[.92,.82,.66],2,10,5)}
+ }
  const n=V.length/11;if(n>65535)throw Error('balloon110')
  const vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW)
  ;[[4,0],[3,16],[4,28]].forEach(([n,q],k)=>{gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,n,gl.FLOAT,false,44,q)})
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);gl.bindVertexArray(null)
- body110={vao,count:I.length,corners:n}
+ return {vao,count:I.length,corners:n}
 }
 function init110(){
  gpu110=build55(`attribute vec4 a110;attribute vec3 b110;attribute vec4 c110;
  uniform highp vec3 eye,front,right,up,root110,home110;uniform float aspect;uniform highp mat4 cast110;
+ uniform highp vec4 kid111; // size, how far it is a little one, cos and sin of the basket
  uniform highp vec4 turn110,state110,sway110; // cos, sin, how full, casting; heat, time, eyes, moored; lean, wind on the ribbons
  varying highp vec3 at,flat110;varying mediump vec3 nor;varying mediump vec4 rgb;varying highp float dep;
  void main(){
@@ -18547,10 +18705,10 @@ function init110(){
    v.xz*=1.+k*.010*sin(state110.y*1.15-v.y*.55)*full;v.y+=k*.05*sin(state110.y*1.15)*full;
   }
   flat110=vec3(v.x,a110.y,v.z);
-  v.xz=vec2(turn110.x*v.x-turn110.y*v.z,turn110.y*v.x+turn110.x*v.z);n.xz=vec2(turn110.x*n.x-turn110.y*n.z,turn110.y*n.x+turn110.x*n.z);
+  highp vec2 T=w>0.?turn110.xy:kid111.zw;v.xz=vec2(T.x*v.x-T.y*v.z,T.y*v.x+T.x*v.z);n.xz=vec2(T.x*n.x-T.y*n.z,T.y*n.x+T.x*n.z);
   v.xz+=sway110.xy*max(0.,v.y-1.);
   if(w>1.){float h=(w-1.)*(w-1.),p=a110.x*2.1+a110.z*1.7;v.xz+=h*(sway110.zw+.13*vec2(sin(state110.y*1.3+p-a110.y),cos(state110.y*1.1+p*1.3-a110.y)));v.y+=h*.25*length(sway110.zw);}
-  v+=root110;
+  v=(v-vec3(0.,7.5*kid111.y,0.))*kid111.x+root110;
  }
  at=v;nor=n;rgb=c110;
  vec3 q=v-eye;dep=dot(front,q);
@@ -18558,7 +18716,7 @@ function init110(){
  if(turn110.w>.5){gl_Position=cast110*vec4(v,1.);gl_Position.z=max(gl_Position.z,-.999);}
  }`,`precision mediump float;
  varying highp vec3 at,flat110;varying mediump vec3 nor;varying mediump vec4 rgb;varying highp float dep;
- uniform highp vec3 eye,root110;uniform highp vec4 turn110,state110;uniform vec4 light110;uniform vec3 tint110,haze110,zen110;uniform sampler2D finish212;${light46}
+ uniform highp vec3 eye,root110;uniform highp vec4 turn110,state110;uniform vec4 light110;uniform vec3 tint110,haze110,zen110,one111,two111,top111;uniform highp vec4 kid111;uniform float rain111;uniform sampler2D finish212;${light46}
  void main(){
  if(turn110.w>.5){gl_FragColor=vec4(1.);return;}
  highp vec3 ray=at-eye;highp float far=length(ray);ray/=max(far,.001);
@@ -18569,9 +18727,10 @@ function init110(){
  if(m<.5){
   // Sixteen strips, a dark crown, a seam between two strips.
   highp float g=a*2.54648+.5,s=fract(g*.5)*2.;float e=.004+far*.0016,one=smoothstep(-e,e,s-1.)*(1.-smoothstep(2.-e,2.,s))+(1.-smoothstep(0.,e,s));
-  c=mix(vec3(.98,.79,.84),vec3(.78,.65,.94),one);
+  vec3 A=one111,B=two111;if(rain111>0.){vec3 H=.80+.17*cos(6.2832*(floor(mod(g,16.))/16.+vec3(0.,.67,.33)));A=mix(A,H,rain111);B=mix(B,H*.35+.65,rain111);}
+  c=mix(B,A,one);
   float seam=abs(fract(g)-.5)*2.;c*=1.-.16*smoothstep(.93,1.,seam)*fine;
-  c=mix(c,vec3(.62,.47,.82),smoothstep(10.9,11.05,y+.12*cos(a*16.)));c=mix(c,mix(c,vec3(1.,.93,.82),.7),smoothstep(.10,.06,abs(y-10.62-.12*cos(a*16.))));
+  c=mix(c,top111,smoothstep(10.9,11.05,y+.12*cos(a*16.)));c=mix(c,mix(c,vec3(1.,.93,.82),.7),smoothstep(.10,.06,abs(y-10.62-.12*cos(a*16.))));
   c*=mix(1.,.90+.20*texture2D(finish212,vec2(a*3.,y*.5)).r,fine);
   // The same face on both sides: asleep on the ground, awake in the air. While it is heated, it says "o".
   if(!inner&&abs(y-7.4)<1.6){
@@ -18593,6 +18752,7 @@ function init110(){
   c*=mix(.86,.58+.46*k*(1.-.55*l*l)+.10*k,fine*fine+.0);
  }else if(m<2.5)c*=mix(.95,.74+.42*texture2D(finish212,vec2(a*2.6,y*.8)).a,fine);
  else if(m<3.5)c*=mix(1.,.90+.20*texture2D(finish212,flat110.xz*.8+y).r,fine);
+ if(m>2.5&&m<3.5)c=mix(c,mix(one111,vec3(1.),.35),.6*kid111.y);
  // The sun, and the shade of the bell over the basket.
  float nl=dot(n,sunL36),lit=0.,wrap=smoothstep(m<.5?-.55:-.35,.8,nl);
  if(sunK36.z>.01&&wrap>0.)lit=sun36(at+n*.12+sunL36*.08,1.6).x;
@@ -18604,7 +18764,7 @@ function init110(){
  // Light passes through the cloth: the sun from outside, the flame from inside.
  if(shut>.5||m>2.5&&m<3.5&&y>3.){
   float back=max(0.,-nl)*(inner?1.:.45)+pow(max(0.,dot(ray,sunL36)),4.)*.7;col+=c*tint110*vec3(1.,.78,.62)*back*.34*sunK36.z;
-  float low=exp(-max(0.,y-3.4)*.22);glow=(heat*light110.y*(.26+.60*night)*(inner?1.25:1.)+.10*night*light110.z)*(.16+.95*low);
+  float low=exp(-max(0.,y-3.4)*.22);glow=(heat*light110.y*(.26+.60*night)*(inner?1.25:1.)+(.10+.34*kid111.y)*night*light110.z)*(.16+.3*kid111.y+.95*low);
   col+=c*vec3(1.,.66,.36)*glow;
  }
  vec3 ref=reflect(ray,n);float F=pow(1.-max(0.,-dot(n,ray)),4.);
@@ -18625,7 +18785,7 @@ function init110(){
  else v=root110+vec3(fire110.z,1.42,fire110.w)+(right*a110.x+up*a110.y)*.62;
  highp vec3 w=v-eye;dep=dot(front,w);gl_Position=vec4(dot(right,w)/(.72*aspect),dot(up,w)/.72,dep*1.00016-.12,dep);}`,`precision mediump float;varying mediump vec3 uv;varying highp float dep;uniform highp vec4 fire110;uniform vec4 light110;
  void main(){
- float k=fire110.x,t=fire110.y,fog=exp(-max(0.,dep)*.012);vec3 c;
+ float k=fire110.x,t=fire110.y,fog=mix(exp(-max(0.,dep)*.012),1.,light110.w);vec3 c;
  if(uv.z<.5){
   float y=uv.y*.5+.5,x=uv.x+.22*y*sin(t*17.+y*7.)+.10*y*sin(t*29.-y*13.),w=.92*pow(1.-y,.75)*(.35+.65*smoothstep(0.,.22,y));
   float d=1.-smoothstep(w*.35,w,abs(x));vec3 hot=mix(vec3(1.,.86,.55),vec3(1.,.46,.14),smoothstep(.15,.95,y));hot=mix(vec3(.45,.55,1.),hot,smoothstep(.0,.16,y));c=hot*d*(1.-y*.75)*k*1.25;
@@ -18640,16 +18800,17 @@ const flick110=()=>.86+.09*Math.sin(clock*23)+.07*Math.sin(clock*37+1),lamp110=(
 function seen110(eye){return able110()&&!gardenPreview&&!!gpu211&&ball110.y!==null&&(ball110.x-eye[0])**2+(ball110.z-eye[2])**2<430**2}
 function draw110(w,h,eye,f,r,u,cast=null){
  const b=ball110
- if(!seen110(eye)||cast&&b.air)return
- if(!cast){viewPlanes33(w,h,eye,f,r,u);const at=b.air?null:HOME110;if(!bounds33(null,b.x,b.y+6,b.z,5,6.6,5)&&!(at&&bounds33(null,at.x+1.5,b.y+.6,at.z+1,1.5,1.2,1.5)))return}
+ if(!able110()||gardenPreview||!gpu211||b.y===null||cast&&b.air)return
+ let big=seen110(eye),little=[]
+ if(!cast){viewPlanes33(w,h,eye,f,r,u);const at=b.air?null:HOME110;if(big&&!bounds33(null,b.x,b.y+6,b.z,5,6.6,5)&&!(at&&bounds33(null,at.x+1.5,b.y+.6,at.z+1,1.5,1.2,1.5)))big=false;little=littleIn111(eye);if(!big&&!little.length)return}
  if(!gpu110)init110()
- if(!body110)build110()
+ if(!body110){body110=build110();kid110=build110(true)}
  const g=gpu110,night=1-daylight,full=ease8(b.k)
  if(cast){gl.useProgram(g.pr);gl.uniformMatrix4fv(g.l('cast110'),false,cast)}else feed36(g.pr)
  view47(g,w,h,eye,f,r,u)
  const moored=!b.air&&(b.x-HOME110.x)**2+(b.z-HOME110.z)**2<.09
  gl.uniform3f(g.l('root110'),b.x,b.y,b.z);gl.uniform3f(g.l('home110'),HOME110.x,home110y(),HOME110.z)
- gl.uniform4f(g.l('turn110'),Math.cos(b.yaw),Math.sin(b.yaw),full,cast?1:0)
+ gl.uniform4f(g.l('turn110'),Math.cos(b.yaw),Math.sin(b.yaw),full,cast?1:0);gl.uniform4f(g.l('kid111'),1,0,Math.cos(b.basket),Math.sin(b.basket));gl.uniform3f(g.l('one111'),.78,.65,.94);gl.uniform3f(g.l('two111'),.98,.79,.84);gl.uniform3f(g.l('top111'),.62,.47,.82);gl.uniform1f(g.l('rain111'),proud111())
  const blink=clock%5.3<.13?.1:1,wx=b.vx+.4*Math.sin(clock*.5),wz=b.vz+.4*Math.cos(clock*.4)
  gl.uniform4f(g.l('state110'),b.heat,clock%1000,b.open*(b.open>.9?blink:1),moored?1:0)
  gl.uniform4f(g.l('sway110'),b.tx+.004*Math.sin(clock*.6),b.tz+.004*Math.cos(clock*.5),-wx*.11,-wz*.11)
@@ -18657,9 +18818,28 @@ function draw110(w,h,eye,f,r,u,cast=null){
   gl.uniform4f(g.l('light110'),night,flick110(),lamp110(),0)
   gl.uniform3fv(g.l('tint110'),lightRGB);gl.uniform3fv(g.l('haze110'),haze.map(v=>v/255));gl.uniform3fv(g.l('zen110'),zenith.map(v=>v/255))
  }
- gl.bindVertexArray(body110.vao);gl.drawElements(gl.TRIANGLES,body110.count,gl.UNSIGNED_SHORT,0);gl.bindVertexArray(null);gl.useProgram(prog)
+ if(big){gl.bindVertexArray(body110.vao);gl.drawElements(gl.TRIANGLES,body110.count,gl.UNSIGNED_SHORT,0)}
+ if(!cast)kidsDraw111(g,eye,little,night)
+ gl.bindVertexArray(null);gl.useProgram(prog)
 }
-let homeY110=null
+// All seven together: the strips of the big one take the colours of the rainbow, slowly.
+let rain111=null
+const proud111=()=>{const to=family111()===7?1:0;rain111=rain111===null?to:lerp(rain111,to,.01);return rain111}
+const SIZE111=.23
+function kidsDraw111(g,eye,list,night){
+ if(!list.length)return
+ gl.bindVertexArray(kid110.vao)
+ for(const o of list){
+  gl.uniform3f(g.l('root110'),o.x,o.y,o.z);gl.uniform4f(g.l('turn110'),Math.cos(o.yaw),Math.sin(o.yaw),1,0);const far=has111(o.i)?0:clamp((Math.hypot(o.x-eye[0],o.z-eye[2])-18)/70,0,1.2) // a sleeping one is easier to notice from far away
+  gl.uniform4f(g.l('kid111'),SIZE111*(1+far)*(1+.05*Math.sin(clock*1.6+o.i)),1,1,0)
+  const t=(clock*1.5+o.i*31)%1000,blink=(clock+o.i*.7)%4.7<.13?.1:1;gl.uniform4f(g.l('state110'),clock-o.glad<1.2?.8:.12,t,o.open*(o.open>.9?blink:1),0)
+  gl.uniform4f(g.l('sway110'),clamp(-o.vx*.012,-.08,.08),clamp(-o.vz*.012,-.08,.08),-o.vx*.10,-o.vz*.10)
+  gl.uniform3fv(g.l('one111'),o.a);gl.uniform3fv(g.l('two111'),o.b);gl.uniform3fv(g.l('top111'),o.a.map(v=>v*.82));gl.uniform1f(g.l('rain111'),0)
+  gl.drawElements(gl.TRIANGLES,kid110.count,gl.UNSIGNED_SHORT,0)
+ }
+}
+const littleIn111=eye=>ball110.k<1||gardenPreview?[]:kids111.filter(o=>o.y!==null&&(o.x-eye[0])**2+(o.z-eye[2])**2<300**2&&bounds33(null,o.x,o.y,o.z,2.8,3.4,2.8))
+let homeY110=null,kids111told=-1
 const home110y=()=>homeY110??(homeY110=rest110(HOME110.x,HOME110.z))
 // In flight its shadow is a soft disc on the ground, as far aside as the sun is low.
 function shade110(w,h,eye,f,r,u){
@@ -18674,10 +18854,19 @@ function shade110(w,h,eye,f,r,u){
  gl.disable(gl.POLYGON_OFFSET_FILL);gl.depthMask(true);gl.disable(gl.BLEND);gl.bindVertexArray(null);gl.useProgram(prog)
 }
 function flame110(w,h,eye,f,r,u){
- const b=ball110,night=1-daylight;if(!fire110||!seen110(eye)||b.heat<.01&&night<.05)return
- const {g,vao}=fire110;view47(g,w,h,eye,f,r,u)
- gl.uniform3f(g.l('root110'),b.x,b.y,b.z);gl.uniform4f(g.l('fire110'),b.heat*flick110(),clock%1000,-1.07*Math.cos(b.yaw),-1.07*Math.sin(b.yaw));gl.uniform4f(g.l('light110'),night,1,lamp110(),0)
- gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.ONE,gl.ONE,gl.ZERO,gl.ONE);gl.depthMask(false);gl.bindVertexArray(vao);gl.drawArrays(gl.TRIANGLES,b.heat<.01?12:0,b.heat<.01?6:18);gl.bindVertexArray(null);gl.depthMask(true);gl.disable(gl.BLEND);gl.useProgram(prog)
+ const b=ball110,night=1-daylight;if(!fire110||gardenPreview||b.y===null)return
+ veils111(w,h,eye,f,r,u)
+ const big=seen110(eye)&&(b.heat>=.01||night>=.05),stars=kids111.filter(o=>o.y!==null&&b.k===1&&(has111(o.i)?night>.05:air110.on)&&(o.x-eye[0])**2+(o.z-eye[2])**2<(has111(o.i)?90:380)**2);if(!big&&!stars.length)return
+ const {g,vao}=fire110;view47(g,w,h,eye,f,r,u);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.ONE,gl.ONE,gl.ZERO,gl.ONE);gl.depthMask(false);gl.bindVertexArray(vao)
+ if(big){
+  gl.uniform3f(g.l('root110'),b.x,b.y,b.z);gl.uniform4f(g.l('fire110'),b.heat*flick110(),clock%1000,-1.07*Math.cos(b.basket),-1.07*Math.sin(b.basket));gl.uniform4f(g.l('light110'),night,1,lamp110(),0)
+  gl.drawArrays(gl.TRIANGLES,b.heat<.01?12:0,b.heat<.01?6:18)
+ }
+ // The sleeping little ones shine like stars, so they can be found from far away.
+ for(const o of stars){
+  const d=Math.hypot(o.x-eye[0],o.y-eye[1],o.z-eye[2]),k=has111(o.i)?.9*night:(1.5+d*.03)*(.78+.22*Math.sin(clock*1.7+o.i*2));gl.uniform3f(g.l('root110'),o.x,o.y-3.12,o.z);gl.uniform4f(g.l('fire110'),k,0,0,0);gl.uniform4f(g.l('light110'),has111(o.i)?.1:.75+.25*night,1,1,1);gl.drawArrays(gl.TRIANGLES,6,6)
+ }
+ gl.bindVertexArray(null);gl.depthMask(true);gl.disable(gl.BLEND);gl.useProgram(prog)
 }
 // ---- Light on the ground, the grass and the suits: two moving lamps in lamp35.
 const lampLocs99=new Map(),lamps99=new Float32Array(8)
@@ -18953,6 +19142,7 @@ const message92=o=>{
  if(o.g||o.d)heard100(o)
  if(o.f)heard108(o.f)
  if(o.l)heard110(o.l)
+ if(Number.isInteger(o.j))heard111(o.j)
  if(o.h!==undefined)heard101(o.h)
  if(o.v)heard107(o.v)
  if(o.q&&!comet&&!gardenPreview&&daylight<.48&&[...(o.q[0]||[]),...(o.q[1]||[])].length===6&&[...o.q[0],...o.q[1]].every(v=>Number.isFinite(v)&&Math.abs(v)<=1.01)){comet={origin:o.q[0],axis:o.q[1],t:clock};play123('comet','tones',.06,0,1,0)}
@@ -19222,7 +19412,7 @@ if(guest92){
  ride38=0;recall55();car55.fresh=false;$('exit38').textContent='До саду'
 }
 // ---- Title page (93)
-const VERSION93='0.53.0'
+const VERSION93='0.54.0'
 function page93(id){for(const p of ['main93','pair93','tools93'])$(p).classList.toggle('hidden',p!==id)}
 function title93(){
  const m2=Math.round(field.total/4),part=100*field.total/SIZE,b=t=>{const e=document.createElement('b');e.textContent=t;return e},line=$('garden93')
